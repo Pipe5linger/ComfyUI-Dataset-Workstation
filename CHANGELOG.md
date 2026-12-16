@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.2.1] - 2026-12-16
+
+### Added
+- **6× SFW Cosplay Vault Expansion (`data/cosplay_themes_vault.json`)**: Expanded the public SFW Cosplay Studio from `59` to **`345` curated couture scenes** across all 9 universes (verified `0` explicit/lingerie tokens).
+- **Expanded Optional Adult Pack (`v2.2.1`)**: Bundled `cosplay_themes_adult.json` (`540` boudoir & implied-nude Cosplay scenes) and `bondage_lingerie_vault.json` (`90` Velvet Bondage/Fishnet scenes) into the `11`-file Adult Content Pack (`975` total Cosplay scenes when `ZIT_ENABLE_ADULT_PACK=1`), and wired automatic hydration + SFW fallback in `ZITMatrixSequencerNode`.
+
+---
+
 ## [2.2.0] - 2026-12-16
 
 ### Added

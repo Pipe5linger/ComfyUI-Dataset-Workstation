@@ -4,6 +4,7 @@ Verifies SFW-by-default core behavior and drop-in Adult Pack activation without
 breaking ComfyUI node schemas or saved workflows.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -87,6 +88,22 @@ def test_sfw_default_mode(monkeypatch):
         combined = f"{payload.get('pose', '')} {payload.get('wardrobe', '')} {payload.get('scene', '')}"
         assert not EXPLICIT_PAT.search(combined), f"Explicit token leaked in SFW slot {slot}: {combined}"
 
+    # Public SFW cosplay vault (345 scenes) has zero explicit tokens & bondage mode falls back to SFW
+    cos_raw = (ROOT / "data" / "cosplay_themes_vault.json").read_text(encoding="utf-8")
+    cos_data = json.loads(cos_raw)
+    assert sum(len(v) for v in cos_data.values() if isinstance(v, list)) == 345
+    assert not EXPLICIT_PAT.search(cos_raw)
+
+    seq._VAULT_CACHE.clear()
+    cos_payload, _, _, _ = seq.sequence_slot(
+        master_seed=0,
+        sweep_mode="🎭 Cosplay: Velvet Bondage, Fishnets & Ill Repose",
+        generation_engine=eng,
+        cosplay_spice_level="Implied-Nude Fine Art",
+    )
+    cos_combined = f"{cos_payload.get('pose', '')} {cos_payload.get('wardrobe', '')} {cos_payload.get('scene', '')}"
+    assert not EXPLICIT_PAT.search(cos_combined), f"Explicit token leaked in SFW cosplay fallback: {cos_combined}"
+
 
 def test_adult_pack_enabled_mode(monkeypatch):
     monkeypatch.setenv("ZIT_ENABLE_ADULT_PACK", "1")
@@ -110,3 +127,8 @@ def test_adult_pack_enabled_mode(monkeypatch):
     )
     assert tier == "T2"
     assert "nude" in payload["wardrobe"].lower() or "bare" in payload["wardrobe"].lower()
+
+    adult_cos = cp.load_adult_pack_json("cosplay_themes_adult.json", {})
+    assert sum(len(v) for v in adult_cos.values() if isinstance(v, list)) == 540
+    bondage_cos = cp.load_adult_pack_json("bondage_lingerie_vault.json", {})
+    assert len(bondage_cos.get("lingerie_fishnet_bondage", [])) == 90

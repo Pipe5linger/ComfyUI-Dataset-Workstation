@@ -14,9 +14,9 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PACK_DIR = REPO_ROOT / "data" / "packs" / "adult"
-DEFAULT_OUTPUT_ZIP = REPO_ROOT / "dist" / "ComfyUI-Dataset-Workstation-Adult-Pack-v2.2.0.zip"
+DEFAULT_OUTPUT_ZIP = REPO_ROOT / "dist" / "ComfyUI-Dataset-Workstation-Adult-Pack-v2.2.1.zip"
 
-INSTALL_INSTRUCTIONS_TXT = """ComfyUI-Dataset-Workstation — Optional Adult Content Pack (v2.2.0)
+INSTALL_INSTRUCTIONS_TXT = """ComfyUI-Dataset-Workstation — Optional Adult Content Pack (v2.2.1)
 ======================================================================
 
 This optional companion pack restores the Adult / Boudoir / Tier-2 Raw Anatomy
@@ -97,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
         "--output",
         type=Path,
         default=DEFAULT_OUTPUT_ZIP,
-        help="Output zip path (default: dist/ComfyUI-Dataset-Workstation-Adult-Pack-v2.2.0.zip)",
+        help="Output zip path (default: dist/ComfyUI-Dataset-Workstation-Adult-Pack-v2.2.1.zip)",
     )
     parser.add_argument(
         "--verify",

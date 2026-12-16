@@ -1,4 +1,4 @@
-# ComfyUI Dataset Workstation (v2.2.0)
+# ComfyUI Dataset Workstation (v2.2.1)
 
 [![Release](https://img.shields.io/github/v/release/Pipe5linger/ComfyUI-Dataset-Workstation?color=6366f1&label=Release)](https://github.com/Pipe5linger/ComfyUI-Dataset-Workstation/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -48,7 +48,7 @@ The workstation separates **generation**, **curation**, and **captioning** into 
 1. **8-Node ComfyUI v2.0 Core** (`__init__.py`):
    - `📁 0. Master Output Render Path` (`ZITOutputPathNode`) — Portable relative/absolute output routing via ComfyUI `folder_paths` with zero hardcoded machine paths.
    - `👑 1. Character Profile & Invariant Core` (`ZITCharacterProfileNode`) — Loads `data/characters/*.json` and emits `CHARACTER_PROFILE` with Phase 1/2/3 injection modes.
-   - `👑 2. 65-Pose Matrix Sequencer (T1-T5)` (`ZITMatrixSequencerNode`) — Cycles 5 tiers / 65 slots × 35 rounds (`2,275` poses in `data/zit_matrix_poses_2275.json`), shuffles `270` outfits from `data/wardrobe_vault.json`, supports 9 Cosplay Studio universes (`59` scenes in `data/cosplay_themes_vault.json`), and optionally runs VRAM-safe Hybrid Ollama synthesis (`keep_alive=0`).
+   - `👑 2. 65-Pose Matrix Sequencer (T1-T5)` (`ZITMatrixSequencerNode`) — Cycles 5 tiers / 65 slots × 35 rounds (`2,275` poses in `data/zit_matrix_poses_2275.json`), shuffles `270` outfits from `data/wardrobe_vault.json`, supports 9 Cosplay Studio universes (`345` SFW scenes in `data/cosplay_themes_vault.json`, expandable to `975` scenes across 10 universes with the Optional Adult Pack), and optionally runs VRAM-safe Hybrid Ollama synthesis (`keep_alive=0`).
    - `👑 3. Prompt & Caption Compiler (Dual-Output)` (`ZITPromptCaptionCompilerNode`) — Compiles full biometric diffusion prompts alongside regex-dissociated `.txt` training captions (`trigger_word` + variable traits only), with framing-aware T1/T3/T4 wardrobe/crop sanitization (`_sanitize_macro_wardrobe`).
    - `🔀 3b. Prompt Override Switch (Auto vs Custom)` (`ZITPromptOverrideSwitchNode`) — Switches between matrix prompts and manual overrides without canvas rewiring.
    - `👑 4. Hyper LoRA Loader (Forge)` (`ZITHyperLoRALoader`) — Unified or per-tier LoRA patching with Anti-Burn weight normalization, safetensors trigger harvesting, and a live LiteGraph UI (`web/tier_lora_router_ui.js`).

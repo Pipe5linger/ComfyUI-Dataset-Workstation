@@ -202,7 +202,14 @@ class ZITMatrixSequencerNode:
         custom_cosplay_vault_path: str = "",
     ):
         """Sequences a Cosplay Studio scene across curated universes or a user-supplied local JSON vault."""
-        cosplay_vault = self._load_json_vault("cosplay_themes_vault.json")
+        base_cosplay = self._load_json_vault("cosplay_themes_vault.json")
+        cosplay_vault = {k: list(v) for k, v in base_cosplay.items() if isinstance(v, list)}
+        if is_adult_pack_enabled():
+            adult_cosplay = load_adult_pack_json("cosplay_themes_adult.json", {}) or {}
+            if isinstance(adult_cosplay, dict):
+                for ukey, items in adult_cosplay.items():
+                    if isinstance(items, list):
+                        cosplay_vault.setdefault(ukey, []).extend(items)
         target_universe = self.COSPLAY_UNIVERSE_MODES.get(sweep_mode)
 
         pool = []
@@ -235,11 +242,20 @@ class ZITMatrixSequencerNode:
                 else:
                     print(f"[ZITMatrixSequencer] Custom cosplay vault not found: '{cand}'")
         elif target_universe == "lingerie_fishnet_bondage":
-            lfb_vault = self._load_json_vault("bondage_lingerie_vault.json")
-            for item in lfb_vault.get("lingerie_fishnet_bondage", []):
-                entry = dict(item)
-                entry.setdefault("_universe", target_universe)
-                pool.append(entry)
+            if is_adult_pack_enabled():
+                lfb_vault = load_adult_pack_json("bondage_lingerie_vault.json", {}) or {}
+                if not lfb_vault:
+                    lfb_vault = self._load_json_vault("bondage_lingerie_vault.json")
+                for item in lfb_vault.get("lingerie_fishnet_bondage", []):
+                    entry = dict(item)
+                    entry.setdefault("_universe", target_universe)
+                    pool.append(entry)
+            else:
+                print("[ZITMatrixSequencer] Adult pack disabled; falling back from Velvet Bondage/Lingerie to SFW Parisian Couture.")
+                for item in cosplay_vault.get("parisian_noir", []):
+                    entry = dict(item)
+                    entry.setdefault("_universe", "parisian_noir")
+                    pool.append(entry)
         elif target_universe:
             for item in cosplay_vault.get(target_universe, []):
                 entry = dict(item)
@@ -263,7 +279,11 @@ class ZITMatrixSequencerNode:
                 print("[ZITMatrixSequencer] Adult pack disabled; mapping Boudoir cosplay filter to Couture/Editorial.")
                 spice_filter = "couture"
         elif "Implied-Nude" in cosplay_spice_level:
-            spice_filter = "implied_nude"
+            if is_adult_pack_enabled():
+                spice_filter = "implied_nude"
+            else:
+                print("[ZITMatrixSequencer] Adult pack disabled; mapping Implied-Nude cosplay filter to Couture/Editorial.")
+                spice_filter = "couture"
 
         if spice_filter:
             filtered = [x for x in pool if x.get("spice") == spice_filter]
@@ -275,12 +295,12 @@ class ZITMatrixSequencerNode:
                 "name": "Cosplay_Fallback",
                 "_universe": "parisian_noir",
                 "tier": "T5",
-                "spice": "boudoir",
+                "spice": "couture",
                 "framing": "cinematic widescreen 16:9",
-                "pose": "lounging in a confident hourglass silhouette",
+                "pose": "standing in a confident hourglass silhouette",
                 "expression": "captivating Parisian half-smirk",
-                "wardrobe": "plunging black Chantilly lace corset and ultra-sheer glossy black pantyhose",
-                "footwear": "red-sole patent stilettos",
+                "wardrobe": "tailored midnight-black velvet evening blazer over structured silk bodice and slim trousers",
+                "footwear": "pointed-toe black leather boots",
                 "env": "candlelit Parisian penthouse overlooking midnight rain",
                 "lighting": "warm candlelit chiaroscuro",
                 "optics": "50mm raw film photograph",
