@@ -79,6 +79,34 @@ class ZITMatrixSequencerNode:
         "🧠 Hybrid Ollama Synthesis (VRAM Auto-Purge keep_alive=0)"
     ]
 
+    EXPRESSION_GAZE_POOL = (
+        "dead-serious unsmiling editorial intensity, lips relaxed and closed, gaze angled slightly off-camera",
+        "genuine candid open-mouth laugh with natural eye crinkles and joyful teeth showing",
+        "warm full genuine smile showing teeth, relaxed cheeks, bright engaged eyes",
+        "pensive thoughtful expression, lips softly closed, eyes averted toward the side light",
+        "fierce focused unsmiling glare with subtle brow tension and poised chin",
+        "playful surprised expression with raised eyebrows and slightly parted lips",
+        "quiet serene neutral repose, soft downward gaze away from the lens",
+        "signature subtle knowing half-smirk with confident relaxed poise",
+    )
+
+    _REPETITIVE_EXPR_TOKENS = (
+        "micro-smirk",
+        "knowing smirk",
+        "half-smirk",
+        "sovereign gaze",
+        "sovereign direct gaze",
+        "micro-smile",
+    )
+
+    def _pick_diverse_expression(self, raw_expression: str, master_seed: int, slot_id: int, round_number: int) -> str:
+        raw = (raw_expression or "").strip()
+        low = raw.lower()
+        if not raw or any(tok in low for tok in self._REPETITIVE_EXPR_TOKENS):
+            idx = (int(master_seed) + int(slot_id) * 3 + int(round_number) * 5) % len(self.EXPRESSION_GAZE_POOL)
+            return self.EXPRESSION_GAZE_POOL[idx]
+        return raw
+
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -533,7 +561,12 @@ class ZITMatrixSequencerNode:
         framing_text = base_slot.get("framing", "medium")
         pose_text = base_slot.get("pose", "standing confidently")
         physics_text = base_slot.get("physics", "")
-        expression_text = base_slot.get("expression", "calm direct gaze with subtle knowing micro-smirk")
+        expression_text = self._pick_diverse_expression(
+            base_slot.get("expression", ""),
+            master_seed,
+            active_slot_idx,
+            round_number,
+        )
 
         # 6b. Subtlety & de-confliction safeguard for T3 & T4 only (T1/T2/T5 untouched)
         pose_text, scene_text, lighting_text = self._sanitize_t3_t4_fields(
