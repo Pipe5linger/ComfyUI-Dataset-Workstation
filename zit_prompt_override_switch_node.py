@@ -93,3 +93,52 @@ class ZITPromptOverrideSwitchNode:
         trig_note = f" | +LoRA triggers: {', '.join(appended_tags)}" if appended_tags else ""
         telemetry = f"🔀 {mode_tag} | {len(chosen.split())}w ({len(chosen)} chars){trig_note}"
         return (chosen, telemetry)
+
+
+class ZITManualPromptBypassNode:
+    """Compatibility bypass switch used by 05_Dataset_Template_Blank.json."""
+
+    MODES = [
+        "⚡ Automated Generator (PromptWorkstation)",
+        "✍️ Manual Prompt Override",
+    ]
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "mode": (cls.MODES, {"default": cls.MODES[0]}),
+                "manual_positive_prompt": ("STRING", {"default": "", "multiline": True}),
+                "manual_filename_prefix": (
+                    "STRING",
+                    {"default": "ZIT_Phase1_Studio/Manual/zit_manual", "multiline": False},
+                ),
+            },
+            "optional": {
+                "generator_prompt": ("STRING", {"forceInput": True}),
+                "generator_filename_prefix": ("STRING", {"forceInput": True}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("positive_prompt", "filename_prefix")
+    FUNCTION = "route_prompt"
+    CATEGORY = "Dataset Workstation/Core"
+
+    def route_prompt(
+        self,
+        mode: str,
+        manual_positive_prompt: str = "",
+        manual_filename_prefix: str = "ZIT_Phase1_Studio/Manual/zit_manual",
+        generator_prompt: str = "",
+        generator_filename_prefix: str = "",
+    ):
+        if "Manual" in (mode or ""):
+            return (
+                (manual_positive_prompt or "").strip(),
+                (manual_filename_prefix or "ZIT_Phase1_Studio/Manual/zit_manual").strip(),
+            )
+        return (
+            (generator_prompt or manual_positive_prompt or "").strip(),
+            (generator_filename_prefix or manual_filename_prefix or "ZIT_Phase1_Studio/Manual/zit_manual").strip(),
+        )

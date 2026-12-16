@@ -33,8 +33,9 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import Body, FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import Body, FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from PIL import Image
 import uvicorn
 
@@ -64,6 +65,26 @@ except ImportError:  # pragma: no cover - optional fallback
     send2trash = None
 
 app = FastAPI(title="Dataset Balance & Curation Studio")
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=["127.0.0.1", "localhost", "[::1]", "testserver"],
+)
+
+_LOCAL_ORIGINS = {"127.0.0.1", "localhost", "::1"}
+
+
+@app.middleware("http")
+async def enforce_local_origin_csrf(request: Request, call_next):
+    if request.method in ("POST", "PUT", "DELETE", "PATCH"):
+        origin = request.headers.get("origin")
+        if origin:
+            host = (urllib.parse.urlparse(origin).hostname or "").lower()
+            if host not in _LOCAL_ORIGINS:
+                return JSONResponse(
+                    status_code=403,
+                    content={"detail": f"Cross-origin request blocked: {origin}"},
+                )
+    return await call_next(request)
 
 DATA_DIR = BASE_DIR / "data"
 CONFIG_PATH = DATA_DIR / "dataset_450_config.json"

@@ -262,7 +262,7 @@ class OllamaCoherentPromptNode:
             5: "Lighting focus: Warm late-afternoon golden hour rake lighting casting rich warm highlights across epidermal contours."
         }
 
-        r_dir = round_directions_anatomy.get(round_num, "") if tier2 else round_directions_editorial.get(round_num, "")
+        r_dir = round_directions_anatomy.get(round_num, "") if is_adult else round_directions_editorial.get(round_num, "")
         if r_dir:
             hint += f" {r_dir}"
 
@@ -277,7 +277,7 @@ class OllamaCoherentPromptNode:
                         all_scenes.extend(items)
                 
                 if all_scenes:
-                    if tier2:
+                    if is_adult:
                         excl = ["alley", "cobblestone", "street", "metro", "rooftop", "rain", "outdoor", "urban", "neon", "nightscape", "club", "subterranean", "forest", "beach", "cliff", "garden", "park", "cafe", "restaurant", "market"]
                         valid_scenes = [s for s in all_scenes if not any(x in s.lower() for x in excl)]
                         valid_scenes = valid_scenes if valid_scenes else all_scenes
@@ -289,15 +289,15 @@ class OllamaCoherentPromptNode:
         except Exception as e:
             safe_print(f"[OllamaCoherentPromptNode] Failed to load scene vault: {e}")
 
-        user_msg = f"Generate a completely new {'anatomical' if tier2 else 'editorial'} scenario.{hint}"
+        user_msg = f"Generate a completely new {'anatomical' if is_adult else 'editorial'} scenario.{hint}"
 
         fallback_pose = pose_override.strip() if pose_override.strip() else "standing neutral, arms at sides"
 
         # ── Call Ollama ───────────────────────────────────────────────────────
         # For Tier 2, never leave a heavy 8B/uncensored model resident in VRAM alongside Lumina2 UNet
-        effective_keep_loaded = keep_model_loaded if not tier2 else False
+        effective_keep_loaded = keep_model_loaded if not is_adult else False
         result_json = _call_ollama(model_to_use, user_msg, sys_prompt, keep_loaded=effective_keep_loaded)
-        if tier2:
+        if is_adult:
             # Force immediate purge of uncensored model so full 12GB VRAM is ready for KSampler & Detailers
             _purge_vram(model_to_use)
 

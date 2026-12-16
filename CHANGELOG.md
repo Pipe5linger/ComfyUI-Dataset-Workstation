@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.3.1] - 2026-12-16
+
+### Fixed
+- **P0 `OllamaCoherentPromptNode` `NameError`**: Replaced undefined `tier2` references with `is_adult` across editorial and adult tier synthesis paths (`ollama_coherent_prompt_node.py`).
+- **Missing `ZITManualPromptBypassNode` in Workflow 05**: Restored `ZITManualPromptBypassNode` in `zit_prompt_override_switch_node.py` and registered it in `__init__.py` so `05_Dataset_Template_Blank.json` loads with zero missing nodes.
+- **Localhost CSRF & Host Guard (`tools/curation/dataset_450_webui.py`)**: Added `TrustedHostMiddleware` (localhost/127.0.0.1) and state-changing `Origin` header validation to block cross-origin requests from foreign browser tabs.
+- **Honest InsightFace Fallback Telemetry (`zit_biometric_culling_gate_node.py`)**: Emits `"biometric_status": "NOT_CHECKED"` and logs an explicit warning when InsightFace/OpenCV is unavailable instead of silently passing.
+- **Fresh-Clone Test Safety (`tests/test_content_packs.py`)**: Skips `test_adult_pack_enabled_mode` cleanly when the optional adult pack is not installed.
+
+---
+
 ## [2.3.0] - 2026-12-16
 
 ### Added

@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
@@ -106,6 +108,8 @@ def test_sfw_default_mode(monkeypatch):
 
 
 def test_adult_pack_enabled_mode(monkeypatch):
+    if not (ROOT / "data" / "packs" / "adult").exists():
+        pytest.skip("Optional adult pack not installed")
     monkeypatch.setenv("ZIT_ENABLE_ADULT_PACK", "1")
     cp.reload_pack_cache()
     zit_data.refresh_adult_content()

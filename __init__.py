@@ -1,6 +1,6 @@
 """
 Package : ComfyUI-Dataset-Workstation
-Version : 2.2.1 (Phase 1 Ground-Up Overhaul)
+Version : 2.3.1 (Phase 1 Ground-Up Overhaul)
 Purpose : Unified Synthetic Character LoRA Curation Pipeline
           Features Clean 5-Node Modular Core + Fault-Isolated Legacy Backwards Compatibility.
 """
@@ -64,9 +64,11 @@ except Exception as e:
     print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading ZITOutputPathNode: {e}")
 
 try:
-    from .zit_prompt_override_switch_node import ZITPromptOverrideSwitchNode
+    from .zit_prompt_override_switch_node import ZITPromptOverrideSwitchNode, ZITManualPromptBypassNode
     NODE_CLASS_MAPPINGS["ZITPromptOverrideSwitchNode"] = ZITPromptOverrideSwitchNode
     NODE_DISPLAY_NAME_MAPPINGS["ZITPromptOverrideSwitchNode"] = "🔀 3b. Prompt Override Switch (Auto vs Custom)"
+    NODE_CLASS_MAPPINGS["ZITManualPromptBypassNode"] = ZITManualPromptBypassNode
+    NODE_DISPLAY_NAME_MAPPINGS["ZITManualPromptBypassNode"] = "✍️ Manual Positive Prompt & Bypass Switch"
 except Exception as e:
     print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading ZITPromptOverrideSwitchNode: {e}")
 

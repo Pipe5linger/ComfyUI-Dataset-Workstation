@@ -239,18 +239,23 @@ class ZITBiometricCullingGateNode:
 
         # Optional InsightFace buffalo_l Golden Centroid check
         biometric_sim = -1.0
+        biometric_status = "NOT_CHECKED"
         passed_biometric = True
         raw_anchor = (golden_anchor_dir or "").strip()
         if raw_anchor:
-            anchor_path = Path(raw_anchor)
-            if not anchor_path.is_absolute() and not anchor_path.exists():
-                anchor_path = get_comfy_output_dir() / anchor_path
-            centroid = _get_golden_centroid(anchor_path)
-            if centroid is not None and cv2 is not None:
-                bgr_full = cv2.cvtColor(np.array(pil_img.convert("RGB")), cv2.COLOR_RGB2BGR)
-                emb = _extract_primary_embedding(bgr_full)
-                biometric_sim = round(float(emb @ centroid), 4) if emb is not None else 0.0
-                passed_biometric = biometric_sim >= effective_min_bio
+            if not HAS_INSIGHTFACE or cv2 is None:
+                print("[ZITBiometricCullingGate] WARNING: InsightFace/OpenCV unavailable — biometric identity NOT CHECKED!")
+            else:
+                anchor_path = Path(raw_anchor)
+                if not anchor_path.is_absolute() and not anchor_path.exists():
+                    anchor_path = get_comfy_output_dir() / anchor_path
+                centroid = _get_golden_centroid(anchor_path)
+                if centroid is not None:
+                    bgr_full = cv2.cvtColor(np.array(pil_img.convert("RGB")), cv2.COLOR_RGB2BGR)
+                    emb = _extract_primary_embedding(bgr_full)
+                    biometric_sim = round(float(emb @ centroid), 4) if emb is not None else 0.0
+                    passed_biometric = biometric_sim >= effective_min_bio
+                    biometric_status = "PASS" if passed_biometric else "FAIL"
 
         # Quality Gate Check
         passed_pore = lap_score >= min_dermal_pore_score
@@ -314,6 +319,7 @@ class ZITBiometricCullingGateNode:
             "uniformity_std": uniformity_std,
             "quality_flags": quality_metrics.get("flags", []),
             "biometric_sim": biometric_sim,
+            "biometric_status": biometric_status,
             "min_biometric_sim": effective_min_bio,
             "culling_status": status,
             "training_caption": training_caption_txt.strip(),

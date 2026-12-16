@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-dataset-workstation"
 description = "Cross-platform, SFW-by-default ComfyUI custom-node suite, deterministic 5-tier pose/wardrobe matrix (2,275 poses), dual-channel prompt/caption compiler, and FastAPI curation studio for model-agnostic character LoRA datasets (Flux, SDXL, Z-Image-Turbo, and more)."
-version = "2.3.0"
+version = "2.3.1"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
