@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.3.0] - 2026-12-16
+
+### Added
+- **Bokeh-Safe Tiled Quality Metrics (`tools/curation/image_quality.py`, `ZITBiometricCullingGateNode`)**: Pure-PIL 8×8 tiled 90th-percentile Laplacian sharpness, Gaussian-residual noise RMS, and grayscale uniformity std (`FAIL_FLAT_FRAME` guard on blank/corrupt frames).
+- **Zero-GPU Caption Coverage & Phase 2 Budget Analyzer (`tools/curation/caption_coverage.py`, `GET /api/coverage`)**: Scans captions across 6 axes (`view`, `angle`, `lighting`, `setting`, `outfit`, `expression`), enforces the Phase 2 `<=10%` hosiery/sheer budget, and renders clickable filter chips in the Studio cockpit.
+- **Conflict-Aware Server-Side Undo & Recycle Bin Purge (`tools/curation/undo_manager.py`, `GET/POST /api/undo`)**: Thread-safe 1-step bulk undo (`Auto-Fill S/A`) with manual-edit conflict skipping, plus `Send2Trash` Recycle Bin routing for `/api/purge_rejected`.
+- **Guarded VRAM & Ollama Memory Release (`tools/curation/memory_release.py`, `POST /api/system/free_memory`)**: Refuses if ComfyUI, JoyCaption, or Visual QA is active; otherwise unloads idle ComfyUI & Ollama models and reports measured RAM/VRAM delta.
+- **Wilson-Score Hybrid Calibration Ranking & Contact-Sheet Export (`tools/curation/calibration_eval.py`, `POST /api/calibration/export_grid`)**: Combines 95% Wilson lower-bound pass confidence with InsightFace BioSim and exports labelled PNG comparison grids.
+- **Declarative Appearance Policy (`tools/curation/appearance_policy.py`, `ZITPromptCaptionCompilerNode`, `POST /api/caption/preview_policy`)**: Per-trait `"omit"` / `"describe"` toggles (`hair`, `makeup`, `glasses`, `jewelry`, `nails`) in character profiles.
+- **Automated Privacy & Local-Path CI Guard (`tests/test_privacy_guard.py`)**: Scans tracked and unstaged working-tree files for hardcoded Windows user paths, API tokens, and optional `.privacy-names`.
+
+---
+
 ## [2.2.1] - 2026-12-16
 
 ### Added

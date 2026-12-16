@@ -17,6 +17,14 @@ try:
 except ModuleNotFoundError:
     folder_paths = None
 
+try:
+    from .tools.curation.appearance_policy import apply_appearance_policy
+except Exception:
+    try:
+        from tools.curation.appearance_policy import apply_appearance_policy
+    except Exception:
+        apply_appearance_policy = None
+
 class ZITPromptCaptionCompilerNode:
     @classmethod
     def INPUT_TYPES(cls):
@@ -288,6 +296,8 @@ class ZITPromptCaptionCompilerNode:
         
         # Scrub invariant patterns
         scrubbed_variables = self._strip_invariants(raw_variable_caption, character_profile.get("invariant_strip_regex", []))
+        if apply_appearance_policy is not None and isinstance(character_profile.get("appearance_policy"), dict):
+            scrubbed_variables = apply_appearance_policy(scrubbed_variables, character_profile["appearance_policy"])
         training_caption_txt = f"{trigger}, {scrubbed_variables}".strip(", ")
 
         # 5. Dedicated Face Detailer Dynamic Micro-Prompt

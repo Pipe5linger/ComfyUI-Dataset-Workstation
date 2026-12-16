@@ -32,6 +32,13 @@
     "low relaxed updo with soft face-framing strands"
   ],
   "negative_prompt_anchor": "plastic skin, airbrushed, cartoon, 3d render, anime, deformed, blurry, extra limbs, bad hands, mutated fingers, orange skin, bronzer, spray tan, duplicate person, watermark, text",
+  "appearance_policy": {
+    "hair": "omit",
+    "makeup": "describe",
+    "glasses": "describe",
+    "jewelry": "describe",
+    "nails": "omit"
+  },
   "invariant_strip_regex": [
     "\\bsubject_a\\b",
     "\\b(?:warm\\s+)?brown\\s+eyes\\b",

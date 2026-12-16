@@ -609,6 +609,19 @@
         .shortcuts-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--silver); }
         .shortcut-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
         kbd { display: inline-block; padding: 2px 7px; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--silver-bright); background: #0a0a12; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; }
+        .coverage-panel { margin: 10px 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.22); }
+        .coverage-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+        .coverage-advice { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+        .coverage-note { font-size: 11.5px; padding: 5px 9px; border-radius: 6px; border: 1px solid rgba(125,211,252,0.25); background: rgba(14,165,233,0.08); color: #e0f2fe; }
+        .coverage-note.warn { border-color: rgba(252,211,77,0.38); background: rgba(245,158,11,0.12); color: #fef3c7; }
+        .coverage-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+        .coverage-axis { padding: 7px 9px; border-radius: 8px; background: rgba(9, 9, 18, 0.65); border: 1px solid rgba(255,255,255,0.08); }
+        .coverage-axis-title { font-size: 11px; font-weight: 700; color: var(--silver-bright); margin-bottom: 5px; display: flex; justify-content: space-between; }
+        .coverage-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+        .cov-chip { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); color: var(--silver); cursor: pointer; }
+        .cov-chip.present { border-color: rgba(110,231,183,0.4); color: #d1fae5; background: rgba(16,185,129,0.12); }
+        .cov-chip.thin { border-color: rgba(252,211,77,0.45); color: #fef3c7; background: rgba(245,158,11,0.12); }
+        .cov-chip.active { border-color: #38bdf8; background: rgba(56,189,248,0.25); color: #fff; font-weight: 700; }
     </style>
 </head>
 <body>
@@ -622,6 +635,7 @@
         <span class="hud-chip" id="overallBadge" style="font-weight:800;">📊 Accepted: 0 / 450</span>
         <span class="hud-chip"><span class="hud-dot" id="comfyDot"></span> <span id="comfyText">ComfyUI</span></span>
         <span class="hud-chip">GPU <div class="vram-bar"><div class="vram-fill" id="vramFill" style="width:0%"></div></div> <span id="vramText">0 GB</span></span>
+        <button class="btn btn-ghost" id="btnFreeMem" onclick="freeSystemMemory()" title="Safely unload idle ComfyUI & Ollama VRAM">🧹 Free Mem</button>
         <button class="btn btn-ghost" id="btnCalibModal" onclick="openCalibrationModal()" style="border-color:#a855f7; color:#e9d5ff;">🧪 Calibration Lab</button>
         <button class="btn btn-ghost" id="btnRefDrawer" onclick="toggleRefDrawer()">🧬 Ref Sheet</button>
         <button class="btn btn-ghost" id="btnShortcuts" onclick="toggleShortcutsModal()" title="Keyboard Shortcuts (?)">⌨️ ?</button>
@@ -654,6 +668,7 @@
             <button class="btn btn-ghost" id="btnToggleCockpit" onclick="toggleCockpitDrawer()" title="Show or hide 65-Slot Matrix, ComfyUI Dispatcher, Staging & Global LoRA Stack">▸ Pipeline &amp; 65-Slot Matrix</button>
             <button class="btn btn-ghost" onclick="openQuotaModal()">⚙️ Edit Slot Quotas</button>
             <button class="btn btn-green" onclick="autoFillSlots()">✨ Auto-Fill from S/A</button>
+            <button class="btn btn-ghost" id="btnUndoBulk" onclick="undoLastAction()" style="display:none; border-color:#fcd34d; color:#fef3c7;">↩ Undo</button>
             <button class="btn btn-blue" id="btnRunQa" onclick="runVisualQA()">👁️ Run Visual QA</button>
             <button class="chip" id="btnAutoQa" onclick="toggleAutoQa()" title="Automatically run Visual QA when ComfyUI finishes a queue">🤖 Auto-QA: OFF</button>
             <button class="btn btn-red" onclick="purgeRejected()">🗑️ Purge B/C/F / Skipped</button>
@@ -678,6 +693,20 @@
             </span>
         </div>
         <div id="slotMatrixRows"></div>
+    </div>
+
+    <div class="coverage-panel" id="coveragePanel">
+        <div class="coverage-head">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <b style="font-size:12px; color:var(--silver-bright);">🧭 Caption Coverage &amp; Phase 2 Budget</b>
+                <span id="coverageHonestyBadge" class="badge">Loading...</span>
+                <span id="coverageHosieryBadge" class="badge">Hosiery: 0%</span>
+                <button class="btn btn-ghost" id="btnClearCovFilter" onclick="clearCoverageFilter()" style="display:none; padding:2px 8px; font-size:11px; border-color:#38bdf8; color:#e0f2fe;">✕ Clear Coverage Filter</button>
+            </div>
+            <button class="btn btn-ghost" onclick="loadCoverage()" style="padding:2px 8px; font-size:11px;">↻ Refresh Coverage</button>
+        </div>
+        <div id="coverageAdvice" class="coverage-advice"></div>
+        <div id="coverageAxes" class="coverage-axes"></div>
     </div>
 
     <!-- Dual Pipeline Row: ComfyUI Deficit Queueing + Staging & JoyCaption -->
@@ -1138,7 +1167,9 @@ async function fetchRenders(force = false) {
         if (force || fp !== lastFingerprint) {
             lastFingerprint = fp;
             if (!isUserInteracting() || force) renderCards();
+            loadCoverage();
         }
+        refreshUndoOffer();
     } catch (e) {
         console.error('fetchRenders error:', e);
     }
@@ -1309,9 +1340,12 @@ function applySortSearch(list) {
     return out;
 }
 
+let activeCoverageFilter = null; // { label, filenames: Set<string> }
+
 function renderCards() {
     const container = document.getElementById('grid');
     let list = cachedRenders.filter(r => {
+        if (activeCoverageFilter && !activeCoverageFilter.filenames.has(r.filename)) return false;
         if (currentTier === 'SKIPPED') return r.is_skipped;
         if (currentTier === 'FLAGGED') return r.rpg_tier === 'F' || (r.defect_flags || []).length > 0;
         if (r.is_skipped) return false;
@@ -1543,10 +1577,125 @@ async function autoFillSlots() {
     const data = await res.json();
     showToast(data.message || 'Auto-fill complete', res.ok ? 'ok' : 'err');
     await fetchRenders(true);
+    await refreshUndoOffer();
+}
+
+async function refreshUndoOffer() {
+    const btn = document.getElementById('btnUndoBulk');
+    if (!btn) return;
+    try {
+        const res = await fetch('/api/undo');
+        if (!res.ok) return;
+        const data = await res.json();
+        const u = data.undo;
+        if (u && u.count > 0) {
+            btn.style.display = 'inline-flex';
+            btn.textContent = `↩ Undo ${u.label} (${u.count})`;
+        } else {
+            btn.style.display = 'none';
+        }
+    } catch (_) {}
+}
+
+async function undoLastAction() {
+    const res = await fetch('/api/undo', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ workspace_dir: appConfig.workspace_dir })
+    });
+    const data = await res.json();
+    showToast(data.message || data.detail || 'Undo complete', res.ok ? 'ok' : 'warn');
+    await fetchRenders(true);
+    await refreshUndoOffer();
+}
+
+async function freeSystemMemory() {
+    const btn = document.getElementById('btnFreeMem');
+    if (btn) btn.disabled = true;
+    try {
+        const res = await fetch('/api/system/free_memory', { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) {
+            showToast(data.detail || 'GPU busy — memory not freed', 'warn');
+            return;
+        }
+        const vramMsg = data.vram_freed_gb !== null && data.vram_freed_gb !== undefined
+            ? `VRAM freed: ${data.vram_freed_gb} GB (${data.vram_after_gb}/${data.vram_total_gb} GB used)`
+            : `ComfyUI: ${data.comfyui}`;
+        const ollamaMsg = (data.ollama_unloaded && data.ollama_unloaded.length)
+            ? ` · Ollama unloaded: ${data.ollama_unloaded.join(', ')}`
+            : '';
+        showToast(`🧹 ${vramMsg}${ollamaMsg}`, 'ok');
+    } catch (e) {
+        showToast('Failed to contact memory release endpoint', 'err');
+    } finally {
+        if (btn) btn.disabled = false;
+    }
+}
+
+async function loadCoverage() {
+    const panel = document.getElementById('coveragePanel');
+    if (!panel) return;
+    try {
+        const res = await fetch('/api/coverage?pool=active');
+        if (!res.ok) return;
+        const cov = await res.json();
+        const badge = document.getElementById('coverageHonestyBadge');
+        if (badge) badge.textContent = `${cov.captioned} / ${cov.total} captioned`;
+        const hBadge = document.getElementById('coverageHosieryBadge');
+        if (hBadge && cov.phase2_budget) {
+            const pb = cov.phase2_budget;
+            hBadge.textContent = `Hosiery: ${pb.hosiery_count}/${cov.captioned} (${pb.hosiery_pct}%)`;
+            hBadge.style.borderColor = pb.hosiery_over_budget ? 'rgba(244,63,94,0.65)' : 'rgba(110,231,183,0.45)';
+            hBadge.style.color = pb.hosiery_over_budget ? '#ffe4e6' : '#d1fae5';
+        }
+        const advEl = document.getElementById('coverageAdvice');
+        if (advEl) {
+            advEl.innerHTML = (cov.advice || []).map(a =>
+                `<div class="coverage-note ${a.tone === 'warn' ? 'warn' : ''}">${a.tone === 'warn' ? '⚠️ ' : 'ℹ️ '}${escapeHtml(a.text)}</div>`
+            ).join('');
+        }
+        const axesEl = document.getElementById('coverageAxes');
+        if (axesEl) {
+            axesEl.innerHTML = (cov.axes || []).map(ax => {
+                const chips = ax.buckets.map(b => {
+                    const cls = ['cov-chip'];
+                    if (b.count > 0) cls.push(b.thin ? 'thin' : 'present');
+                    if (activeCoverageFilter && activeCoverageFilter.key === `${ax.id}:${b.id}`) cls.push('active');
+                    const payload = JSON.stringify(b.filenames || []).replace(/"/g, '&quot;');
+                    return `<button class="${cls.join(' ')}" onclick="filterByCoverageBucket('${ax.id}:${b.id}', '${escapeHtml(ax.label)}: ${escapeHtml(b.label)}', ${payload})">${escapeHtml(b.label)} (${b.count})</button>`;
+                }).join('');
+                return `<div class="coverage-axis"><div class="coverage-axis-title"><span>${escapeHtml(ax.label)}</span><span style="color:var(--silver-dim);font-weight:400;">${ax.present}/${ax.buckets.length}</span></div><div class="coverage-chips">${chips}</div></div>`;
+            }).join('');
+        }
+    } catch (_) {}
+}
+
+function filterByCoverageBucket(key, label, filenames) {
+    if (activeCoverageFilter && activeCoverageFilter.key === key) {
+        clearCoverageFilter();
+        return;
+    }
+    activeCoverageFilter = { key, label, filenames: new Set(filenames || []) };
+    const btn = document.getElementById('btnClearCovFilter');
+    if (btn) {
+        btn.style.display = 'inline-flex';
+        btn.textContent = `✕ Filter: ${label} (${activeCoverageFilter.filenames.size})`;
+    }
+    renderCards();
+    loadCoverage();
+}
+
+function clearCoverageFilter() {
+    activeCoverageFilter = null;
+    const btn = document.getElementById('btnClearCovFilter');
+    if (btn) btn.style.display = 'none';
+    renderCards();
+    loadCoverage();
 }
 
 async function purgeRejected() {
-    if (!confirm('Permanently delete files on disk for all unaccepted B/C/F-tier / Mutated / Skipped renders in the active workspace? Accepted renders are never touched.')) return;
+    if (!confirm('Move rejected/skipped/B/C/F-tier files in the active workspace to Recycle Bin (or delete if unavailable)? Accepted renders are never touched.')) return;
     const res = await fetch('/api/purge_rejected', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -1555,6 +1704,7 @@ async function purgeRejected() {
     const data = await res.json();
     showToast(data.message || 'Purge complete', res.ok ? 'ok' : 'err');
     await fetchRenders(true);
+    await refreshUndoOffer();
 }
 
 async function queueDeficitComfy(dryRun) {
@@ -2384,6 +2534,7 @@ init();
                     <b style="font-size:13px; color:var(--silver-bright);">🏆 Live Calibration Leaderboard <span id="calibCountBadge" style="font-weight:400; color:var(--silver-dim); font-size:11.5px;">(0 renders)</span></b>
                     <div style="display:flex; gap:8px;">
                         <button class="btn btn-ghost" onclick="refreshCalibrationLeaderboard()">🔄 Refresh</button>
+                        <button class="btn btn-ghost" onclick="exportCalibrationGrid()" style="padding:4px 10px; font-size:11.5px;">🖼️ Export Contact Sheet</button>
                         <button class="btn btn-ghost" onclick="switchGridToCalibration()">📁 Switch Main Grid to This Folder</button>
                     </div>
                 </div>
@@ -2395,6 +2546,8 @@ init();
                                 <th style="padding:6px 8px;">Stage</th>
                                 <th style="padding:6px 8px;">Renders</th>
                                 <th style="padding:6px 8px;">Pass %</th>
+                                <th style="padding:6px 8px;">Wilson</th>
+                                <th style="padding:6px 8px;">Hybrid</th>
                                 <th style="padding:6px 8px;">Mean BioSim</th>
                                 <th style="padding:6px 8px;">Min BioSim</th>
                                 <th style="padding:6px 8px;">Mean Pore</th>
@@ -2402,7 +2555,7 @@ init();
                             </tr>
                         </thead>
                         <tbody id="calibLeaderboardBody">
-                            <tr><td colspan="8" style="padding:14px; text-align:center; color:var(--silver-dim);">No calibration renders in this folder yet. Launch Stage 0 to begin!</td></tr>
+                            <tr><td colspan="10" style="padding:14px; text-align:center; color:var(--silver-dim);">No calibration renders in this folder yet. Launch Stage 0 to begin!</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -2534,7 +2687,7 @@ async function refreshCalibrationLeaderboard() {
     document.getElementById('calibCountBadge').textContent = `(${data.total_renders} / ${data.expected_renders || '?'} renders)`;
     const tbody = document.getElementById('calibLeaderboardBody');
     if (!data.rows || !data.rows.length) {
-        tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color:var(--silver-dim);">No calibration renders in this folder yet. Launch Stage 0 to begin!</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" style="padding:14px; text-align:center; color:var(--silver-dim);">No calibration renders in this folder yet. Launch Stage 0 to begin!</td></tr>';
         return;
     }
     tbody.innerHTML = data.rows.map((r, i) => `
@@ -2543,12 +2696,28 @@ async function refreshCalibrationLeaderboard() {
             <td style="padding:6px 8px; color:var(--silver-dim);">${r.stage}</td>
             <td style="padding:6px 8px;">${r.count}</td>
             <td style="padding:6px 8px;">${r.pass_pct}% (${r.passed}/${r.count})</td>
+            <td style="padding:6px 8px;">${r.wilson_score !== undefined ? r.wilson_score.toFixed(4) : 'N/A'}</td>
+            <td style="padding:6px 8px; font-weight:700; color:#7dd3fc;">${r.hybrid_score !== undefined ? r.hybrid_score.toFixed(4) : 'N/A'}</td>
             <td style="padding:6px 8px; font-weight:700;">${r.mean_bio !== null ? r.mean_bio.toFixed(4) : 'N/A'}</td>
             <td style="padding:6px 8px;">${r.min_bio !== null ? r.min_bio.toFixed(4) : 'N/A'}</td>
             <td style="padding:6px 8px;">${r.mean_pore !== null ? r.mean_pore : 'N/A'}</td>
             <td style="padding:6px 8px;">${r.mean_rg !== null ? r.mean_rg : 'N/A'}</td>
         </tr>
     `).join('');
+}
+
+async function exportCalibrationGrid() {
+    const ws = document.getElementById('calibOutputDir').value.trim();
+    if (!ws) return showToast('Enter a calibration output directory first.', 'warn');
+    const res = await fetch('/api/calibration/export_grid', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ workspace_dir: ws })
+    });
+    const data = await res.json();
+    if (!res.ok) return showToast(data.detail || 'Contact sheet export failed', 'err');
+    showToast(`🖼️ Exported ${data.filename} (${data.candidates} candidate(s))`, 'ok');
+    if (data.url) window.open(data.url, '_blank');
 }
 
 async function promoteCalibrationWinner() {

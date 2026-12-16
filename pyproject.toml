@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-dataset-workstation"
 description = "Cross-platform, SFW-by-default ComfyUI custom-node suite, deterministic 5-tier pose/wardrobe matrix (2,275 poses), dual-channel prompt/caption compiler, and FastAPI curation studio for model-agnostic character LoRA datasets (Flux, SDXL, Z-Image-Turbo, and more)."
-version = "2.2.1"
+version = "2.3.0"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -12,6 +12,8 @@ dependencies = [
     "fastapi>=0.110.0",
     "uvicorn[standard]>=0.29.0",
     "pydantic>=2.6.0",
+    "psutil>=5.9.8",
+    "Send2Trash>=1.8",
 ]
 
 [project.urls]

@@ -28,6 +28,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -51,6 +52,16 @@ from zit_paths import (  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import recipe_core  # noqa: E402
 import vision_synthesis  # noqa: E402
+from caption_coverage import analyze_captions  # noqa: E402
+from memory_release import MemoryReleaseBusy, free_workstation_memory  # noqa: E402
+from undo_manager import UndoSnapshot, clear_undo, normalize_state, peek_undo, take_undo  # noqa: E402
+from appearance_policy import apply_appearance_policy, resolve_policy  # noqa: E402
+from calibration_eval import build_contact_sheet, hybrid_rank_score, wilson_lower_bound  # noqa: E402
+
+try:
+    from send2trash import send2trash
+except ImportError:  # pragma: no cover - optional fallback
+    send2trash = None
 
 app = FastAPI(title="Dataset Balance & Curation Studio")
 
@@ -1114,6 +1125,7 @@ def auto_fill_slots(body: dict = Body(default={})):
     rpg_priority = {"S": 3, "A": 2, "B": 1}
     filled_count = 0
     touched_slots: List[int] = []
+    undo_snap = UndoSnapshot("Auto-Fill S/A")
 
     for sid_str, sc in slot_cov.items():
         sid = int(sid_str)
@@ -1151,17 +1163,30 @@ def auto_fill_slots(body: dict = Body(default={})):
             if taken >= deficit:
                 break
             entry = _find_entry_on_disk(ws, cand["filename"])
+            before_state = {
+                "is_locked": bool(cand.get("is_locked", False)),
+                "is_skipped": bool(cand.get("is_skipped", False)),
+                "rpg_tier": str(cand.get("rpg_tier") or ""),
+            }
+            after_state = {
+                "is_locked": True,
+                "is_skipped": False,
+                "rpg_tier": before_state["rpg_tier"],
+            }
             _upsert_render_row(ws, entry, {"is_locked": True, "is_skipped": False})
+            undo_snap.note(cand["filename"], before_state, after_state)
             existing_rounds.add(cand["round_number"])
             taken += 1
             filled_count += 1
         if taken > 0:
             touched_slots.append(sid)
 
+    undo_snap.commit(ws)
     return {
         "status": "ok",
         "filled_count": filled_count,
         "touched_slots": touched_slots,
+        "undo_available": peek_undo(ws),
         "message": f"Auto-accepted {filled_count} candidate(s) across {len(touched_slots)} underfilled slot(s).",
     }
 
@@ -1185,6 +1210,9 @@ def purge_rejected(body: dict = Body(default={})):
 
     deleted_renders = 0
     deleted_files = 0
+    permanent = bool(body.get("permanent", False))
+    use_trash = (send2trash is not None) and (not permanent)
+    trash_mode = "recycle_bin" if use_trash else "permanent"
     norm_ws = os.path.normcase(os.path.normpath(ws))
     conn = get_db()
     cur = conn.cursor()
@@ -1207,7 +1235,10 @@ def purge_rejected(body: dict = Body(default={})):
         for p in candidates:
             if p.exists() and p.is_file():
                 try:
-                    p.unlink()
+                    if use_trash:
+                        send2trash(str(p))
+                    else:
+                        p.unlink()
                     deleted_files += 1
                     removed_any = True
                 except Exception:
@@ -1221,12 +1252,15 @@ def purge_rejected(body: dict = Body(default={})):
 
     conn.commit()
     conn.close()
+    clear_undo(ws)
     invalidate_cache()
+    mode_label = "moved to Recycle Bin" if use_trash else "permanently removed"
     return {
         "status": "ok",
         "deleted_renders": deleted_renders,
         "deleted_files": deleted_files,
-        "message": f"Purged {deleted_renders} rejected/mutated render(s) ({deleted_files} files removed).",
+        "trash_mode": trash_mode,
+        "message": f"Purged {deleted_renders} rejected/mutated render(s) ({deleted_files} files {mode_label}).",
     }
 
 
@@ -2328,13 +2362,18 @@ def get_calibration_leaderboard(workspace_dir: str = Query(...)):
         bios = g["bios"]
         pores = g["pores"]
         rgs = g["rgs"]
+        mean_bio = round(sum(bios) / len(bios), 4) if bios else None
+        wilson = round(wilson_lower_bound(g["passed"], g["count"]), 4)
+        hybrid = hybrid_rank_score(wilson, mean_bio)
         rows.append({
             "label": g["label"],
             "stage": g["stage"],
             "count": g["count"],
             "passed": g["passed"],
             "pass_pct": round((g["passed"] / g["count"]) * 100.0, 1) if g["count"] else 0.0,
-            "mean_bio": round(sum(bios) / len(bios), 4) if bios else None,
+            "wilson_score": wilson,
+            "hybrid_score": hybrid,
+            "mean_bio": mean_bio,
             "min_bio": round(min(bios), 4) if bios else None,
             "max_bio": round(max(bios), 4) if bios else None,
             "mean_pore": round(sum(pores) / len(pores), 1) if pores else None,
@@ -2342,8 +2381,52 @@ def get_calibration_leaderboard(workspace_dir: str = Query(...)):
             "files": g["files"],
         })
 
-    rows.sort(key=lambda r: (r["mean_bio"] if r["mean_bio"] is not None else -1.0, r["pass_pct"]), reverse=True)
+    rows.sort(
+        key=lambda r: (
+            r["hybrid_score"],
+            r["mean_bio"] if r["mean_bio"] is not None else -1.0,
+            r["pass_pct"],
+        ),
+        reverse=True,
+    )
     return {"rows": rows, "total_renders": len(metas), "expected_renders": len(manifest)}
+
+
+@app.post("/api/calibration/export_grid")
+def export_calibration_grid(body: dict = Body(...)):
+    """Render a labelled PNG contact sheet comparing top calibration candidates."""
+    ws = str(body.get("workspace_dir") or "").strip()
+    if not ws or not Path(ws).exists():
+        raise HTTPException(status_code=404, detail="Calibration workspace directory not found")
+    max_cols = max(1, min(8, int(body.get("max_cols", 4))))
+    thumb_size = max(128, min(768, int(body.get("thumb_size", 384))))
+    lb = get_calibration_leaderboard(ws)
+    try:
+        out_path = build_contact_sheet(
+            Path(ws),
+            lb["rows"],
+            max_cols=max_cols,
+            thumb_size=thumb_size,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    return {
+        "status": "ok",
+        "filename": out_path.name,
+        "path": str(out_path),
+        "candidates": len(lb["rows"]),
+        "url": f"/images/{out_path.name}?workspace_dir={urllib.parse.quote(ws)}",
+    }
+
+
+@app.post("/api/caption/preview_policy")
+def preview_appearance_policy(body: dict = Body(...)):
+    """Preview declarative appearance policy filtering on a sample caption."""
+    caption = str(body.get("caption") or "")
+    policy = body.get("policy") if isinstance(body.get("policy"), dict) else {}
+    resolved = resolve_policy(policy)
+    cleaned = apply_appearance_policy(caption, resolved)
+    return {"original": caption, "cleaned": cleaned, "policy": resolved}
 
 
 @app.post("/api/calibration/promote")
@@ -2699,6 +2782,121 @@ def get_hud():
         _HUD_CACHE["vram_time"] = now
 
     return {"comfy": comfy_info, "vram": _HUD_CACHE["vram_info"]}
+
+
+@app.get("/api/undo")
+def get_undo_offer(workspace_dir: Optional[str] = Query(None)):
+    cfg = load_config()
+    ws = str(workspace_dir or cfg["workspace_dir"]).strip()
+    return {"undo": peek_undo(ws)}
+
+
+@app.post("/api/undo")
+def apply_undo(body: dict = Body(default={})):
+    """Restore the last bulk triage snapshot, skipping rows modified since."""
+    cfg = load_config()
+    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    snap = take_undo(ws)
+    if not snap:
+        raise HTTPException(status_code=404, detail="No undo snapshot available")
+
+    restored = 0
+    skipped_conflicts: List[str] = []
+    conn = get_db()
+    cur = conn.cursor()
+    for fname, entry_snap in snap["rows"].items():
+        rkey = make_render_key(ws, fname)
+        cur.execute(
+            "SELECT is_locked, is_skipped, rpg_tier FROM dataset_renders WHERE render_key = ?",
+            (rkey,),
+        )
+        row = cur.fetchone()
+        if row is None:
+            skipped_conflicts.append(fname)
+            continue
+        current = {
+            "is_locked": bool(row[0]),
+            "is_skipped": bool(row[1]),
+            "rpg_tier": str(row[2] or ""),
+        }
+        if normalize_state(current) != normalize_state(entry_snap["after"]):
+            skipped_conflicts.append(fname)
+            continue
+        try:
+            disk_entry = _find_entry_on_disk(ws, fname)
+            _upsert_render_row(ws, disk_entry, entry_snap["before"])
+            restored += 1
+        except Exception:
+            skipped_conflicts.append(fname)
+    conn.close()
+
+    return {
+        "status": "ok",
+        "label": snap["label"],
+        "restored": restored,
+        "skipped_conflicts": skipped_conflicts,
+        "message": (
+            f"Undid '{snap['label']}': restored {restored} render(s)"
+            + (f" ({len(skipped_conflicts)} skipped due to newer edits)." if skipped_conflicts else ".")
+        ),
+    }
+
+
+@app.get("/api/coverage")
+def get_caption_coverage(
+    workspace_dir: Optional[str] = Query(None),
+    pool: str = Query("active"),
+):
+    """Zero-GPU caption coverage & Phase 2 hosiery budget analysis."""
+    cfg = load_config()
+    ws = str(workspace_dir or cfg["workspace_dir"]).strip()
+    ws_path = Path(ws)
+    feed = get_renders(tier="ALL", workspace_dir=ws)
+    renders = feed.get("renders", [])
+
+    pool_norm = (pool or "active").strip().lower()
+    if pool_norm == "accepted":
+        selected = [r for r in renders if r.get("is_locked") and not r.get("is_skipped")]
+    else:
+        selected = [r for r in renders if not r.get("is_skipped")]
+
+    items: List[dict] = []
+    for r in selected:
+        fname = r["filename"]
+        txt_path = ws_path / f"{Path(fname).stem}.txt"
+        cap = ""
+        if txt_path.exists() and txt_path.is_file():
+            try:
+                cap = txt_path.read_text(encoding="utf-8", errors="replace")
+            except Exception:
+                cap = ""
+        if not cap.strip():
+            cap = str(r.get("training_caption") or "")
+        items.append({"filename": fname, "caption": cap})
+
+    report = analyze_captions(items)
+    report["pool"] = pool_norm
+    report["workspace_dir"] = ws
+    return report
+
+
+@app.post("/api/system/free_memory")
+def free_system_memory():
+    """Guarded VRAM & Ollama memory release (refuses if ComfyUI/JoyCaption/QA is active)."""
+    cfg = load_config()
+    with _CAPTION_LOCK:
+        cap_running = bool(_CAPTION_JOB.get("running"))
+    with _QA_LOCK:
+        qa_running = bool(_QA_JOB.get("running"))
+    try:
+        result = free_workstation_memory(
+            comfy_url=str(cfg.get("comfy_url") or COMFY_URL),
+            caption_running=cap_running,
+            qa_running=qa_running,
+        )
+        return result
+    except MemoryReleaseBusy as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
 
 
 @app.get("/api/master_reference")

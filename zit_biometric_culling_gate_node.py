@@ -44,6 +44,14 @@ except Exception:
     FaceAnalysis = None
     HAS_INSIGHTFACE = False
 
+try:
+    from .tools.curation.image_quality import compute_image_quality
+except Exception:
+    try:
+        from tools.curation.image_quality import compute_image_quality
+    except Exception:
+        compute_image_quality = None
+
 _FACE_APP = None
 _CENTROID_CACHE: Dict[str, Tuple[tuple, np.ndarray]] = {}
 
@@ -216,6 +224,9 @@ class ZITBiometricCullingGateNode:
         # Face crop & metrics
         face_crop = self._extract_face_crop(pil_img)
         lap_score, rg_ratio = self._compute_dermal_metrics(face_crop)
+        quality_metrics = compute_image_quality(pil_img) if compute_image_quality is not None else {}
+        uniformity_std = quality_metrics.get("uniformity_std")
+        passed_flat = True if uniformity_std is None else (float(uniformity_std) >= 12.0)
 
         slot_in_tier = slot_payload.get("slot_in_tier", slot_id + 1)
         # Tier- & angle-aware biometric threshold (frontal T1/T2 stays strict; profiles & distant T3-T5 relax slightly)
@@ -244,10 +255,12 @@ class ZITBiometricCullingGateNode:
         # Quality Gate Check
         passed_pore = lap_score >= min_dermal_pore_score
         passed_color = rg_ratio <= max_rg_ratio_guard
-        is_pass = (passed_pore and passed_color and passed_biometric) if enable_culling_gate else True
+        is_pass = (passed_flat and passed_pore and passed_color and passed_biometric) if enable_culling_gate else True
 
         if is_pass:
             status = "PASS (10/10)"
+        elif not passed_flat:
+            status = "FAIL_FLAT_FRAME"
         elif not passed_biometric:
             status = "FAIL_BIOMETRIC_DRIFT"
         elif not passed_pore:
@@ -296,6 +309,10 @@ class ZITBiometricCullingGateNode:
             "is_bare_face": slot_payload.get("is_bare_face", False),
             "dermal_pore_score": lap_score,
             "rg_color_ratio": rg_ratio,
+            "tiled_sharpness_p90": quality_metrics.get("tiled_sharpness_p90"),
+            "noise_rms": quality_metrics.get("noise_rms"),
+            "uniformity_std": uniformity_std,
+            "quality_flags": quality_metrics.get("flags", []),
             "biometric_sim": biometric_sim,
             "min_biometric_sim": effective_min_bio,
             "culling_status": status,
