@@ -1,5 +1,5 @@
 # ==============================================================================
-# ComfyUI-ZIT-Dataset-Workstation (.gitignore)
+# ComfyUI-Dataset-Workstation (.gitignore)
 # ==============================================================================
 
 # Python & Testing Artifacts
@@ -139,3 +139,8 @@ scripts/post_caption_and_train.py
 scripts/run_pure_pose_sweep.py
 scripts/run_pure_pose_sweep_v6.py
 scripts/setup_and_run_v5_test.py
+
+# Local-Only 3D Avatar Pipeline Scripts & Data
+data/avatar_*.json
+scripts/*_avatar*.py
+scripts/*vespera_mpfb2*.py

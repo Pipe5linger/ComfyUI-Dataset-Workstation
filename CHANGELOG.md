@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.1.0] - 2026-12-16
+
+### Added
+- **Backbone Adaptation Guide**: Added step-by-step instructions in `README.md` for adapting the workstation to Flux, SDXL, Pony, and Illustrious (`691cd2b`).
+- **Open-Source & ComfyUI Registry Manifest**: Added MIT `LICENSE`, Credits section, and `pyproject.toml` with `[tool.comfy]` registry metadata and studio icon (`e941280`).
+- **GitHub Community Templates & Release Bundle**: Added `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/` (`bug_report.md`, `feature_request.md`), `.github/PULL_REQUEST_TEMPLATE.md`, and the `ComfyUI-Dataset-Workstation-Workflows-v2.1.0.zip` release asset.
+
+### Changed
+- **Model-Agnostic Rebrand (`ComfyUI Dataset Workstation`)**: Renamed repository, ComfyUI custom-node categories, and the 8 flagship workflows (`01_Solo_Minimal.json` through `08_LoRA_StressTest_Lab.json`) for full model-agnosticism (`e4136f5`).
+
+---
+
 ## [2.0.0] - 2026-12-05
 
 ### Added

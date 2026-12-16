@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-dataset-workstation"
 description = "Cross-platform, SFW-by-default ComfyUI custom-node suite, deterministic 5-tier pose/wardrobe matrix (2,275 poses), dual-channel prompt/caption compiler, and FastAPI curation studio for model-agnostic character LoRA datasets (Flux, SDXL, Z-Image-Turbo, and more)."
-version = "2.0.0"
+version = "2.1.0"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -21,4 +21,4 @@ Repository = "https://github.com/Pipe5linger/ComfyUI-Dataset-Workstation"
 [tool.comfy]
 PublisherId = "pipeslinger"
 DisplayName = "ComfyUI Dataset Workstation"
-Icon = ""
+Icon = "https://raw.githubusercontent.com/Pipe5linger/ComfyUI-Dataset-Workstation/main/docs/assets/studio_curation_cockpit.png"
