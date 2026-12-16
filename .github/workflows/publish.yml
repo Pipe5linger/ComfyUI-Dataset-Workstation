@@ -10,10 +10,32 @@ jobs:
     name: Publish Custom Node
     runs-on: ubuntu-latest
     steps:
-      - name: Check out code
-        uses: actions/checkout@v4
+      - name: Check Comfy Registry Token
+        id: check_token
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$REGISTRY_TOKEN" ]; then
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Comfy Registry Token Not Configured::Skipping Comfy Registry publish. Add REGISTRY_ACCESS_TOKEN under Repo Settings -> Secrets and variables -> Actions, then click Run workflow."
+          else
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Publish to Comfy Registry
-        uses: Comfy-Org/publish-node-action@v1
+      - name: Check out code
+        if: steps.check_token.outputs.has_token == 'true'
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        if: steps.check_token.outputs.has_token == 'true'
+        uses: actions/setup-python@v7
         with:
-          personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
+          python-version: "3.11"
+
+      - name: Publish to Comfy Registry via comfy-cli
+        if: steps.check_token.outputs.has_token == 'true'
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
+        run: |
+          python -m pip install --upgrade pip comfy-cli
+          comfy --skip-prompt --no-enable-telemetry node publish --token "$REGISTRY_TOKEN"
