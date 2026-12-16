@@ -233,7 +233,7 @@
           ]
         }
       ],
-      "title": "\ud83c\udfb2 Master Seed (Canvas Sync)",
+      "title": "🎲 Master Seed (Canvas Sync)",
       "properties": {
         "Run widget replace on values": false,
         "Node name for S&R": "PrimitiveNode",
@@ -390,7 +390,7 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
+        "cnr_id": "comfyui-dataset-workstation",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
         "Node name for S&R": "ZITHyperLoRALoader",
         "ue_properties": {
@@ -414,7 +414,7 @@
       ],
       "color": "#233",
       "bgcolor": "#355",
-      "title": "\u26a1 ZIT Hyper LoRA Loader (Subject_A Phase 1 Foundation)"
+      "title": "⚡ ZIT Hyper LoRA Loader (Subject_A Phase 1 Foundation)"
     },
     {
       "id": 5,
@@ -506,7 +506,7 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
+        "cnr_id": "comfyui-dataset-workstation",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
         "Node name for S&R": "PoseActionNode",
         "ue_properties": {
@@ -519,11 +519,11 @@
       },
       "widgets_values": [
         1301,
-        "\ud83d\udd04 Legacy 4-Tier Master Sweep (1 Round: Tier 1 to Tier 4 - 50 Poses)"
+        "🔄 Legacy 4-Tier Master Sweep (1 Round: Tier 1 to Tier 4 - 50 Poses)"
       ],
       "color": "#223",
       "bgcolor": "#335",
-      "title": "\ud83e\udd38 Pose & Action Engine (50 Poses: T1-T4 Sweep)"
+      "title": "🤸 Pose & Action Engine (50 Poses: T1-T4 Sweep)"
     },
     {
       "id": 6,
@@ -747,7 +747,7 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
+        "cnr_id": "comfyui-dataset-workstation",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
         "Node name for S&R": "PromptWorkstation",
         "ue_properties": {
@@ -761,17 +761,17 @@
       "widgets_values": [
         1301,
         "photorealistic 8k portrait of Subject_A, stunning woman in her mid-30s, luminous warm-neutral porcelain skin with authentic micro-pores and golden subcutaneous warmth, dewy peach-rose flush high on sculpted cheekbones, soft heart-oval face with full sensual cheeks and elegant jawline contour, high smooth forehead, cute refined button nose with delicate bridge and soft-tapered tip, deep-set almond-shaped hazel eyes with amber-gold striations, dark limbal rings, positive feline canthal tilt, heavy-lidded seductive gaze, arched dark sable brows, sharply defined philtral columns and carved curved cupid's bow, full plush naturally contoured lips with subtle natural moisture, knowing sensual smirk revealing ivory teeth, wet-look glossy jet-black 3B/3C spiral corkscrew curls with vibrant electric-indigo and violet reflex framing cheekbones and bare shoulders, athletic voluptuous hourglass figure with toned feminine curves",
-        "\ud83c\udfb2 Dynamic Rotation",
-        "\ud83c\udfb2 Dynamic Rotation",
-        "\ud83c\udfb2 Dynamic Rotation",
-        "\ud83c\udfb2 Dynamic Rotation",
-        "\u2728 Pose Engine Matched",
+        "🎲 Dynamic Rotation",
+        "🎲 Dynamic Rotation",
+        "🎲 Dynamic Rotation",
+        "🎲 Dynamic Rotation",
+        "✨ Pose Engine Matched",
         "captured on 35mm full-frame cinema sensor with 50mm f/1.4 prime lens, crisp edge-to-edge optical acutance, authentic human dermal micro-texture with zero specular clipping, balanced ambient fill with soft directional key lighting, authentic tonal gradation, clean shadow roll-off, zero plastic CGI smoothing",
         "beach, sand, ocean, sea, coastline, seashore, waves, shoreline, palm trees, tropical, resort, pool, outdoor water, orange skin, bronzer, oversaturated skin, sunburn, spray tan, artificial red tint, jaundiced yellow skin, terracotta skin, chubby face, round face, fat face, puffy cheeks, double chin, bloated face, fleshy neck, soft round jawline, overfilled lips, duck lips, lip filler, swollen lips, water droplets on skin, sweat beads, specular beads, skin glitter, white dots on skin, stretch marks, thigh striations, white lines on skin, facial hair, beard, stubble, jawline fuzz, peach fuzz, vellus hair, excessive coarse pores, pitted acne scars, diseased skin, hair dust, dandruff, white specks in hair, gold flecks in hair, hair pins, floating dust particles, dappled light spots on skin, blotchy skin shadows, oily skin, greasy sheen, hip crease, double hip line, phantom thong, leotard, bodysuit, booty shorts, cutout clothing, butt cutout, exposed buttocks, torn pants, missing trousers, multiple people, duplicate person, deformed anatomy, poorly rendered, cartoon, 3d render, illustration, anime, low quality, blurry, text, watermark"
       ],
       "color": "#223",
       "bgcolor": "#335",
-      "title": "\ud83d\udc51 Prompt Workstation (Subject_A Forensic Face / Vespera Body)"
+      "title": "👑 Prompt Workstation (Subject_A Forensic Face / Vespera Body)"
     },
     {
       "id": 7,
@@ -1219,7 +1219,7 @@
       ],
       "color": "#223",
       "bgcolor": "#335",
-      "title": "\ud83d\udcbe Save Standard Render (Subject_A Phase 1)"
+      "title": "💾 Save Standard Render (Subject_A Phase 1)"
     },
     {
       "id": 13,
@@ -1257,7 +1257,7 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
+        "cnr_id": "comfyui-custom-scripts",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
         "Node name for S&R": "ShowText|pysssss",
         "ue_properties": {
@@ -1267,7 +1267,7 @@
         }
       },
       "widgets_values": [
-        "### \u26a1 ZIT Hyper LoRA Loader Report\n**Active Tier**: `Tier 1: Identity Anchors & High-End Editorial Portraits` [T1]\n**Master Identity**: `1.05` | **Tier Multiplier**: `0.95` (\u26a0\ufe0f Anti-Burn scaled total from 2.61 to 1.50)\n\n- **Vespera_ZIT_Phase_2_.safetensors** [Master Identity Anchor] -> Model: `0.60`, CLIP: `0.60` | *Triggers: None*\n- **Detailer_EyeDetail_Z_Turbo.safetensors** [gentle iris clarity without over-driving skin pore coarseness] -> Model: `0.05`, CLIP: `0.05` | *Triggers: None*\n- **Body_PAWG.safetensors** [custom tier modifier] -> Model: `0.48`, CLIP: `0.24` | *Triggers: p0wgstyle*\n- **Skin_skin texture Photorealistic style v4.5.safetensors** [gentle natural dermal micro-pores and fine skin fidelity] -> Model: `0.14`, CLIP: `0.07` | *Triggers: None*\n- **Skin_AntiPlastic_AnalogTexture_v1.safetensors** [biological subsurface scattering, material physics & natural melanin tone] -> Model: `0.22`, CLIP: `0.11` | *Triggers: None*\n\n**Harvested Trigger Words**: `p0wgstyle`"
+        "### ⚡ ZIT Hyper LoRA Loader Report\n**Active Tier**: `Tier 1: Identity Anchors & High-End Editorial Portraits` [T1]\n**Master Identity**: `1.05` | **Tier Multiplier**: `0.95` (⚠️ Anti-Burn scaled total from 2.61 to 1.50)\n\n- **Vespera_ZIT_Phase_2_.safetensors** [Master Identity Anchor] -> Model: `0.60`, CLIP: `0.60` | *Triggers: None*\n- **Detailer_EyeDetail_Z_Turbo.safetensors** [gentle iris clarity without over-driving skin pore coarseness] -> Model: `0.05`, CLIP: `0.05` | *Triggers: None*\n- **Body_PAWG.safetensors** [custom tier modifier] -> Model: `0.48`, CLIP: `0.24` | *Triggers: p0wgstyle*\n- **Skin_skin texture Photorealistic style v4.5.safetensors** [gentle natural dermal micro-pores and fine skin fidelity] -> Model: `0.14`, CLIP: `0.07` | *Triggers: None*\n- **Skin_AntiPlastic_AnalogTexture_v1.safetensors** [biological subsurface scattering, material physics & natural melanin tone] -> Model: `0.22`, CLIP: `0.11` | *Triggers: None*\n\n**Harvested Trigger Words**: `p0wgstyle`"
       ],
       "color": "#233",
       "bgcolor": "#355"
@@ -1351,9 +1351,9 @@
           ]
         }
       ],
-      "title": "\u270d\ufe0f Manual Positive Prompt & Bypass Switch (Subject_A)",
+      "title": "✍️ Manual Positive Prompt & Bypass Switch (Subject_A)",
       "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
+        "cnr_id": "comfyui-dataset-workstation",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
         "Node name for S&R": "ZITManualPromptBypassNode",
         "ue_properties": {
@@ -1363,7 +1363,7 @@
         }
       },
       "widgets_values": [
-        "\u26a1 Automated Generator (PromptWorkstation)",
+        "⚡ Automated Generator (PromptWorkstation)",
         "photorealistic 8k portrait of Subject_A, stunning woman in her mid-30s with soft heart-oval face, deep-set hazel almond eyes, cute button nose, and natural glossy satin lips, athletic hourglass curves, in a minimalist editorial studio with soft directional key lighting, natural dermal texture, subsurface scattering, authentic skin fidelity",
         "ZIT_Phase1_Studio/Manual/zit_manual"
       ],

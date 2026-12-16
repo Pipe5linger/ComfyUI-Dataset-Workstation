@@ -148,7 +148,7 @@
           ]
         }
       ],
-      "title": "\u26a1 DoRA Dynamic Power LoRA Loader (5-LoRA Stack)",
+      "title": "⚡ DoRA Dynamic Power LoRA Loader (5-LoRA Stack)",
       "properties": {
         "Node name for S&R": "DoRA Power LoRA Loader",
         "dora_power_lora": {
@@ -232,7 +232,7 @@
           ]
         }
       ],
-      "title": "\ud83c\udfb2 MASTER SWEEP SEED",
+      "title": "🎲 MASTER SWEEP SEED",
       "properties": {
         "Node name for S&R": "PrimitiveNode"
       },
@@ -286,13 +286,13 @@
           "links": null
         }
       ],
-      "title": "\ud83e\uddd8 Pose & Action (50 Poses)",
+      "title": "🧘 Pose & Action (50 Poses)",
       "properties": {
         "Node name for S&R": "RefactoredPoseActionNode"
       },
       "widgets_values": [
         0,
-        "\ud83d\udd04 Full Master Sweep (1 Round: Tier 1 to Tier 4 - 50 Poses)"
+        "🔄 Full Master Sweep (1 Round: Tier 1 to Tier 4 - 50 Poses)"
       ]
     },
     {
@@ -366,7 +366,7 @@
           "links": null
         }
       ],
-      "title": "\ud83d\udc51 Coherent Prompt Matrix (Ollama LLM)",
+      "title": "👑 Coherent Prompt Matrix (Ollama LLM)",
       "properties": {
         "Node name for S&R": "OllamaCoherentPromptNode"
       },
@@ -435,16 +435,16 @@
           ]
         }
       ],
-      "title": "\ud83d\udc51 Sanitized Prompt Workstation (Pure Trigger)",
+      "title": "👑 Sanitized Prompt Workstation (Pure Trigger)",
       "properties": {
         "Node name for S&R": "RefactoredPromptWorkstation"
       },
       "widgets_values": [
         0,
         "photo of vespera, 8k",
-        "\ud83c\udfb2 Dynamic Rotation",
-        "\ud83c\udfb2 Dynamic Rotation",
-        "\ud83c\udfb2 Dynamic Rotation",
+        "🎲 Dynamic Rotation",
+        "🎲 Dynamic Rotation",
+        "🎲 Dynamic Rotation",
         "",
         "blurry, out of focus, low quality, deformed, extra limbs, bad anatomy, bad hands, missing fingers, plastic smooth skin, oversaturated, cartoon, 3d render, illustration, blonde hair, blue eyes, Asian, pale white skin, tattoo, piercing, straight flat hair, studio lighting equipment, softbox"
       ]
@@ -602,7 +602,7 @@
           ]
         }
       ],
-      "title": "\u26a1 Perturbed Attention Guidance (PAG)",
+      "title": "⚡ Perturbed Attention Guidance (PAG)",
       "properties": {
         "Node name for S&R": "PerturbedAttentionGuidance"
       },
@@ -641,7 +641,7 @@
           ]
         }
       ],
-      "title": "\ud83d\udc51 Execution Watchdog & Kill Order",
+      "title": "👑 Execution Watchdog & Kill Order",
       "properties": {
         "Node name for S&R": "ExecutionWatchdogNode"
       },
@@ -778,7 +778,7 @@
         }
       ],
       "outputs": [],
-      "title": "\ud83c\udfc6 Master Dataset Output (Pure LoRA Native)",
+      "title": "🏆 Master Dataset Output (Pure LoRA Native)",
       "properties": {
         "Node name for S&R": "SaveImage"
       },
@@ -992,7 +992,7 @@
   "groups": [
     {
       "id": 1,
-      "title": "\ud83d\udd35 GROUP 1: PHASE 1 (ZIT LOADERS & 5-LORA POWER STACK)",
+      "title": "🔵 GROUP 1: PHASE 1 (ZIT LOADERS & 5-LORA POWER STACK)",
       "bounding": [
         20,
         40,
@@ -1004,7 +1004,7 @@
     },
     {
       "id": 2,
-      "title": "\ud83d\udfe2 GROUP 2: PHASE 2 (4-TIER PROCEDURAL MATRIX & FAST ZIT DIFFUSION)",
+      "title": "🟢 GROUP 2: PHASE 2 (4-TIER PROCEDURAL MATRIX & FAST ZIT DIFFUSION)",
       "bounding": [
         820,
         40,

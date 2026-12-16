@@ -33,11 +33,23 @@ def test_zit_paths_env_overrides(monkeypatch, tmp_path):
     assert zp.get_comfy_output_dir() == custom_out
     assert zp.get_workspace_dir() == custom_ws
     assert zp.get_comfy_loras_dir() == custom_comfy / "models" / "loras"
-    assert zp.get_comfy_custom_nodes_dir() == custom_comfy / "custom_nodes" / "ComfyUI-Vespera-ZIT"
+    assert zp.get_comfy_custom_nodes_dir() == custom_comfy / "custom_nodes" / "ComfyUI-Dataset-Workstation"
     assert zp.get_comfy_workflows_dir() == custom_comfy / "user" / "default" / "workflows"
     assert zp.get_comfy_url() == "http://127.0.0.1:9199"
     assert zp.get_ollama_url() == "http://127.0.0.1:11500"
     assert "D:\\AI" not in str(zp.get_comfy_root())
+
+
+def test_zit_paths_preserves_legacy_custom_node_dir(monkeypatch, tmp_path):
+    custom_comfy = tmp_path / "ComfyUI_Legacy"
+    legacy_dir = custom_comfy / "custom_nodes" / "ComfyUI-Vespera-ZIT"
+    legacy_dir.mkdir(parents=True)
+
+    monkeypatch.setenv("ZIT_COMFY_ROOT", str(custom_comfy))
+    monkeypatch.delenv("ZIT_COMFY_CUSTOM_NODES_DIR", raising=False)
+    cp.reload_pack_cache()
+
+    assert zp.get_comfy_custom_nodes_dir() == legacy_dir
 
 
 def test_no_hardcoded_local_paths_in_active_runtime():

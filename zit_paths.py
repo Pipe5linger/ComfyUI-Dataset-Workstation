@@ -76,10 +76,20 @@ def get_comfy_loras_dir() -> Path:
 
 def get_comfy_custom_nodes_dir() -> Path:
     """Return the target ComfyUI custom_nodes plugin directory."""
-    return _resolve_path_env(
-        "ZIT_COMFY_CUSTOM_NODES_DIR",
-        get_comfy_root() / "custom_nodes" / "ComfyUI-Vespera-ZIT",
-    )
+    override = get_env_flag("ZIT_COMFY_CUSTOM_NODES_DIR", "").strip()
+    if override:
+        cand = Path(override).expanduser()
+        return cand if cand.is_absolute() else (REPO_ROOT / cand)
+    if REPO_ROOT.parent.name == "custom_nodes":
+        return REPO_ROOT
+    cn_root = get_comfy_root() / "custom_nodes"
+    modern = cn_root / "ComfyUI-Dataset-Workstation"
+    legacy = cn_root / "ComfyUI-Vespera-ZIT"
+    if modern.is_dir():
+        return modern
+    if legacy.is_dir():
+        return legacy
+    return modern
 
 
 def get_comfy_workflows_dir() -> Path:

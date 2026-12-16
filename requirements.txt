@@ -1,5 +1,5 @@
 # ==============================================================================
-# ComfyUI-ZIT-Dataset-Workstation Dependencies
+# ComfyUI-Dataset-Workstation Dependencies
 # Cross-platform Python 3.10+ requirements (Windows / Linux)
 # Note: PyTorch / CUDA is typically already provided by your ComfyUI environment.
 # ==============================================================================

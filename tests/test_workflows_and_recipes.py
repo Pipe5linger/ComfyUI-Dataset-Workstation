@@ -5,6 +5,7 @@ structural graph integrity, node layout presence, and zero hardcoded local paths
 """
 
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -21,6 +22,8 @@ EXPECTED_PUBLIC_WORKFLOWS = {
     "workflows/06_CosplayPro_Upscale_FaceDetailer.json",
     "workflows/07_Master_Phase_Canvas.json",
     "workflows/08_LoRA_StressTest_Lab.json",
+    "workflows/09_Flux_Dataset_Generator.json",
+    "workflows/10_SDXL_Illustrious_Dataset_Generator.json",
 }
 
 PUBLIC_RECIPE_AND_TEMPLATE_FILES = [
@@ -36,12 +39,10 @@ PUBLIC_RECIPE_AND_TEMPLATE_FILES = [
 
 
 def test_public_workflows_graph_integrity():
-    tracked_wfs = set(
-        subprocess.check_output(["git", "ls-files", "workflows/*.json"], cwd=ROOT, text=True).splitlines()
-    )
-    assert tracked_wfs == EXPECTED_PUBLIC_WORKFLOWS
+    on_disk_wfs = {f"workflows/{p.name}" for p in (ROOT / "workflows").glob("[0-9][0-9]_*.json")}
+    assert on_disk_wfs == EXPECTED_PUBLIC_WORKFLOWS
 
-    for rel in sorted(tracked_wfs):
+    for rel in sorted(on_disk_wfs):
         p = ROOT / rel
         raw = p.read_text(encoding="utf-8")
         assert not HARDCODED_PAT.findall(raw), f"Hardcoded local path found in {rel}"
@@ -55,6 +56,10 @@ def test_public_workflows_graph_integrity():
         for node in graph["nodes"]:
             assert "id" in node and "type" in node, f"{rel} node missing id/type: {node}"
             assert "pos" in node and "size" in node, f"{rel} node {node.get('id')} missing layout pos/size"
+            props = node.get("properties") or {}
+            assert props.get("cnr_id") != "comfyui-workflow-encrypt", (
+                f"{rel} node {node.get('id')} still has poisoned cnr_id=comfyui-workflow-encrypt"
+            )
             node_ids.add(node["id"])
 
         for link in graph["links"]:
@@ -63,6 +68,17 @@ def test_public_workflows_graph_integrity():
             target_id = link[3]
             assert origin_id in node_ids, f"{rel} link {link[0]} references missing origin node {origin_id}"
             assert target_id in node_ids, f"{rel} link {link[0]} references missing target node {target_id}"
+
+
+def test_example_workflows_mirror_integrity():
+    ex_dir = ROOT / "example_workflows"
+    assert ex_dir.is_dir(), "example_workflows/ directory missing"
+    for rel in sorted(EXPECTED_PUBLIC_WORKFLOWS):
+        src = ROOT / rel
+        dst = ex_dir / src.name
+        assert dst.is_file(), f"Missing mirrored template: example_workflows/{src.name}"
+        assert os.stat(dst).st_nlink == 1, f"Hardlink detected on {dst}"
+        assert json.loads(dst.read_text(encoding="utf-8")) == json.loads(src.read_text(encoding="utf-8"))
 
 
 def test_public_recipes_and_api_templates_valid():

@@ -1,6 +1,6 @@
 """
-Package : ComfyUI-Vespera-ZIT
-Version : 2.0.0 (Phase 1 Ground-Up Overhaul)
+Package : ComfyUI-Dataset-Workstation
+Version : 2.2.0 (Phase 1 Ground-Up Overhaul)
 Purpose : Unified Synthetic Character LoRA Curation Pipeline
           Features Clean 5-Node Modular Core + Fault-Isolated Legacy Backwards Compatibility.
 """
@@ -19,56 +19,79 @@ try:
     NODE_CLASS_MAPPINGS["ZITCharacterProfileNode"] = ZITCharacterProfileNode
     NODE_DISPLAY_NAME_MAPPINGS["ZITCharacterProfileNode"] = "👑 1. Character Profile & Invariant Core"
 except Exception as e:
-    print(f"\n❌ [ComfyUI-Vespera-ZIT] Failed loading ZITCharacterProfileNode: {e}")
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading ZITCharacterProfileNode: {e}")
 
 try:
     from .zit_matrix_sequencer_node import ZITMatrixSequencerNode
     NODE_CLASS_MAPPINGS["ZITMatrixSequencerNode"] = ZITMatrixSequencerNode
     NODE_DISPLAY_NAME_MAPPINGS["ZITMatrixSequencerNode"] = "👑 2. 65-Pose Matrix Sequencer (T1-T5)"
 except Exception as e:
-    print(f"\n❌ [ComfyUI-Vespera-ZIT] Failed loading ZITMatrixSequencerNode: {e}")
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading ZITMatrixSequencerNode: {e}")
 
 try:
     from .zit_prompt_caption_compiler_node import ZITPromptCaptionCompilerNode
     NODE_CLASS_MAPPINGS["ZITPromptCaptionCompilerNode"] = ZITPromptCaptionCompilerNode
     NODE_DISPLAY_NAME_MAPPINGS["ZITPromptCaptionCompilerNode"] = "👑 3. Prompt & Caption Compiler (Dual-Output)"
 except Exception as e:
-    print(f"\n❌ [ComfyUI-Vespera-ZIT] Failed loading ZITPromptCaptionCompilerNode: {e}")
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading ZITPromptCaptionCompilerNode: {e}")
 
 try:
     from .zit_hyper_lora_loader_node import ZITHyperLoRALoaderNode
     NODE_CLASS_MAPPINGS["ZITHyperLoRALoader"] = ZITHyperLoRALoaderNode
     NODE_DISPLAY_NAME_MAPPINGS["ZITHyperLoRALoader"] = "👑 4. Hyper LoRA Loader (Forge)"
 except Exception as e:
-    print(f"\n❌ [ComfyUI-Vespera-ZIT] Failed loading ZITHyperLoRALoaderNode: {e}")
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading ZITHyperLoRALoaderNode: {e}")
 
 try:
     from .phase_selector_node import CurationPhaseSelector
     NODE_CLASS_MAPPINGS["CurationPhaseSelector"] = CurationPhaseSelector
     NODE_DISPLAY_NAME_MAPPINGS["CurationPhaseSelector"] = "👑 4b. Curation Phase Selector"
 except Exception as e:
-    print(f"\n❌ [ComfyUI-Vespera-ZIT] Failed loading CurationPhaseSelector: {e}")
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading CurationPhaseSelector: {e}")
 
 try:
     from .zit_biometric_culling_gate_node import ZITBiometricCullingGateNode
     NODE_CLASS_MAPPINGS["ZITBiometricCullingGateNode"] = ZITBiometricCullingGateNode
     NODE_DISPLAY_NAME_MAPPINGS["ZITBiometricCullingGateNode"] = "👑 5. Biometric & Quality Culling Gate"
 except Exception as e:
-    print(f"\n❌ [ComfyUI-Vespera-ZIT] Failed loading ZITBiometricCullingGateNode: {e}")
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading ZITBiometricCullingGateNode: {e}")
 
 try:
     from .zit_output_path_node import ZITOutputPathNode
     NODE_CLASS_MAPPINGS["ZITOutputPathNode"] = ZITOutputPathNode
     NODE_DISPLAY_NAME_MAPPINGS["ZITOutputPathNode"] = "📁 0. Master Output Render Path"
 except Exception as e:
-    print(f"\n❌ [ComfyUI-Vespera-ZIT] Failed loading ZITOutputPathNode: {e}")
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading ZITOutputPathNode: {e}")
 
 try:
     from .zit_prompt_override_switch_node import ZITPromptOverrideSwitchNode
     NODE_CLASS_MAPPINGS["ZITPromptOverrideSwitchNode"] = ZITPromptOverrideSwitchNode
     NODE_DISPLAY_NAME_MAPPINGS["ZITPromptOverrideSwitchNode"] = "🔀 3b. Prompt Override Switch (Auto vs Custom)"
 except Exception as e:
-    print(f"\n❌ [ComfyUI-Vespera-ZIT] Failed loading ZITPromptOverrideSwitchNode: {e}")
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading ZITPromptOverrideSwitchNode: {e}")
+
+try:
+    from .execution_watchdog_node import ExecutionWatchdogNode
+    NODE_CLASS_MAPPINGS["ExecutionWatchdogNode"] = ExecutionWatchdogNode
+    NODE_DISPLAY_NAME_MAPPINGS["ExecutionWatchdogNode"] = "🛡️ Execution Watchdog & Latent Guard"
+except Exception as e:
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading ExecutionWatchdogNode: {e}")
+
+try:
+    from .ollama_coherent_prompt_node import OllamaCoherentPromptNode
+    NODE_CLASS_MAPPINGS["OllamaCoherentPromptNode"] = OllamaCoherentPromptNode
+    NODE_DISPLAY_NAME_MAPPINGS["OllamaCoherentPromptNode"] = "🧠 Ollama Coherent Scene Director"
+except Exception as e:
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading OllamaCoherentPromptNode: {e}")
+
+try:
+    from .dynamic_backbone_loader_node import DynamicBackboneLoaderNode
+    NODE_CLASS_MAPPINGS["DynamicBackboneLoader"] = DynamicBackboneLoaderNode
+    NODE_CLASS_MAPPINGS["DynamicBackboneLoaderNode"] = DynamicBackboneLoaderNode
+    NODE_DISPLAY_NAME_MAPPINGS["DynamicBackboneLoader"] = "🔄 Dynamic Backbone Matrix Loader"
+    NODE_DISPLAY_NAME_MAPPINGS["DynamicBackboneLoaderNode"] = "🔄 Dynamic Backbone Matrix Loader"
+except Exception as e:
+    print(f"\n❌ [ComfyUI-Dataset-Workstation] Failed loading DynamicBackboneLoaderNode: {e}")
 
 
 # ============================================================================

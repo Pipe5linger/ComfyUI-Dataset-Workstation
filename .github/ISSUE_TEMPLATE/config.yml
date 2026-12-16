@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions & Backbone Setup Help (Flux / SDXL / ZIT)
+    url: https://github.com/Pipe5linger/ComfyUI-Dataset-Workstation/discussions
+    about: Ask questions, share LoRA recipes, or get help adapting workflows to your diffusion backbone.

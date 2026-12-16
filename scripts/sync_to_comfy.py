@@ -127,8 +127,11 @@ def main():
         sys.exit(1)
 
     print("[*] Synchronizing custom node codebase & data vaults...")
-    node_files_count = copy_tree_safe(SRC_ROOT, DST_CUSTOM_NODES)
-    print(f"[+] Synced {node_files_count} files into ComfyUI custom nodes.")
+    if SRC_ROOT.resolve() == DST_CUSTOM_NODES.resolve():
+        print("[✓] Repo is already installed in-place inside custom_nodes/; skipping node copy.")
+    else:
+        node_files_count = copy_tree_safe(SRC_ROOT, DST_CUSTOM_NODES)
+        print(f"[+] Synced {node_files_count} files into ComfyUI custom nodes.")
 
     # Mirror workflows with canvas layout protection
     src_wf = SRC_ROOT / "workflows"
@@ -136,6 +139,15 @@ def main():
         print("[*] Synchronizing workflow JSONs (Canvas Protection Active)...")
         fwd, rev = sync_workflows_protected(src_wf, DST_WORKFLOWS)
         print(f"[+] Workflows processed: {fwd} forward synced, {rev} reverse-synced (canvas layouts preserved).")
+
+        example_dir = SRC_ROOT / "example_workflows"
+        example_dir.mkdir(parents=True, exist_ok=True)
+        for wf_file in sorted(src_wf.glob("*.json")):
+            dst_ex = example_dir / wf_file.name
+            shutil.copy2(wf_file, dst_ex)
+            if os.stat(dst_ex).st_nlink > 1:
+                print(f"[!] CRITICAL TABOO WARNING: Multiple hardlinks detected on {dst_ex}!")
+        print(f"[+] Mirrored flagship workflows into {example_dir} for ComfyUI Browse Templates.")
 
     print("\n✅ Synchronization Complete (Zero Hardlinks & Canvas Layouts Guarded).")
 

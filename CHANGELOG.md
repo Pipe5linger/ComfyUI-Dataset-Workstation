@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.2.0] - 2026-12-16
+
+### Added
+- **Native Multi-Backbone Workflows (`09` & `10`)**: Added `workflows/09_Flux_Dataset_Generator.json` (`DualCLIPLoader` + `FluxGuidance` `3.5`) and `workflows/10_SDXL_Illustrious_Dataset_Generator.json` (`CheckpointLoaderSimple` + `EmptyLatentImage`).
+- **Native ComfyUI Template Discovery (`example_workflows/`)**: Mirrored all 10 flagship workflows into `example_workflows/` so ComfyUI's **Workflow → Browse Templates** menu auto-discovers them on install.
+- **Comfy Registry CI & Community Polish**: Added `.github/workflows/publish.yml` (`Comfy-Org/publish-node-action@v1`), `.github/ISSUE_TEMPLATE/config.yml`, and `docs/assets/github_social_preview_1280x640.png`.
+
+### Fixed
+- **Prevented Duplicate Node Installations (`zit_paths.py`, `scripts/sync_to_comfy.py`)**: `get_comfy_custom_nodes_dir()` now detects in-place `custom_nodes/` installs and defaults external syncs to `ComfyUI-Dataset-Workstation` (preserving legacy `ComfyUI-Vespera-ZIT` if already present).
+- **Cleaned Poisoned `cnr_id` Workflow Metadata**: Remapped `comfyui-workflow-encrypt` `cnr_id` stamps across all workflows to accurate ComfyUI Registry pack IDs (`comfyui-dataset-workstation`, `comfyui-impact-pack`, `comfyui-impact-subpack`, `comfyui-custom-scripts`, `rgthree-comfy`).
+- **First-Run SFW & Newcomer Safety**: Updated `workflows/01_Solo_Minimal.json` and `workflows/04_Dataset_Generator_Phase1.json` to SFW editorial defaults with bypassed private LoRAs, and registered `ExecutionWatchdogNode`, `OllamaCoherentPromptNode`, and `DynamicBackboneLoaderNode` in `__init__.py`.
+
+---
+
 ## [2.1.0] - 2026-12-16
 
 ### Added

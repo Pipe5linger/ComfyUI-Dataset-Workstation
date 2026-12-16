@@ -1,6 +1,11 @@
-# ComfyUI Dataset Workstation (v2.0.0)
+# ComfyUI Dataset Workstation (v2.2.0)
 
-A cross-platform, SFW-by-default ComfyUI custom-node suite, deterministic 5-tier pose/wardrobe matrix (`2,275` authored poses), dual-channel prompt/caption compiler, and FastAPI curation studio for building high-parity, **model-agnostic** character **LoRA (Low-Rank Adaptation)** datasets (Flux, SDXL, Z-Image-Turbo, and any diffusion backbone).
+[![Release](https://img.shields.io/github/v/release/Pipe5linger/ComfyUI-Dataset-Workstation?color=6366f1&label=Release)](https://github.com/Pipe5linger/ComfyUI-Dataset-Workstation/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
+[![Backbones](https://img.shields.io/badge/Backbones-Flux%20%7C%20SDXL%20%7C%20Illustrious%20%7C%20ZIT-8b5cf6.svg)](#adapting-to-other-base-models-flux--sdxl--pony--illustrious)
+
+A cross-platform, SFW-by-default ComfyUI custom-node suite, deterministic 5-tier pose/wardrobe matrix (`2,275` authored poses), dual-channel prompt/caption compiler, and FastAPI curation studio for building high-parity, **model-agnostic** character **LoRA (Low-Rank Adaptation)** datasets (Flux, SDXL, Illustrious, Pony, Z-Image-Turbo, and any diffusion backbone).
 
 ---
 
@@ -8,11 +13,11 @@ A cross-platform, SFW-by-default ComfyUI custom-node suite, deterministic 5-tier
 
 ![Phase 2 Gold Master Showcase Grid](docs/assets/hero_phase2_showcase_grid.png)
 
-<details>
-<summary>📸 More Screenshots — Curation Studio Cockpit, Side-by-Side Ref Inspector & ComfyUI HyperStudio Canvas</summary>
-
 ### Dataset Balance & Curation Studio (`:8886`)
 ![Dataset Balance & Curation Studio Cockpit](docs/assets/studio_curation_cockpit.png)
+
+<details>
+<summary>📸 More Screenshots — Side-by-Side Ref Inspector & ComfyUI HyperStudio Canvas</summary>
 
 ### Lightbox Fast Triage & Side-by-Side Reference Inspector
 ![Lightbox Side-by-Side Reference Inspector & Visual QA](docs/assets/studio_lightbox_ref_qa.png)
@@ -65,20 +70,22 @@ The workstation separates **generation**, **curation**, and **captioning** into 
 
 ---
 
-## Curated Flagship Workflows (`workflows/`)
+## Curated Flagship Workflows (`workflows/` & `example_workflows/`)
 
-All **8 public GUI workflows** are graph-validated and free of hardcoded local paths:
+All **10 public GUI workflows** are graph-validated, free of hardcoded local paths, and mirrored into `example_workflows/` so ComfyUI automatically lists them under **Workflow → Browse Templates**:
 
-1. `workflows/01_Solo_Minimal.json` — Streamlined 14-node Phase 2 `3500`-step solo inference + FaceDetailer canvas (`ZITOutputPathNode`).
+1. `workflows/01_Solo_Minimal.json` — Streamlined 14-node solo inference + FaceDetailer starter canvas (`LoraLoader` bypassed by default for instant first-run safety).
 2. `workflows/02_Solo_HyperStudio.json` — 18-node Phase 2 `3500`-step solo dataset generation & biometric culling canvas (`data/phase2_3500_solo_recipe.json`).
 3. `workflows/03_Solo_CosplayPro.json` — 26-node Phase 2 `3500`-step solo Cosplay Studio with upscale & FaceDetailer (`data/phase2_3500_cosplay_recipe.json`).
-4. `workflows/04_Dataset_Generator_Phase1.json` — 18-node primary Phase 1 dataset generation & culling canvas.
+4. `workflows/04_Dataset_Generator_Phase1.json` — 18-node primary Phase 1 dataset generation & culling canvas (SFW & raw-model safe out of the box).
 5. `workflows/05_Dataset_Template_Blank.json` — 15-node portable Phase 1 template canvas with `ZITManualPromptBypassNode`.
 6. `workflows/06_CosplayPro_Upscale_FaceDetailer.json` — 25-node 9-universe Cosplay Studio with upscale & FaceDetailer (`data/cosplay_lora_recipes.json`).
-7. `workflows/07_Master_Phase_Canvas.json` — 16-node master legacy-compatible phase canvas with Ollama coherence and `ExecutionWatchdogNode`.
+7. `workflows/07_Master_Phase_Canvas.json` — 16-node master legacy-compatible phase canvas with `OllamaCoherentPromptNode` and `ExecutionWatchdogNode`.
 8. `workflows/08_LoRA_StressTest_Lab.json` — 24-node interactive Auto-vs-Custom prompt LoRA stress-testing lab with upscale & FaceDetailer.
+9. `workflows/09_Flux_Dataset_Generator.json` — Native **Flux.1** (`DualCLIPLoader` `t5xxl` + `clip_l` + `FluxGuidance` `3.5` + `24`-step `euler`/`simple`) dataset generator.
+10. `workflows/10_SDXL_Illustrious_Dataset_Generator.json` — Native **SDXL / Pony / Illustrious** (`CheckpointLoaderSimple` + `EmptyLatentImage` + `28`-step `dpmpp_2m`/`karras`) dataset generator.
 
-> **Workflow Sync Rule**: Use `python scripts/sync_to_comfy.py` to synchronize custom nodes and workflows with ComfyUI. The script uses true file copies (`shutil.copy2`, zero hardlinks) and automatically reverse-syncs newer GUI canvas layouts from `<ComfyUI>/user/default/workflows` back into `workflows/`.
+> **Workflow Sync Rule**: Use `python scripts/sync_to_comfy.py` to synchronize workflows with ComfyUI. When cloned directly inside `ComfyUI/custom_nodes/`, `sync_to_comfy.py` automatically skips duplicate node copying, reverse-syncs newer GUI canvas layouts from `<ComfyUI>/user/default/workflows` back into `workflows/`, and mirrors them into `example_workflows/` using true file copies (`shutil.copy2`, zero hardlinks).
 
 ---
 
@@ -98,28 +105,51 @@ Public installations ship **SFW-by-default** (`ZIT_ENABLE_ADULT_PACK=0`) via `zi
 
 ## Cross-Platform Quick Start
 
-Portable path resolution (`zit_paths.py`) auto-detects sibling or parent ComfyUI directories, respects `ZIT_*` overrides in `.env`, and falls back to `./comfyui_local` cleanly on both Windows and Linux/macOS.
+Portable path resolution (`zit_paths.py`) auto-detects when installed inside `<ComfyUI>/custom_nodes/`, checks sibling `../ComfyUI` directories, respects `ZIT_*` overrides in `.env`, and falls back to `./comfyui_local` cleanly on both Windows and Linux/macOS.
 
-### Windows (PowerShell)
+### Option A — Standard ComfyUI Install (Recommended, ~30 MB Shallow Clone)
+
+Clone directly into your ComfyUI `custom_nodes` directory using `--depth 1` so you only download the current release (~30 MB) instead of full git history:
+
 ```powershell
+# Windows (PowerShell) / Linux / macOS
+cd <ComfyUI>/custom_nodes
+git clone --depth 1 https://github.com/Pipe5linger/ComfyUI-Dataset-Workstation.git
+cd ComfyUI-Dataset-Workstation
 pip install -r requirements.txt
-Copy-Item .env.example .env
-python scripts/sync_to_comfy.py
+Copy-Item .env.example .env   # or: cp .env.example .env
 python run_studio.py
 ```
 
-### Linux / macOS (bash)
-```bash
+Restart ComfyUI and open **Workflow → Browse Templates → `ComfyUI-Dataset-Workstation`** to load any of the 10 built-in workflows (`01_Solo_Minimal.json` through `10_SDXL_Illustrious_Dataset_Generator.json`).
+
+### Option B — External Workspace Sync (Windows / Linux)
+
+If you prefer keeping the git repo outside `ComfyUI/custom_nodes/`:
+
+```powershell
+git clone --depth 1 https://github.com/Pipe5linger/ComfyUI-Dataset-Workstation.git
+cd ComfyUI-Dataset-Workstation
 pip install -r requirements.txt
-cp .env.example .env
+Copy-Item .env.example .env   # set ZIT_COMFY_ROOT if ComfyUI isn't a sibling folder
 python scripts/sync_to_comfy.py
 python run_studio.py
 ```
 *(Or invoke `python tools/curation/dataset_450_webui.py` directly.)*
 
-1. Edit `.env` (optional) if your ComfyUI root lives outside a parent/sibling folder (`ZIT_COMFY_ROOT=/path/to/ComfyUI`).
-2. Restart ComfyUI after `sync_to_comfy.py` so the 8 v2.0 core nodes and `web/tier_lora_router_ui.js` register cleanly.
-3. Open `http://127.0.0.1:8886` in your browser to launch the **Dataset Balance & Curation Studio**.
+1. Restart ComfyUI after `sync_to_comfy.py` so all custom nodes and `web/tier_lora_router_ui.js` register cleanly.
+2. Open `http://127.0.0.1:8886` in your browser to launch the **Dataset Balance & Curation Studio**.
+
+### Optional Companion Node Packs
+
+The core 8 workstation nodes and `02`/`04`/`09`/`10` work standalone. Some optional upscale, FaceDetailer, and preview workflows (`01`, `03`, `06`, `08`) use these standard ComfyUI Manager packs:
+
+| Pack | Nodes Used | Required By |
+| :--- | :--- | :--- |
+| `ComfyUI-Impact-Pack` | `FaceDetailer`, `SAMLoader` | `01`, `03`, `06`, `08` |
+| `ComfyUI-Impact-Subpack` | `UltralyticsDetectorProvider` | `01`, `03`, `06`, `08` |
+| `ComfyUI-Custom-Scripts` | `ShowText\|pysssss` | `02`, `03`, `04`, `05`, `06`, `08`, `09`, `10` |
+| `rgthree-comfy` | `Lora Loader Stack (rgthree)` | `03`, `06`, `08` |
 
 ---
 
