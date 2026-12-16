@@ -2442,7 +2442,7 @@ init();
 
 <!-- Calibration Lab Modal (Stage 0 -> Stage 1 -> Stage 2) -->
 <div class="modal-overlay" id="calibrationModal" onclick="if(event.target===this) closeCalibrationModal()">
-    <div class="quota-modal-box" style="max-width:1050px; width:94vw; max-height:90vh;">
+    <div class="quota-modal-box" style="max-width:1480px; width:96vw; max-height:94vh; min-height:78vh;">
         <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-bottom:1px solid var(--border);">
             <div>
                 <h2 style="margin:0; font-size:16px; color:var(--silver-bright);">🧪 Phase 2 LoRA Stack Calibration Lab</h2>
@@ -2461,7 +2461,7 @@ init();
             </div>
 
             <!-- Shared Controls -->
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; background:rgba(255,255,255,0.03); padding:12px; border-radius:8px; border:1px solid var(--border);">
+            <div style="display:grid; grid-template-columns:1.3fr 0.7fr 0.9fr 1.6fr; gap:10px; background:rgba(255,255,255,0.03); padding:12px; border-radius:8px; border:1px solid var(--border);">
                 <div>
                     <label style="font-size:11px; color:var(--silver-dim); display:block; margin-bottom:4px;">Identity Anchor LoRA</label>
                     <select id="calibIdentityLora" class="path-input" style="width:100%;"></select>
@@ -2476,7 +2476,7 @@ init();
                 </div>
                 <div>
                     <label style="font-size:11px; color:var(--silver-dim); display:block; margin-bottom:4px;">Isolated Calibration Folder</label>
-                    <input id="calibOutputDir" class="path-input" style="width:100%;">
+                    <input id="calibOutputDir" class="path-input" style="width:100%;" onchange="refreshCalibrationLeaderboard()" onkeydown="if(event.key==='Enter') refreshCalibrationLeaderboard()">
                 </div>
             </div>
 
@@ -2607,7 +2607,12 @@ async function loadCalibrationOptions() {
     });
 
     const outEl = document.getElementById('calibOutputDir');
-    if (!outEl.value) outEl.value = _calibOptions.defaults.output_dir;
+    const activeWs = (document.getElementById('workspaceDirInput')?.value || appConfig?.workspace_dir || '').trim();
+    if (activeWs) {
+        outEl.value = activeWs;
+    } else if (!outEl.value) {
+        outEl.value = _calibOptions.defaults.output_dir;
+    }
 
     const recMap = {};
     (_calibOptions.recommended_helpers || []).forEach(h => { recMap[h.lora] = h.strength_model; });
