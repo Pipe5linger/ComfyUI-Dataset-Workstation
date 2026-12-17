@@ -242,14 +242,27 @@ class ZITPromptCaptionCompilerNode:
                 custom_prompt_suffix
             ]
         else:
-            # Phase 2 or Phase 3: LoRA is active, rely on trigger word to prevent prompt overload
+            # Phase 2 or Phase 3: LoRA is active, rely on trigger word + optional T2-T5 body silhouette reinforcement
             scene_clean = re.sub(r"^\s*situated\s+", "", (slot_payload.get("scene", "") or "").strip(), flags=re.IGNORECASE)
             scene_part = f"in {scene_clean}" if scene_clean else ""
             lighting_clean = (slot_payload.get("lighting", "") or "").strip()
             lighting_part = f"under {lighting_clean}" if lighting_clean else ""
 
+            body_reinforce = ""
+            if "Strict Benchmark" not in phase_mode:
+                raw_body = (inv.get("body_measurements") or "").strip()
+                if tier == "T1":
+                    # Subtle upper-frame continuity cue so T1 face/neck/shoulders match T2-T5
+                    body_reinforce = "soft feminine fullness in cheeks, collarbone, and shoulders, curvy Mediterranean build"
+                elif raw_body and tier in ("T3", "T4", "T5"):
+                    # Clothed silhouette only: never emit bare-skin/breast/navel tokens on clothed tiers
+                    body_reinforce = "curvy voluptuous hourglass figure, narrow waist, wide generous hips, full shapely thighs, and a full feminine silhouette"
+                elif raw_body and tier == "T2":
+                    body_reinforce = raw_body
+
             pos_parts = [
                 f"photograph of {trigger}",
+                body_reinforce,
                 f"{framing_clean} shot",
                 f"{slot_payload.get('pose', '')}",
                 f"with {slot_payload.get('expression', '')}",

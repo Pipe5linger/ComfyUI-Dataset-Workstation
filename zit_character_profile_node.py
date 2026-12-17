@@ -44,6 +44,25 @@ class ZITCharacterProfileNode:
     FUNCTION = "build_profile"
     CATEGORY = "Dataset Workstation/Core"
 
+    @classmethod
+    def IS_CHANGED(
+        cls,
+        character_preset: str = "Vespera",
+        phase_mode: str = "",
+        custom_json_path: str = "",
+        custom_biometric_override: str = "",
+    ):
+        mtime = 0.0
+        if custom_json_path and os.path.exists(custom_json_path):
+            mtime = os.path.getmtime(custom_json_path)
+        else:
+            evolved_file = CHARACTER_DATA_DIR / f"{character_preset.lower()}_evolved.json"
+            preset_file = CHARACTER_DATA_DIR / f"{character_preset.lower()}.json"
+            target_file = evolved_file if evolved_file.exists() else preset_file
+            if target_file.exists():
+                mtime = os.path.getmtime(target_file)
+        return f"{character_preset}|{phase_mode}|{custom_json_path}|{mtime}|{custom_biometric_override}"
+
     def build_profile(
         self,
         character_preset: str,
