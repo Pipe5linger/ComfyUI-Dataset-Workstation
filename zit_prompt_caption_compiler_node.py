@@ -206,7 +206,7 @@ class ZITPromptCaptionCompilerNode:
                 # Tier 3 (Wardrobe Agnosticism), Tier 4 (3D Spatial Movement) & Tier 5 (Candid Lifestyle):
                 # Clothed structural silhouette. Never demand exposed "defined vertical navel" or bare bust tokens
                 # that force the latent diffusion model to unbutton or tear open garments.
-                clothed_silhouette = "voluptuous athletic hourglass silhouette with cinched narrow 24-inch waist, wide 38-inch feminine hips, and elegant tailored posture"
+                clothed_silhouette = (inv.get("clothed_silhouette") or "").strip()
                 bio_parts = [
                     inv.get("facial_structure", ""),
                     inv.get("eyes", ""),
@@ -250,15 +250,12 @@ class ZITPromptCaptionCompilerNode:
 
             body_reinforce = ""
             if "Strict Benchmark" not in phase_mode:
-                raw_body = (inv.get("body_measurements") or "").strip()
                 if tier == "T1":
-                    # Subtle upper-frame continuity cue so T1 face/neck/shoulders match T2-T5
-                    body_reinforce = "soft feminine fullness in cheeks, collarbone, and shoulders, curvy Mediterranean build"
-                elif raw_body and tier in ("T3", "T4", "T5"):
-                    # Clothed silhouette only: never emit bare-skin/breast/navel tokens on clothed tiers
-                    body_reinforce = "toned curvy hourglass figure, cinched narrow waist, sculpted rounded hips and shapely thighs, slender feminine arms"
-                elif raw_body and tier == "T2":
-                    body_reinforce = raw_body
+                    body_reinforce = (inv.get("t1_upper_frame") or "").strip()
+                elif tier in ("T3", "T4", "T5"):
+                    body_reinforce = (inv.get("clothed_silhouette") or "").strip()
+                elif tier == "T2":
+                    body_reinforce = (inv.get("body_measurements") or "").strip()
 
             pos_parts = [
                 f"photograph of {trigger}",

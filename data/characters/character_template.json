@@ -14,7 +14,9 @@
     "beauty_mark": "",
     "skin": "natural light-warm complexion with dry satin-matte finish, visible epidermal micro-pores, zero plastic smoothing",
     "hair_base": "shoulder-length dark chestnut wavy hair parted naturally off-center with soft loose framing strands",
-    "body_measurements": "balanced athletic proportions, natural posture, and proportionate limbs"
+    "body_measurements": "balanced athletic proportions, natural posture, and proportionate limbs",
+    "t1_upper_frame": "",
+    "clothed_silhouette": "balanced athletic proportions, natural posture"
   },
   "default_bare_cosmetics": {
     "eyelids": "bare natural eyelids, untreated lashes, zero eyeliner, zero eyeshadow",
