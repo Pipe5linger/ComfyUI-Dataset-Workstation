@@ -166,8 +166,9 @@ class ZITMatrixSequencerNode:
         for cat, items in wv.items():
             if not isinstance(items, list):
                 continue
-            # Keep intimate boudoir out of T1/T4/T5 unless it's T3 (Wardrobe Agnosticism)
-            if tier_tag != "T3" and "Boudoir" in cat:
+            # Keep intimate boudoir/lingerie/swimwear out of clothed tiers (T1/T3/T4/T5)
+            cat_low = cat.lower()
+            if any(k in cat_low for k in ("boudoir", "lingerie", "intimate", "swim")):
                 continue
             pool.extend([x for x in items if isinstance(x, str) and x.strip()])
 

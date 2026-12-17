@@ -256,7 +256,7 @@ class ZITPromptCaptionCompilerNode:
                     body_reinforce = "soft feminine fullness in cheeks, collarbone, and shoulders, curvy Mediterranean build"
                 elif raw_body and tier in ("T3", "T4", "T5"):
                     # Clothed silhouette only: never emit bare-skin/breast/navel tokens on clothed tiers
-                    body_reinforce = "curvy voluptuous hourglass figure, narrow waist, wide generous hips, full shapely thighs, and a full feminine silhouette"
+                    body_reinforce = "toned curvy hourglass figure, cinched narrow waist, sculpted rounded hips and shapely thighs, slender feminine arms"
                 elif raw_body and tier == "T2":
                     body_reinforce = raw_body
 
