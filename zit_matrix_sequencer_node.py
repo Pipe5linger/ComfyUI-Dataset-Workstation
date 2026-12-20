@@ -219,6 +219,29 @@ class ZITMatrixSequencerNode:
         except Exception:
             pass
 
+    def _pick_cosplay_cosmetics(
+        self, master_seed: int, idx: int, round_number: int, universe_tag: str
+    ) -> Tuple[str, str, str]:
+        """Deterministically pick (eye_makeup, lipstick, nail_polish) from cosplay_cosmetics_vault.json."""
+        vault = self._load_json_vault("cosplay_cosmetics_vault.json")
+        if not isinstance(vault, dict) or not vault:
+            return ("", "", "")
+
+        def _pick(key: str, salt: str) -> str:
+            items = [x.strip() for x in (vault.get(key) or []) if isinstance(x, str) and x.strip()]
+            if not items:
+                return ""
+            digest = hashlib.sha256(
+                f"{salt}:{master_seed}:{idx}:{round_number}:{universe_tag}".encode("utf-8")
+            ).digest()
+            return items[int.from_bytes(digest[:4], "big") % len(items)]
+
+        return (
+            _pick("eye_makeup", "eye"),
+            _pick("lipsticks", "lip"),
+            _pick("nail_polish", "nail"),
+        )
+
     def _sequence_cosplay_slot(
         self,
         master_seed: int,
@@ -394,6 +417,15 @@ class ZITMatrixSequencerNode:
             finally:
                 self._purge_ollama_vram(clean_url, target_model)
 
+        eye_makeup, lipstick, nail_polish = self._pick_cosplay_cosmetics(
+            master_seed, idx, round_number, universe_tag
+        )
+        eye_makeup = (base_slot.get("eye_makeup") or eye_makeup).strip()
+        lipstick = (base_slot.get("lipstick") or lipstick).strip()
+        nail_polish = (base_slot.get("nail_polish") or nail_polish).strip()
+        cosmetics_parts = [x for x in (eye_makeup, lipstick, nail_polish) if x]
+        face_cosmetics_parts = [x for x in (eye_makeup, lipstick) if x]
+
         payload = {
             "slot_id": idx,
             "slot_in_tier": idx + 1,
@@ -416,11 +448,17 @@ class ZITMatrixSequencerNode:
             "physics": "",
             "universe": universe_tag,
             "spice": base_slot.get("spice", "couture"),
+            "eye_makeup": eye_makeup,
+            "lipstick": lipstick,
+            "nail_polish": nail_polish,
+            "cosmetics_override": ", ".join(cosmetics_parts),
+            "face_cosmetics_override": ", ".join(face_cosmetics_parts),
         }
 
+        cos_telemetry = " | Cosmetics: eye+lip+nail" if cosmetics_parts else ""
         telemetry = (
             f"🎭 {base_slot.get('name')} [{universe_tag} · {base_slot.get('spice')}] | "
-            f"Slot {idx+1}/{total} | Tier: {tier_tag} | Engine: {ollama_status_log} | Seed: {master_seed}"
+            f"Slot {idx+1}/{total} | Tier: {tier_tag} | Engine: {ollama_status_log} | Seed: {master_seed}{cos_telemetry}"
         )
         return (payload, tier_tag, idx, telemetry)
 

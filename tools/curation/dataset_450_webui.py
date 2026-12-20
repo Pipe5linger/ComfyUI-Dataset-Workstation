@@ -265,6 +265,17 @@ def load_config() -> Dict[str, Any]:
         "staging_dir": "",
         "trigger_prefix": "vespera, ",
         "slot_quotas": default_slot_quotas(),
+        "workflow_mode": "standard",
+        "character_preset": "",
+        "phase_mode": "",
+        "sweep_mode": "",
+        "tier_override": "Auto (From Tag)",
+        "set_exploration_mode": "Bypass Sets (Use Raw Tier Recipe)",
+        "weight_jitter_bracket": 0.03,
+        "master_identity_weight": 1.0,
+        "tier_stack_multiplier": 1.0,
+        "anti_burn_limiter": "High Headroom (2.5 max)",
+        "custom_recipe_path": "data/tier_lora_recipes_phase1.json",
     }
     if CONFIG_PATH.exists():
         try:
@@ -276,6 +287,24 @@ def load_config() -> Dict[str, Any]:
                     cfg["staging_dir"] = str(saved["staging_dir"] or "")
                 if "trigger_prefix" in saved and saved["trigger_prefix"] is not None:
                     cfg["trigger_prefix"] = str(saved["trigger_prefix"])
+                for key in (
+                    "workflow_mode",
+                    "character_preset",
+                    "phase_mode",
+                    "sweep_mode",
+                    "tier_override",
+                    "set_exploration_mode",
+                    "anti_burn_limiter",
+                    "custom_recipe_path",
+                ):
+                    if key in saved and saved[key] is not None:
+                        cfg[key] = str(saved[key])
+                for fkey in ("weight_jitter_bracket", "master_identity_weight", "tier_stack_multiplier"):
+                    if fkey in saved and saved[fkey] is not None:
+                        try:
+                            cfg[fkey] = float(saved[fkey])
+                        except (TypeError, ValueError):
+                            pass
                 if isinstance(saved.get("slot_quotas"), dict):
                     merged = default_slot_quotas()
                     for k, v in saved["slot_quotas"].items():
@@ -706,6 +735,26 @@ def update_config(body: dict = Body(...)):
 
     if "trigger_prefix" in body:
         cfg["trigger_prefix"] = str(body.get("trigger_prefix") or "vespera, ")
+
+    for key in (
+        "workflow_mode",
+        "character_preset",
+        "phase_mode",
+        "sweep_mode",
+        "tier_override",
+        "set_exploration_mode",
+        "anti_burn_limiter",
+        "custom_recipe_path",
+    ):
+        if key in body and body[key] is not None:
+            cfg[key] = str(body[key]).strip()
+
+    for fkey in ("weight_jitter_bracket", "master_identity_weight", "tier_stack_multiplier"):
+        if fkey in body and body[fkey] is not None:
+            try:
+                cfg[fkey] = float(body[fkey])
+            except (TypeError, ValueError):
+                pass
 
     if isinstance(body.get("slot_quotas"), dict):
         merged = dict(cfg["slot_quotas"])
@@ -1286,29 +1335,126 @@ def purge_rejected(body: dict = Body(default={})):
 
 
 def _load_base_prompt_graph(workflow_mode: str = "standard") -> Optional[dict]:
-    """Load selected Phase 1 API prompt graph ('standard' or 'facedetailer'), falling back to ComfyUI history."""
+    """Load selected Phase 1 API prompt graph ('standard', 'facedetailer', or 'comfy_history')."""
     mode = str(workflow_mode or "standard").strip().lower()
+
+    def _fetch_from_history() -> Optional[dict]:
+        try:
+            req = urllib.request.Request(f"{COMFY_URL}/history", headers={"User-Agent": "Vespera450DatasetStudio"})
+            with _LOCAL_OPENER.open(req, timeout=2.5) as resp:
+                hist = json.loads(resp.read().decode("utf-8"))
+            if isinstance(hist, dict):
+                for pid in reversed(list(hist.keys())):
+                    p_item = hist[pid].get("prompt")
+                    if p_item and len(p_item) >= 3 and isinstance(p_item[2], dict):
+                        cand = p_item[2]
+                        if any(n.get("class_type") == "ZITMatrixSequencerNode" for n in cand.values()):
+                            return copy.deepcopy(cand)
+        except Exception:
+            pass
+        return None
+
+    if mode == "comfy_history":
+        cand = _fetch_from_history()
+        if cand is not None:
+            return cand
+
     tpl_path = API_PROMPT_TEMPLATE_FACEDETAILER_PATH if mode == "facedetailer" else API_PROMPT_TEMPLATE_PATH
+    if mode not in ("standard", "facedetailer", "comfy_history"):
+        custom_tpl = DATA_DIR / mode
+        if custom_tpl.exists() and custom_tpl.suffix.lower() == ".json":
+            tpl_path = custom_tpl
     if tpl_path.exists():
         try:
             return json.loads(tpl_path.read_text(encoding="utf-8"))
         except Exception:
             pass
 
+    return _fetch_from_history()
+
+
+@app.get("/api/workflow_options")
+def get_workflow_options():
+    """Return live dropdown options for workflow selection, Node #20, Node #5, and Node #4."""
+    workflows = [
+        {"value": "standard", "label": "HyperStudio Standard"},
+        {"value": "facedetailer", "label": "HyperStudio + FaceDetailer (5-Angle ReActor)"},
+        {"value": "comfy_history", "label": "Active ComfyUI History (Last Run)"},
+    ]
+    for f in sorted(DATA_DIR.glob("*api_prompt_template*.json")):
+        if f.name not in (API_PROMPT_TEMPLATE_PATH.name, API_PROMPT_TEMPLATE_FACEDETAILER_PATH.name):
+            workflows.append({"value": f.name, "label": f"Template: {f.stem}"})
+
+    # Node #20: ZITCharacterProfileNode
+    character_presets = ["Vespera"]
+    char_dir = DATA_DIR / "characters"
+    if char_dir.exists():
+        character_presets.extend(
+            sorted(f.stem for f in char_dir.glob("*.json") if f.stem.lower() != "vespera")
+        )
+    character_presets.append("Custom Override")
+    phase_modes = [
+        "Phase 1: Full Biometric Injection (Foundation)",
+        "Phase 2/3: Trigger + Reinforce (Locked LoRA Active)",
+        "Strict Benchmark: Trigger Only",
+    ]
     try:
-        req = urllib.request.Request(f"{COMFY_URL}/history", headers={"User-Agent": "Vespera450DatasetStudio"})
-        with _LOCAL_OPENER.open(req, timeout=2.5) as resp:
-            hist = json.loads(resp.read().decode("utf-8"))
-        if isinstance(hist, dict):
-            for pid in reversed(list(hist.keys())):
-                p_item = hist[pid].get("prompt")
-                if p_item and len(p_item) >= 3 and isinstance(p_item[2], dict):
-                    cand = p_item[2]
-                    if any(n.get("class_type") == "ZITMatrixSequencerNode" for n in cand.values()):
-                        return copy.deepcopy(cand)
+        from zit_character_profile_node import ZITCharacterProfileNode
+        phase_modes = list(ZITCharacterProfileNode.PHASE_MODES)
     except Exception:
         pass
-    return None
+
+    # Node #5: ZITMatrixSequencerNode
+    sweep_modes = []
+    try:
+        from zit_matrix_sequencer_node import ZITMatrixSequencerNode
+        sweep_modes = list(ZITMatrixSequencerNode.SWEEP_MODES)
+    except Exception:
+        sweep_modes = ["🎲 Single Slot Direct Index"]
+
+    # Node #4: ZITHyperLoRALoader
+    tier_overrides = [
+        "Auto (From Tag)",
+        "Tier 1: Portraits",
+        "Tier 2: Anatomy",
+        "Tier 3: Couture",
+        "Tier 4: Spatial",
+        "Tier 5: Explicit",
+        "Bypass (Raw Model)",
+    ]
+    set_exploration_modes = [
+        "Auto-Cycle Sets (Modulo Seed)",
+        "Locked Active Set",
+        "Force Set A (Analog Naturalist)",
+        "Force Set B (Raw Sculptor)",
+        "Force Set C (Editorial Photolab)",
+        "Bypass Sets (Use Raw Tier Recipe)",
+    ]
+    anti_burn_limiters = [
+        "Auto Normalization (2.0 max)",
+        "Auto Normalization (1.8 max)",
+        "Auto Normalization (1.5 max)",
+        "Strict Limiter (1.2 max)",
+        "High Headroom (2.5 max)",
+        "Off",
+    ]
+
+    return {
+        "workflows": workflows,
+        "node20": {
+            "character_presets": character_presets,
+            "phase_modes": phase_modes,
+        },
+        "node5": {
+            "sweep_modes": sweep_modes,
+        },
+        "node4": {
+            "tier_overrides": tier_overrides,
+            "set_exploration_modes": set_exploration_modes,
+            "anti_burn_limiters": anti_burn_limiters,
+            "default_custom_recipe_path": "data/tier_lora_recipes_phase1.json",
+        },
+    }
 
 
 def _dispatch_slot_jobs_to_comfy(
@@ -1317,12 +1463,14 @@ def _dispatch_slot_jobs_to_comfy(
     ws_path: Path,
     workflow_mode: str = "standard",
     exploration_mode: str = "Bypass Sets (Use Raw Tier Recipe)",
+    dispatch_overrides: Optional[Dict[str, Any]] = None,
 ) -> int:
-    """Queue a list of slot IDs in ComfyUI using the locked Global Stack recipe."""
+    """Queue a list of slot IDs in ComfyUI using the locked Global Stack recipe and node overrides."""
     base_graph = _load_base_prompt_graph(workflow_mode=workflow_mode)
     if not base_graph:
         raise HTTPException(status_code=500, detail="No ZITMatrixSequencerNode workflow in ComfyUI history or template.")
 
+    ov = dispatch_overrides or {}
     max_round_by_slot: Dict[int, int] = {}
     max_seed = 100
     for r in renders:
@@ -1342,11 +1490,31 @@ def _dispatch_slot_jobs_to_comfy(
         if ctype == "ZITHyperLoRALoader":
             if recipe_str and "live_recipe_json" in inputs:
                 inputs["live_recipe_json"] = recipe_str
-            inputs["weight_jitter_bracket"] = 0.0
-            if "tier_override" in inputs:
+            if "weight_jitter_bracket" in ov and ov["weight_jitter_bracket"] is not None:
+                inputs["weight_jitter_bracket"] = float(ov["weight_jitter_bracket"])
+            else:
+                inputs["weight_jitter_bracket"] = 0.0
+            if "master_identity_weight" in ov and ov["master_identity_weight"] is not None:
+                inputs["master_identity_weight"] = float(ov["master_identity_weight"])
+            if "tier_stack_multiplier" in ov and ov["tier_stack_multiplier"] is not None:
+                inputs["tier_stack_multiplier"] = float(ov["tier_stack_multiplier"])
+            if ov.get("tier_override"):
+                inputs["tier_override"] = str(ov["tier_override"])
+            elif "tier_override" in inputs:
                 inputs["tier_override"] = "Auto (From Tag)"
-            if "set_exploration_mode" in inputs:
+            if ov.get("set_exploration_mode"):
+                inputs["set_exploration_mode"] = str(ov["set_exploration_mode"])
+            elif "set_exploration_mode" in inputs:
                 inputs["set_exploration_mode"] = exploration_mode
+            if ov.get("anti_burn_limiter"):
+                inputs["anti_burn_limiter"] = str(ov["anti_burn_limiter"])
+            if ov.get("custom_recipe_path") is not None and str(ov.get("custom_recipe_path")).strip():
+                inputs["custom_recipe_path"] = str(ov["custom_recipe_path"]).strip()
+        elif ctype == "ZITCharacterProfileNode":
+            if ov.get("character_preset"):
+                inputs["character_preset"] = str(ov["character_preset"])
+            if ov.get("phase_mode"):
+                inputs["phase_mode"] = str(ov["phase_mode"])
         elif ctype == "ZITPromptCaptionCompilerNode":
             if "output_subfolder" in inputs:
                 inputs["output_subfolder"] = ws_path.name
@@ -1368,6 +1536,7 @@ def _dispatch_slot_jobs_to_comfy(
     queued = 0
     slot_round_cursor = dict(max_round_by_slot)
     next_seed = max_seed + 1
+    override_sweep_mode = str(ov.get("sweep_mode") or "").strip()
 
     try:
         for sid in jobs:
@@ -1383,7 +1552,7 @@ def _dispatch_slot_jobs_to_comfy(
             for _, ninfo in p_graph.items():
                 if ninfo.get("class_type") == "ZITMatrixSequencerNode":
                     inp = ninfo.get("inputs", {})
-                    inp["sweep_mode"] = "🎲 Single Slot Direct Index"
+                    inp["sweep_mode"] = override_sweep_mode or "🎲 Single Slot Direct Index"
                     inp["direct_slot_index"] = sid
                     inp["starting_round"] = next_round
 
@@ -1536,13 +1705,26 @@ def queue_deficit_comfy(body: dict = Body(default={})):
         }
 
     workflow_mode = str(body.get("workflow_mode") or cfg.get("workflow_mode") or "standard").strip().lower()
-    exploration_mode = str(body.get("exploration_mode") or "Bypass Sets (Use Raw Tier Recipe)")
+    exploration_mode = str(body.get("set_exploration_mode") or body.get("exploration_mode") or cfg.get("set_exploration_mode") or "Bypass Sets (Use Raw Tier Recipe)")
+    dispatch_overrides = {
+        "character_preset": body.get("character_preset") if body.get("character_preset") is not None else cfg.get("character_preset"),
+        "phase_mode": body.get("phase_mode") if body.get("phase_mode") is not None else cfg.get("phase_mode"),
+        "sweep_mode": body.get("sweep_mode") if body.get("sweep_mode") is not None else cfg.get("sweep_mode"),
+        "tier_override": body.get("tier_override") if body.get("tier_override") is not None else cfg.get("tier_override"),
+        "set_exploration_mode": exploration_mode,
+        "weight_jitter_bracket": body.get("weight_jitter_bracket") if body.get("weight_jitter_bracket") is not None else cfg.get("weight_jitter_bracket"),
+        "master_identity_weight": body.get("master_identity_weight") if body.get("master_identity_weight") is not None else cfg.get("master_identity_weight"),
+        "tier_stack_multiplier": body.get("tier_stack_multiplier") if body.get("tier_stack_multiplier") is not None else cfg.get("tier_stack_multiplier"),
+        "anti_burn_limiter": body.get("anti_burn_limiter") if body.get("anti_burn_limiter") is not None else cfg.get("anti_burn_limiter"),
+        "custom_recipe_path": body.get("custom_recipe_path") if body.get("custom_recipe_path") is not None else cfg.get("custom_recipe_path"),
+    }
     queued = _dispatch_slot_jobs_to_comfy(
         jobs=jobs,
         renders=renders,
         ws_path=ws_path,
         workflow_mode=workflow_mode,
         exploration_mode=exploration_mode,
+        dispatch_overrides=dispatch_overrides,
     )
 
     return {

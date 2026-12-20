@@ -719,9 +719,10 @@
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                 <label style="font-size:11.5px; color:var(--silver); display:flex; align-items:center; gap:4px;">
                     Workflow:
-                    <select id="workflowModeSelect" style="background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:5px; padding:4px 8px; font-size:12px;">
+                    <select id="workflowModeSelect" onchange="saveDispatchConfig()" style="background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:5px; padding:4px 8px; font-size:12px;">
                         <option value="standard">HyperStudio Standard</option>
                         <option value="facedetailer">HyperStudio + FaceDetailer (5-Angle ReActor)</option>
+                        <option value="comfy_history">Active ComfyUI History (Last Run)</option>
                     </select>
                 </label>
                 <label style="font-size:11.5px; color:var(--silver); display:flex; align-items:center; gap:4px;">
@@ -734,6 +735,57 @@
                 <button class="btn btn-ghost" onclick="queueParityTest(2)" title="Queue 2 representative slots from each tier T1-T5 with the locked Global Stack">🧪 10-Render Test (2/Tier)</button>
                 <button class="btn btn-green" style="background:#0f766e; border-color:#2dd4bf;" onclick="queueParityTest(0, 'half_tiers')" title="Queue half of each tier (T1:7, T2:5, T3:7, T4:5, T5:7 = 31 renders) with the locked Global Stack">🧪 Half-Tier Sweep (31)</button>
             </div>
+            <details id="dispatchNodeControls" open style="margin-top:6px; background:#0b0b12; border:1px solid var(--card-border); border-radius:6px; padding:8px 10px;">
+                <summary style="cursor:pointer; font-size:11.5px; color:#cbd5e1; font-weight:600;">⚙️ Node Overrides — #20 Character/Phase · #5 Sweep Mode · #4 LoRA Loader</summary>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; margin-top:8px;">
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
+                        Character Preset (Node #20)
+                        <select id="ctrlCharacterPreset" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
+                            <option value="">(Use Workflow Default)</option>
+                        </select>
+                    </label>
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
+                        Phase Mode (Node #20)
+                        <select id="ctrlPhaseMode" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
+                            <option value="">(Use Workflow Default)</option>
+                        </select>
+                    </label>
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
+                        Sweep Mode (Node #5)
+                        <select id="ctrlSweepMode" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
+                            <option value="">(Auto: Single Slot Direct Index for Deficit)</option>
+                        </select>
+                    </label>
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
+                        tier_override (Node #4)
+                        <select id="ctrlTierOverride" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;"></select>
+                    </label>
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
+                        set_exploration_mode (Node #4)
+                        <select id="ctrlSetExplorationMode" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;"></select>
+                    </label>
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
+                        anti_burn_limiter (Node #4)
+                        <select id="ctrlAntiBurnLimiter" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;"></select>
+                    </label>
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
+                        <span>weight_jitter_bracket: <b id="valJitter">0.03</b></span>
+                        <input id="ctrlWeightJitter" type="range" min="0" max="0.20" step="0.01" value="0.03" oninput="document.getElementById('valJitter').textContent=parseFloat(this.value).toFixed(2)" onchange="saveDispatchConfig()">
+                    </label>
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
+                        <span>master_identity_weight: <b id="valMasterId">1.00</b></span>
+                        <input id="ctrlMasterIdentityWeight" type="range" min="0" max="2.0" step="0.05" value="1.00" oninput="document.getElementById('valMasterId').textContent=parseFloat(this.value).toFixed(2)" onchange="saveDispatchConfig()">
+                    </label>
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
+                        <span>tier_stack_multiplier: <b id="valTierMult">1.00</b></span>
+                        <input id="ctrlTierStackMultiplier" type="range" min="0" max="2.0" step="0.05" value="1.00" oninput="document.getElementById('valTierMult').textContent=parseFloat(this.value).toFixed(2)" onchange="saveDispatchConfig()">
+                    </label>
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px; grid-column:1 / -1;">
+                        custom_recipe_path (Node #4)
+                        <input id="ctrlCustomRecipePath" type="text" value="data/tier_lora_recipes_phase1.json" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
+                    </label>
+                </div>
+            </details>
             <div id="queuePlanStatus" style="font-size:11px; color:var(--silver-dim);">Queues renders using the Unified Global Stack identically across T1–T5 into the active workspace folder.</div>
         </div>
 
@@ -1707,9 +1759,81 @@ async function purgeRejected() {
     await refreshUndoOffer();
 }
 
+function getDispatchOverrides() {
+    return {
+        workflow_mode: document.getElementById('workflowModeSelect')?.value || 'standard',
+        character_preset: document.getElementById('ctrlCharacterPreset')?.value || '',
+        phase_mode: document.getElementById('ctrlPhaseMode')?.value || '',
+        sweep_mode: document.getElementById('ctrlSweepMode')?.value || '',
+        tier_override: document.getElementById('ctrlTierOverride')?.value || 'Auto (From Tag)',
+        set_exploration_mode: document.getElementById('ctrlSetExplorationMode')?.value || 'Bypass Sets (Use Raw Tier Recipe)',
+        weight_jitter_bracket: parseFloat(document.getElementById('ctrlWeightJitter')?.value ?? '0.03'),
+        master_identity_weight: parseFloat(document.getElementById('ctrlMasterIdentityWeight')?.value ?? '1.0'),
+        tier_stack_multiplier: parseFloat(document.getElementById('ctrlTierStackMultiplier')?.value ?? '1.0'),
+        anti_burn_limiter: document.getElementById('ctrlAntiBurnLimiter')?.value || 'High Headroom (2.5 max)',
+        custom_recipe_path: document.getElementById('ctrlCustomRecipePath')?.value ?? 'data/tier_lora_recipes_phase1.json'
+    };
+}
+
+async function saveDispatchConfig() {
+    const ov = getDispatchOverrides();
+    Object.assign(appConfig, ov);
+    try {
+        await fetch('/api/config', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(ov)
+        });
+    } catch (_) {}
+}
+
+async function loadWorkflowOptions() {
+    try {
+        const res = await fetch('/api/workflow_options');
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const wfSel = document.getElementById('workflowModeSelect');
+        if (wfSel && Array.isArray(data.workflows)) {
+            wfSel.innerHTML = data.workflows.map(w => `<option value="${escapeHtml(w.value)}">${escapeHtml(w.label)}</option>`).join('');
+            wfSel.value = appConfig.workflow_mode || 'standard';
+        }
+        const fillSelect = (id, items, defaultLabel, savedVal) => {
+            const el = document.getElementById(id);
+            if (!el || !Array.isArray(items)) return;
+            const head = defaultLabel ? `<option value="">${escapeHtml(defaultLabel)}</option>` : '';
+            el.innerHTML = head + items.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+            if (savedVal !== undefined && savedVal !== null) el.value = savedVal;
+        };
+        fillSelect('ctrlCharacterPreset', data.node20?.character_presets, '(Use Workflow Default)', appConfig.character_preset || '');
+        fillSelect('ctrlPhaseMode', data.node20?.phase_modes, '(Use Workflow Default)', appConfig.phase_mode || '');
+        fillSelect('ctrlSweepMode', data.node5?.sweep_modes, '(Auto: Single Slot Direct Index for Deficit)', appConfig.sweep_mode || '');
+        fillSelect('ctrlTierOverride', data.node4?.tier_overrides, null, appConfig.tier_override || 'Auto (From Tag)');
+        fillSelect('ctrlSetExplorationMode', data.node4?.set_exploration_modes, null, appConfig.set_exploration_mode || 'Bypass Sets (Use Raw Tier Recipe)');
+        fillSelect('ctrlAntiBurnLimiter', data.node4?.anti_burn_limiters, null, appConfig.anti_burn_limiter || 'High Headroom (2.5 max)');
+
+        const setRange = (id, lblId, val, fallback) => {
+            const v = (val !== undefined && val !== null && !Number.isNaN(Number(val))) ? Number(val) : fallback;
+            const el = document.getElementById(id);
+            const lbl = document.getElementById(lblId);
+            if (el) el.value = v;
+            if (lbl) lbl.textContent = v.toFixed(2);
+        };
+        setRange('ctrlWeightJitter', 'valJitter', appConfig.weight_jitter_bracket, 0.03);
+        setRange('ctrlMasterIdentityWeight', 'valMasterId', appConfig.master_identity_weight, 1.0);
+        setRange('ctrlTierStackMultiplier', 'valTierMult', appConfig.tier_stack_multiplier, 1.0);
+
+        const crp = document.getElementById('ctrlCustomRecipePath');
+        if (crp) crp.value = appConfig.custom_recipe_path || data.node4?.default_custom_recipe_path || 'data/tier_lora_recipes_phase1.json';
+    } catch (_) {}
+}
+
+window.addEventListener('DOMContentLoaded', () => { setTimeout(loadWorkflowOptions, 150); });
+
 async function queueDeficitComfy(dryRun) {
     const maxQ = parseInt(document.getElementById('maxQueueInput').value, 10) || 45;
     const slotIds = multiSelectedSlots.size > 0 ? Array.from(multiSelectedSlots) : null;
+    const ov = getDispatchOverrides();
     const res = await fetch('/api/queue_deficit_comfy', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -1718,7 +1842,7 @@ async function queueDeficitComfy(dryRun) {
             tier: (currentTier && currentTier.startsWith('T')) ? currentTier : null,
             slot_ids: slotIds,
             max_queue: maxQ,
-            workflow_mode: document.getElementById('workflowModeSelect').value,
+            ...ov,
             dry_run: dryRun
         })
     });

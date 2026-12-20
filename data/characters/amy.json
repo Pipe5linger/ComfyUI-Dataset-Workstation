@@ -1,0 +1,63 @@
+{
+  "character_name": "Amy",
+  "trigger_word": "amy",
+  "demographics": {
+    "age": "late 30s to early 40s",
+    "height": "5'5\"",
+    "heritage": "Northern/Western European",
+    "build": "lean athletic hourglass"
+  },
+  "invariant_traits": {
+    "facial_structure": "late-30s woman with an elongated oval face, prominent high smooth rounded forehead, gentle natural brow bone, softly sculpted cheekbones, subtle natural nasolabial folds, distinctive narrow-bridged straight nose with a slightly fuller softly rounded tip, soft feminine jawline, and a gently tapered rounded chin",
+    "eyes": "deep-set warm hazel-brown eyes with subtle olive-green outer tint, slightly hooded natural upper eyelids, fine delicate smile lines at the outer corners, natural dark upper lashline, and soft fine light-brown softly arched natural eyebrows",
+    "lips": "wide expressive mouth with natural medium-thin upper lip and moderately full lower lip in a muted dusty rose-mauve satin tone, soft natural cupid's bow, and gently upturned corners",
+    "beauty_mark": "",
+    "skin": "luminous fair neutral-cool Caucasian alabaster complexion with soft rosy-pink undertones, smooth unblemished even finish retaining fine photorealistic micro-pores and gentle natural highlights, zero bronzer, zero warm olive cast, zero plastic smoothing",
+    "hair_base": "mid-back-length airy jet-black 3B springy spiral ringlets cascading naturally with sparse, subtle deep violet-indigo strands woven lightly through the mid-lengths, parted naturally off-center with soft loose curls framing the temples and no bangs, keeping her high forehead clearly visible",
+    "body_measurements": "lean athletic hourglass figure with a flat toned stomach, defined narrow waist with natural vertical navel, firm sculpted hips, strong toned thighs, lifted rounded glutes, and firm high-set natural D-cup breasts",
+    "t1_upper_frame": "soft feminine sculpted collarbones and toned shoulders, lean hourglass build",
+    "clothed_silhouette": "lean toned athletic hourglass figure, flat stomach, cinched narrow waist, firm sculpted hips and toned thighs, slender arms"
+  },
+  "default_bare_cosmetics": {
+    "eyelids": "bare natural slightly hooded eyelids, untreated lashes, zero eyeliner, zero eyeshadow",
+    "lips": "bare uncolored muted rose satin lips, no lipstick",
+    "nails": "clean minimalist buffed sheer natural nails",
+    "face_finish": "raw un-retouched dry satin-matte skin finish, zero foundation, zero bronzer, zero blush, zero highlighter"
+  },
+  "variable_cosmetic_palettes": [
+    "minimalist natural daytime look, bare eyelids with subtle dark upper lash definition, soft muted rose satin lips, clean matte skin finish",
+    "soft candid editorial styling, faint warm taupe lid shadow, natural soft light-brown brows, dusty rose-berry satin lips, dry satin skin finish",
+    "subtle evening look, whisper-soft dark brown upper lashline smudge, natural lashes, warm rose-brick satin lips, natural matte skin",
+    "effortless unretouched natural look, clean unlined eyes with natural lashes, soft neutral rose lip tint, authentic micro-pore skin finish"
+  ],
+  "variable_hair_arrangements": [
+    "mid-back-length airy jet-black 3B springy spiral ringlets with subtle deep violet-indigo strands cascading naturally down shoulders and back, parted off-center with no bangs",
+    "mid-back-length defined jet-black 3B spiral curls swept lightly over one shoulder with soft tendrils framing her cheekbones and jawline, forehead exposed",
+    "half-up half-down mid-back-length 3B spiral curls with loose natural ringlets framing her temples and collarbones",
+    "softly gathered low loose updo with abundant cascading 3B spiral curls and tendrils framing her face and neck",
+    "natural wind-tousled mid-back-length 3B jet-black ringlets with subtle violet-indigo highlights catching the ambient light"
+  ],
+  "negative_prompt_anchor": "bangs, fringe covering forehead, thick dark bushy eyebrows, button nose, upturned pixie nose, tiny short forehead, heart-shaped face, round chubby face, overfilled lips, duck lips, beauty mark on lip, plastic skin, airbrushed, waxy skin, cartoon, 3d render, anime, deformed, blurry, extra limbs, bad hands, mutated fingers, orange skin, bronzer, spray tan, sunburn, jaundiced yellow skin, warm olive skin, duplicate person, watermark, text, afro-textured hair, dreadlocks, cornrows, straight flat hair, fat, overweight, chubby, plus-size, heavy, flabby, belly fat, double chin, soft thick arms, wide torso",
+  "appearance_policy": {
+    "hair": "omit",
+    "makeup": "describe",
+    "glasses": "describe",
+    "jewelry": "describe",
+    "nails": "omit"
+  },
+  "invariant_strip_regex": [
+    "\\bamy\\b",
+    "\\bhazel[- ](?:brown|green)\\s+eyes\\b",
+    "\\bdeep[- ]set(?:\\s+[a-z-]+){0,2}\\s+eyes\\b",
+    "\\bhigh(?:\\s+smooth|\\s+rounded)?\\s+forehead\\b",
+    "\\bnarrow[- ]bridged\\s+straight\\s+nose\\b",
+    "\\bnasolabial\\s+folds\\b",
+    "\\bcupid'?s\\s+bow\\b",
+    "\\b3[bB](?:/3[cC])?(?:\\s+springy)?(?:\\s+spiral)?(?:\\s+corkscrew)?\\s+(?:curls|ringlets)\\b",
+    "\\b(?:violet|electric)[- ]indigo\\s+(?:highlights|strands|streaks)\\b",
+    "\\b(?:an?\\s+)?(?:voluptuous|curvy|athletic|slender|toned|slim|petite|full[- ]figured)?\\s*hourglass(?:\\s+(?:figure|silhouette|physique|body|frame))?\\b",
+    "\\b[dD][- ]cup\\s+(?:bust|breasts)\\b",
+    "\\b(?:small|medium(?:[- ]sized)?|large|full|firm|perky|ample|round|natural)\\s+(?:teardrop\\s+)?(?:breasts|bust|chest)\\b",
+    "\\b(?:long|short|thick|voluminous|airy|curly|wavy|spiraled?|corkscrew|dark|black|jet[- ]black|brown)(?:[,\\s]+(?:and\\s+)?(?:long|short|thick|voluminous|airy|curly|wavy|spiraled?|corkscrew|dark|black|jet[- ]black|brown))*\\s+(?:hair|curls|ringlets)\\b"
+  ]
+}

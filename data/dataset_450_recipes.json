@@ -1,7 +1,7 @@
 {
   "_description": "Vespera ZIT v2.0 Phase 2 Unified Global Stack Recipes: v4_3000 identity anchor + 4 lightweight realism/dermal/proportion stabilizers applied identically across T1-T5.",
   "master_identity": {
-    "lora": "vespera_zit_fresh250_6000ada_v4.safetensors",
+    "lora": "vespera_zit_phase2_h100_cont.safetensors",
     "default_strength_model": 1.0,
     "default_strength_clip": 1.0,
     "enabled": true,
@@ -18,22 +18,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -44,22 +30,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -70,22 +42,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -95,22 +53,8 @@
       "loras": [
         {
           "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-          "strength_model": 0.35,
-          "strength_clip": 0.17,
-          "enabled": true,
-          "role": "Promoted via 450 Studio Calibration Lab"
-        },
-        {
-          "lora": "Realism-Rebel_Authentic.safetensors",
-          "strength_model": 0.24,
-          "strength_clip": 0.12,
-          "enabled": true,
-          "role": "Promoted via 450 Studio Calibration Lab"
-        },
-        {
-          "lora": "Detailer-Detail_Daemon.safetensors",
-          "strength_model": 0.24,
-          "strength_clip": 0.12,
+          "strength_model": 0.08,
+          "strength_clip": 0.0,
           "enabled": true,
           "role": "Promoted via 450 Studio Calibration Lab"
         }
@@ -126,22 +70,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -152,22 +82,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -178,22 +94,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -203,22 +105,8 @@
       "loras": [
         {
           "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-          "strength_model": 0.35,
-          "strength_clip": 0.17,
-          "enabled": true,
-          "role": "Promoted via 450 Studio Calibration Lab"
-        },
-        {
-          "lora": "Realism-Rebel_Authentic.safetensors",
-          "strength_model": 0.24,
-          "strength_clip": 0.12,
-          "enabled": true,
-          "role": "Promoted via 450 Studio Calibration Lab"
-        },
-        {
-          "lora": "Detailer-Detail_Daemon.safetensors",
-          "strength_model": 0.24,
-          "strength_clip": 0.12,
+          "strength_model": 0.08,
+          "strength_clip": 0.0,
           "enabled": true,
           "role": "Promoted via 450 Studio Calibration Lab"
         }
@@ -234,22 +122,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -260,22 +134,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -286,22 +146,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -311,22 +157,8 @@
       "loras": [
         {
           "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-          "strength_model": 0.35,
-          "strength_clip": 0.17,
-          "enabled": true,
-          "role": "Promoted via 450 Studio Calibration Lab"
-        },
-        {
-          "lora": "Realism-Rebel_Authentic.safetensors",
-          "strength_model": 0.24,
-          "strength_clip": 0.12,
-          "enabled": true,
-          "role": "Promoted via 450 Studio Calibration Lab"
-        },
-        {
-          "lora": "Detailer-Detail_Daemon.safetensors",
-          "strength_model": 0.24,
-          "strength_clip": 0.12,
+          "strength_model": 0.08,
+          "strength_clip": 0.0,
           "enabled": true,
           "role": "Promoted via 450 Studio Calibration Lab"
         }
@@ -342,22 +174,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -368,22 +186,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -394,22 +198,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -419,22 +209,8 @@
       "loras": [
         {
           "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-          "strength_model": 0.35,
-          "strength_clip": 0.17,
-          "enabled": true,
-          "role": "Promoted via 450 Studio Calibration Lab"
-        },
-        {
-          "lora": "Realism-Rebel_Authentic.safetensors",
-          "strength_model": 0.24,
-          "strength_clip": 0.12,
-          "enabled": true,
-          "role": "Promoted via 450 Studio Calibration Lab"
-        },
-        {
-          "lora": "Detailer-Detail_Daemon.safetensors",
-          "strength_model": 0.24,
-          "strength_clip": 0.12,
+          "strength_model": 0.08,
+          "strength_clip": 0.0,
           "enabled": true,
           "role": "Promoted via 450 Studio Calibration Lab"
         }
@@ -450,22 +226,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -476,22 +238,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -502,22 +250,8 @@
           "loras": [
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-              "strength_model": 0.35,
-              "strength_clip": 0.17,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Realism-Rebel_Authentic.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
-              "enabled": true,
-              "role": "Promoted via 450 Studio Calibration Lab"
-            },
-            {
-              "lora": "Detailer-Detail_Daemon.safetensors",
-              "strength_model": 0.24,
-              "strength_clip": 0.12,
+              "strength_model": 0.08,
+              "strength_clip": 0.0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -527,22 +261,8 @@
       "loras": [
         {
           "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-          "strength_model": 0.35,
-          "strength_clip": 0.17,
-          "enabled": true,
-          "role": "Promoted via 450 Studio Calibration Lab"
-        },
-        {
-          "lora": "Realism-Rebel_Authentic.safetensors",
-          "strength_model": 0.24,
-          "strength_clip": 0.12,
-          "enabled": true,
-          "role": "Promoted via 450 Studio Calibration Lab"
-        },
-        {
-          "lora": "Detailer-Detail_Daemon.safetensors",
-          "strength_model": 0.24,
-          "strength_clip": 0.12,
+          "strength_model": 0.08,
+          "strength_clip": 0.0,
           "enabled": true,
           "role": "Promoted via 450 Studio Calibration Lab"
         }
@@ -552,22 +272,8 @@
   "global_stack": [
     {
       "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-      "strength_model": 0.35,
-      "strength_clip": 0.17,
-      "enabled": true,
-      "role": "Promoted via 450 Studio Calibration Lab"
-    },
-    {
-      "lora": "Realism-Rebel_Authentic.safetensors",
-      "strength_model": 0.24,
-      "strength_clip": 0.12,
-      "enabled": true,
-      "role": "Promoted via 450 Studio Calibration Lab"
-    },
-    {
-      "lora": "Detailer-Detail_Daemon.safetensors",
-      "strength_model": 0.24,
-      "strength_clip": 0.12,
+      "strength_model": 0.08,
+      "strength_clip": 0.0,
       "enabled": true,
       "role": "Promoted via 450 Studio Calibration Lab"
     }

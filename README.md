@@ -208,6 +208,16 @@ This workstation builds on the shoulders of the open-source AI, ComfyUI, and dat
 - **Training & Studio Stack**:
   - **[ai-toolkit](https://github.com/ostris/ai-toolkit)** (`ostris`) & **[kohya_ss](https://github.com/bmaltais/kohya_ss)** — Downstream character LoRA training pipelines.
   - **FastAPI**, **Uvicorn**, **Pydantic**, **Pillow**, **NumPy**, **OpenCV**, **PyYAML**, and **pytest** — Powering the `:8886` Curation Studio, image telemetry, and test suite.
+- **Community LoRA Creators (Z-Image-Turbo)**:
+  - **[sekoseko](https://civitai.com/user/sekoseko)** — *Skinny / Voluptuous Slider* (`Body-Skinny_Voluptuous_Slider`, `ZIB_SkinnyVoluptousSlider_v5.1`).
+  - **[alcaitiff](https://civitai.com/user/alcaitiff)** — *Z-Hip-Slider* & *[ZIT] Mystic XXX*.
+  - **crypswolf69** — *Z IMAGE PAWG*.
+  - **[EauDeNoire](https://civitai.com/user/EauDeNoire)** — *Realistic Skin Texture style (Detailed Skin) v4.5*.
+  - **[Anti_Plastic](https://civitai.com/user/Anti_Plastic)** — *ANTI-PLASTIC | The Analog Texture Engine*.
+  - **[thezveroboy](https://civitai.com/user/thezveroboy)** — *z-image realistic twisted light*.
+  - **[jhonny09](https://civitai.com/user/jhonny09)** — *Eye detail LoRA [Illustrious+FLUX+Z Image Turbo]*.
+  - **[Razane (`razzz`)](https://civitai.com/user/razzz)** — *Raz's SceneSmith*.
+  - **[Shopon_Skp](https://civitai.com/user/Shopon_Skp)** — *NSFW MASTER [ZIT]*.
 - **AI Engineering Co-Pilot**: **Google Antigravity / Gemini** (with the *Vespera* neural-link persona) — Co-architecture, refactoring, test automation, and documentation synthesis.
 
 ---

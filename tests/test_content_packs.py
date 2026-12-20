@@ -135,4 +135,55 @@ def test_adult_pack_enabled_mode(monkeypatch):
     adult_cos = cp.load_adult_pack_json("cosplay_themes_adult.json", {})
     assert sum(len(v) for v in adult_cos.values() if isinstance(v, list)) == 540
     bondage_cos = cp.load_adult_pack_json("bondage_lingerie_vault.json", {})
-    assert len(bondage_cos.get("lingerie_fishnet_bondage", [])) == 90
+    assert len(bondage_cos.get("lingerie_fishnet_bondage", [])) == 180
+
+
+def test_cosplay_cosmetics_vault_and_compiler_wiring():
+    import json
+    from zit_matrix_sequencer_node import ZITMatrixSequencerNode
+    from zit_prompt_caption_compiler_node import ZITPromptCaptionCompilerNode
+
+    cos_vault = json.loads((ROOT / "data" / "cosplay_cosmetics_vault.json").read_text(encoding="utf-8"))
+    for key in ("eye_makeup", "lipsticks", "nail_polish"):
+        assert len(cos_vault.get(key, [])) >= 50
+
+    seq = ZITMatrixSequencerNode()
+    compiler = ZITPromptCaptionCompilerNode()
+    profile = {
+        "trigger_word": "vespera",
+        "phase_mode": "Strict Benchmark: Trigger Only",
+        "invariant_traits": {},
+        "variable_cosmetic_palettes": ["minimalist natural Parisian look"],
+        "variable_hair_arrangements": ["voluminous 3B spiral curls"],
+        "negative_prompt_anchor": "blond hair, dark lipstick, dark plum lipstick, heavy smoky eyeliner, overly_made_up_makeup",
+        "invariant_strip_regex": [],
+    }
+
+    for mode in (
+        "🎭 Cosplay: Velvet Bondage, Fishnets & Ill Repose",
+        "🎭 Cosplay: Star Wars (OT Canon & Legends)",
+    ):
+        payload, _, _, telemetry = seq.sequence_slot(
+            master_seed=7,
+            sweep_mode=mode,
+            generation_engine=seq.GENERATION_ENGINES[0],
+        )
+        assert payload["eye_makeup"]
+        assert payload["lipstick"]
+        assert payload["nail_polish"]
+        assert payload["cosmetics_override"]
+        assert payload["face_cosmetics_override"]
+        assert "Cosmetics: eye+lip+nail" in telemetry
+
+        pos, neg, cap, fd, _pref, _tel = compiler.compile_prompts(profile, payload)
+        assert payload["eye_makeup"] in pos
+        assert payload["lipstick"] in pos
+        assert payload["nail_polish"] in pos
+        assert payload["nail_polish"] in cap
+        assert payload["eye_makeup"] in fd
+        assert payload["lipstick"] in fd
+        assert payload["nail_polish"] not in fd
+        assert "dark lipstick" not in neg.lower()
+        assert "heavy smoky eyeliner" not in neg.lower()
+        assert "overly_made_up_makeup" not in neg.lower()
+        assert "blond hair" in neg.lower()
