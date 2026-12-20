@@ -770,7 +770,34 @@ def update_config(body: dict = Body(...)):
         cfg["slot_quotas"] = default_slot_quotas()
 
     save_config(cfg)
-    return {"status": "saved", "config": cfg, "workspace_exists": Path(cfg["workspace_dir"]).exists()}
+
+    mirror_result = None
+    override_keys = (
+        "character_preset",
+        "phase_mode",
+        "sweep_mode",
+        "tier_override",
+        "set_exploration_mode",
+        "weight_jitter_bracket",
+        "master_identity_weight",
+        "tier_stack_multiplier",
+        "anti_burn_limiter",
+        "custom_recipe_path",
+    )
+    if any(k in body for k in override_keys):
+        try:
+            from tools.curation.workflow_mirror import sync_webui_to_gui
+            mirror_result = sync_webui_to_gui(
+                workflow_mode=cfg.get("workflow_mode", "standard"),
+                overrides={k: cfg[k] for k in override_keys if k in body and k in cfg},
+            )
+        except Exception:
+            mirror_result = {"status": "error"}
+
+    resp = {"status": "saved", "config": cfg, "workspace_exists": Path(cfg["workspace_dir"]).exists()}
+    if mirror_result is not None:
+        resp["mirror"] = mirror_result
+    return resp
 
 
 @app.get("/api/renders")
@@ -1455,6 +1482,150 @@ def get_workflow_options():
             "default_custom_recipe_path": "data/tier_lora_recipes_phase1.json",
         },
     }
+
+
+def _extract_node_settings_from_prompt(prompt_graph: dict) -> Dict[str, Any]:
+    """Extract normalized workflow + Node #20/#5/#4 settings from a ComfyUI prompt JSON graph."""
+    has_facedetailer = any(
+        any(tok in str(n.get("class_type", "")).lower() for tok in ("facedetailer", "reactor"))
+        for n in prompt_graph.values()
+        if isinstance(n, dict)
+    )
+    out: Dict[str, Any] = {
+        "workflow_mode": "facedetailer" if has_facedetailer else "standard",
+    }
+    for _, ninfo in prompt_graph.items():
+        if not isinstance(ninfo, dict):
+            continue
+        ctype = ninfo.get("class_type", "")
+        inp = ninfo.get("inputs", {})
+        if not isinstance(inp, dict):
+            continue
+        if ctype == "ZITCharacterProfileNode":
+            if inp.get("character_preset") and not isinstance(inp["character_preset"], list):
+                out["character_preset"] = str(inp["character_preset"])
+            if inp.get("phase_mode") and not isinstance(inp["phase_mode"], list):
+                out["phase_mode"] = str(inp["phase_mode"])
+        elif ctype == "ZITMatrixSequencerNode":
+            if inp.get("sweep_mode") and not isinstance(inp["sweep_mode"], list):
+                out["sweep_mode"] = str(inp["sweep_mode"])
+        elif ctype == "ZITHyperLoRALoader":
+            for skey in ("tier_override", "set_exploration_mode", "anti_burn_limiter", "custom_recipe_path"):
+                if skey in inp and inp[skey] is not None and not isinstance(inp[skey], list):
+                    out[skey] = str(inp[skey])
+            for fkey in ("weight_jitter_bracket", "master_identity_weight", "tier_stack_multiplier"):
+                if fkey in inp and inp[fkey] is not None and not isinstance(inp[fkey], list):
+                    try:
+                        out[fkey] = float(inp[fkey])
+                    except (TypeError, ValueError):
+                        pass
+    return out
+
+
+@app.get("/api/folder_metadata")
+def get_folder_metadata(workspace_dir: Optional[str] = Query(None)):
+    """Inspect PNG metadata in target folder to auto-load matching workflow and node settings."""
+    cfg = load_config()
+    ws = str(workspace_dir or cfg["workspace_dir"]).strip()
+    ws_path = Path(ws)
+    if not ws_path.exists():
+        return {
+            "status": "empty",
+            "workspace_dir": ws,
+            "source_file": None,
+            "scanned_count": 0,
+            "settings": None,
+            "message": "Target folder does not exist yet — please choose a target workflow.",
+        }
+
+    pngs = sorted(
+        (p for p in ws_path.iterdir() if p.is_file() and p.suffix.lower() == ".png"),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    if not pngs:
+        return {
+            "status": "empty",
+            "workspace_dir": ws,
+            "source_file": None,
+            "scanned_count": 0,
+            "settings": None,
+            "message": "No renders found in this folder — please choose a target workflow.",
+        }
+
+    extracted: List[tuple] = []
+    for p in pngs[:25]:
+        try:
+            with Image.open(p) as im:
+                raw_prompt = im.info.get("prompt")
+            if not raw_prompt:
+                continue
+            pg = json.loads(raw_prompt) if isinstance(raw_prompt, str) else raw_prompt
+            if isinstance(pg, dict) and pg:
+                extracted.append((p.name, _extract_node_settings_from_prompt(pg)))
+        except Exception:
+            continue
+
+    if not extracted:
+        return {
+            "status": "no_metadata",
+            "workspace_dir": ws,
+            "source_file": None,
+            "scanned_count": len(pngs),
+            "settings": None,
+            "message": "Renders found, but no ComfyUI prompt metadata detected — please choose a target workflow.",
+        }
+
+    def _sig(s: Dict[str, Any]) -> tuple:
+        return (
+            s.get("workflow_mode"),
+            s.get("character_preset"),
+            s.get("phase_mode"),
+            s.get("anti_burn_limiter"),
+            s.get("custom_recipe_path"),
+        )
+
+    sigs = {_sig(s) for _, s in extracted}
+    latest_file, latest_settings = extracted[0]
+    if len(sigs) == 1:
+        return {
+            "status": "consistent",
+            "workspace_dir": ws,
+            "source_file": latest_file,
+            "scanned_count": len(extracted),
+            "settings": latest_settings,
+            "message": f"Auto-loaded consistent workflow metadata from {latest_file}.",
+        }
+    return {
+        "status": "mixed",
+        "workspace_dir": ws,
+        "source_file": latest_file,
+        "scanned_count": len(extracted),
+        "settings": latest_settings,
+        "message": f"Mixed render metadata detected — loaded latest from {latest_file}.",
+    }
+
+
+@app.get("/api/workflow_mirror/status")
+def workflow_mirror_status():
+    """List ComfyUI Bookmarks GUI workflows and their API template mirror mappings."""
+    try:
+        from tools.curation.workflow_mirror import load_bookmarked_workflows
+        bookmarks = load_bookmarked_workflows()
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to read bookmarks: {exc}")
+    return {"status": "ok", "bookmarks": bookmarks}
+
+
+@app.post("/api/workflow_mirror/sync")
+def workflow_mirror_sync():
+    """Trigger Auto-Save-safe semantic GUI -> API template mirror sync."""
+    try:
+        from tools.curation.workflow_mirror import sync_gui_to_api
+        result = sync_gui_to_api()
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Mirror sync failed: {exc}")
+    return {"status": "ok", **result}
 
 
 def _dispatch_slot_jobs_to_comfy(
@@ -2751,6 +2922,67 @@ def serve_reference_image(group: str = Query(...), fname: str = Query(...)):
         raise HTTPException(status_code=400, detail="Invalid reference group.")
     target = (base / Path(fname).name).resolve()
     if not str(target).startswith(str(base.resolve())) or not target.exists():
+        raise HTTPException(status_code=404, detail="Reference image not found.")
+    return FileResponse(target)
+
+
+def _detect_ref_tier(img_path: Path) -> str:
+    """Detect T1-T5 tier from filename or ComfyUI PNG metadata; fallback to 'Unsorted'."""
+    m = re.search(r"\b(T[1-5])\b", img_path.stem.upper())
+    if not m:
+        m = re.search(r"(?:^|[_\-\s])(T[1-5])(?:[_\-\s]|$)", img_path.stem.upper())
+    if m:
+        return m.group(1)
+    if img_path.suffix.lower() == ".png":
+        try:
+            with Image.open(img_path) as im:
+                raw = im.info.get("prompt")
+            if raw:
+                pg = json.loads(raw) if isinstance(raw, str) else raw
+                if isinstance(pg, dict):
+                    for ninfo in pg.values():
+                        if isinstance(ninfo, dict) and ninfo.get("class_type") == "ZITMatrixSequencerNode":
+                            sid = ninfo.get("inputs", {}).get("direct_slot_index")
+                            if isinstance(sid, int):
+                                return tier_for_slot(sid)
+        except Exception:
+            pass
+    return "Unsorted"
+
+
+@app.get("/api/reference_folder")
+def list_reference_folder(folder_path: str = Query(...)):
+    """Load reference images from a user-selected folder, arranged and tagged by tier (or Unsorted)."""
+    base = Path(str(folder_path).strip())
+    if not base.exists() or not base.is_dir():
+        raise HTTPException(status_code=404, detail=f"Reference folder not found: {base}")
+
+    tier_order = {"T1": 1, "T2": 2, "T3": 3, "T4": 4, "T5": 5, "Unsorted": 9}
+    items: List[Dict[str, Any]] = []
+    tier_counts: Dict[str, int] = {}
+    for p in sorted(base.iterdir()):
+        if not p.is_file() or p.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):
+            continue
+        tier = _detect_ref_tier(p)
+        tier_counts[tier] = tier_counts.get(tier, 0) + 1
+        items.append({"name": p.name, "tier": tier})
+
+    items.sort(key=lambda x: (tier_order.get(x["tier"], 9), x["name"].lower()))
+    return {
+        "status": "ok",
+        "folder_path": str(base),
+        "count": len(items),
+        "tier_counts": tier_counts,
+        "items": items,
+    }
+
+
+@app.get("/api/reference_folder_image")
+def serve_reference_folder_image(folder_path: str = Query(...), fname: str = Query(...)):
+    """Safely serve a single image from a user-selected reference folder."""
+    base = Path(str(folder_path).strip()).resolve()
+    target = (base / Path(fname).name).resolve()
+    if not str(target).startswith(str(base)) or not target.exists():
         raise HTTPException(status_code=404, detail="Reference image not found.")
     return FileResponse(target)
 
