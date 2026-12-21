@@ -676,13 +676,20 @@
     </div>
     <div id="qaBanner" style="display:none; margin-top:8px; padding:8px 12px; border-radius:8px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.35); font-size:12px;"></div>
 
-    <!-- Persistent Deficit Queue Status — visible even when cockpit drawer is collapsed -->
+    <!-- Persistent Deficit Queue Control Strip — always visible, even when the cockpit drawer is collapsed -->
     <div id="persistentDeficitBar" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; padding:8px 12px; border-radius:8px; background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.25); font-size:11.5px; color:var(--silver-bright);">
         <span id="persistentDeficitCount" style="font-weight:700; color:#a78bfa;">0 deficit renders</span>
         <span id="persistentDeficitMsg" style="color:var(--silver-dim); font-size:10.5px;">—</span>
         <span style="flex:1;"></span>
-        <button class="btn btn-blue" id="btnQuickQueueDeficit" style="padding:3px 10px; font-size:11px;" title="Queue deficit slots into ComfyUI (works even when pipeline drawer is collapsed)">🚀 Queue Deficit</button>
-        <button class="btn btn-ghost" id="btnQuickPreviewDeficit" style="padding:3px 10px; font-size:11px;" title="Preview deficit plan">👁️ Preview</button>
+        <label style="font-size:11.5px; color:var(--silver); display:flex; align-items:center; gap:4px;">
+            Queue Count:
+            <input id="maxQueueInput" type="number" min="1" max="500" value="45" style="width:60px; background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:5px; padding:3px 6px; font-size:11.5px;">
+        </label>
+        <button class="btn btn-blue" id="btnQueueDeficit" onclick="queueDeficitComfy(false)" style="padding:3px 9px; font-size:10.5px;" title="Queue deficit slots into ComfyUI">🚀 Queue Deficit Slots</button>
+        <button class="btn btn-ghost" onclick="queueDeficitComfy(true)" style="padding:3px 9px; font-size:10.5px;" title="Preview deficit plan">👁️ Preview</button>
+        <button class="btn btn-green" onclick="queueParityTest(1)" style="padding:3px 9px; font-size:10.5px;" title="Queue 1 representative slot from each tier T1-T5">🧪 5-Tier (1/Tier)</button>
+        <button class="btn btn-ghost" onclick="queueParityTest(2)" style="padding:3px 9px; font-size:10.5px;" title="Queue 2 representative slots from each tier T1-T5">🧪 10-Render (2/Tier)</button>
+        <button class="btn btn-green" style="background:#0f766e; border-color:#2dd4bf; padding:3px 9px; font-size:10.5px;" onclick="queueParityTest(0, 'half_tiers')" title="Queue half of each tier (T1:7, T2:5, T3:7, T4:5, T5:7 = 31 renders)">🧪 Half-Tier (31)</button>
     </div>
 
     <div id="cockpitDrawerBody" class="cockpit-drawer-body collapsed">
@@ -725,19 +732,9 @@
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                     <b style="font-size:12.5px; color:#7dd3fc;">🎛️ ComfyUI Targeted Deficit Dispatcher</b>
                     <span id="deficitSummaryText" style="font-size:11.5px; color:var(--silver-dim);">0 deficit renders</span>
-                    <label style="font-size:11.5px; color:var(--silver); display:flex; align-items:center; gap:4px;">
-                        Queue Count:
-                        <input id="maxQueueInput" type="number" min="1" max="500" value="45" style="width:60px; background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:5px; padding:3px 6px; font-size:11.5px;">
-                    </label>
-                </div>
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                    <button class="btn btn-blue" id="btnQueueDeficit" onclick="queueDeficitComfy(false)" style="padding:3px 9px; font-size:10.5px;" title="Queue deficit slots into ComfyUI (stays visible when this panel is collapsed)">🚀 Queue Deficit Slots</button>
-                    <button class="btn btn-ghost" onclick="queueDeficitComfy(true)" style="padding:3px 9px; font-size:10.5px;" title="Preview deficit plan">👁️ Preview</button>
-                    <button class="btn btn-green" onclick="queueParityTest(1)" style="padding:3px 9px; font-size:10.5px;" title="Queue 1 representative slot from each tier T1-T5 with the locked Global Stack">🧪 5-Tier (1/Tier)</button>
-                    <button class="btn btn-ghost" onclick="queueParityTest(2)" style="padding:3px 9px; font-size:10.5px;" title="Queue 2 representative slots from each tier T1-T5 with the locked Global Stack">🧪 10-Render (2/Tier)</button>
-                    <button class="btn btn-green" style="background:#0f766e; border-color:#2dd4bf; padding:3px 9px; font-size:10.5px;" onclick="queueParityTest(0, 'half_tiers')" title="Queue half of each tier (T1:7, T2:5, T3:7, T4:5, T5:7 = 31 renders) with the locked Global Stack">🧪 Half-Tier (31)</button>
                 </div>
             </div>
+            <div style="font-size:11px; color:var(--silver-dim); margin-top:4px;">Queue controls live in the always-visible strip above the drawer.</div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px;">
                 <label style="font-size:11.5px; color:var(--silver); display:flex; align-items:center; gap:4px;">
                     Workflow:
@@ -1113,12 +1110,6 @@ function toggleCockpitDrawer(force = null) {
 try {
     if (localStorage.getItem('zit_cockpit_open') === '1') toggleCockpitDrawer(true);
 } catch (e) {}
-
-// Persistent deficit bar button wiring
-const btnQq = document.getElementById('btnQuickQueueDeficit');
-const btnQp = document.getElementById('btnQuickPreviewDeficit');
-if (btnQq) btnQq.onclick = () => queueDeficitComfy(false);
-if (btnQp) btnQp.onclick = () => queueDeficitComfy(true);
 
 // Restore last queue message into persistent bar
 try {
