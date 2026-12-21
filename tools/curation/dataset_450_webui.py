@@ -22,6 +22,7 @@ import json
 import os
 import re
 import shutil
+from datetime import datetime
 import sqlite3
 import subprocess
 import sys
@@ -1361,22 +1362,63 @@ def purge_rejected(body: dict = Body(default={})):
     }
 
 
+WEBUI_CLIENT_ID = "vespera_450_studio"
+
+
+def _graph_has_facedetailer(graph: dict) -> bool:
+    return any(
+        any(tok in str(n.get("class_type", "")).lower() for tok in ("facedetailer", "reactor"))
+        for n in graph.values() if isinstance(n, dict)
+    )
+
+
+def _refresh_template_from_gui_history(tpl_path: Path, gui_graph: Optional[dict], want_facedetailer: bool) -> bool:
+    """Mirror the newest real GUI-run graph into the API template so it never goes stale.
+
+    Only accepted when the graph is the same workflow family (facedetailer flag matches and
+    node class overlap >= 80%) so an unrelated workflow run can't overwrite the template.
+    """
+    if not gui_graph or not tpl_path.exists():
+        return False
+    try:
+        if _graph_has_facedetailer(gui_graph) != want_facedetailer:
+            return False
+        current = json.loads(tpl_path.read_text(encoding="utf-8"))
+        a = {n.get("class_type") for n in gui_graph.values() if isinstance(n, dict)}
+        b = {n.get("class_type") for n in current.values() if isinstance(n, dict)}
+        if not a or not b or len(a & b) / len(a | b) < 0.8:
+            return False
+        if gui_graph == current:
+            return False
+        tmp = tpl_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(gui_graph, indent=2, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(tpl_path)
+        return True
+    except Exception:
+        return False
+
+
 def _load_base_prompt_graph(workflow_mode: str = "standard") -> Optional[dict]:
     """Load selected Phase 1 API prompt graph ('standard', 'facedetailer', or 'comfy_history')."""
     mode = str(workflow_mode or "standard").strip().lower()
 
     def _fetch_from_history() -> Optional[dict]:
+        """Newest GUI-run graph from ComfyUI history, ignoring the WebUI's own dispatched prompts."""
         try:
-            req = urllib.request.Request(f"{COMFY_URL}/history", headers={"User-Agent": "Vespera450DatasetStudio"})
+            req = urllib.request.Request(f"{COMFY_URL}/history?max_items=60", headers={"User-Agent": "Vespera450DatasetStudio"})
             with _LOCAL_OPENER.open(req, timeout=2.5) as resp:
                 hist = json.loads(resp.read().decode("utf-8"))
             if isinstance(hist, dict):
                 for pid in reversed(list(hist.keys())):
                     p_item = hist[pid].get("prompt")
-                    if p_item and len(p_item) >= 3 and isinstance(p_item[2], dict):
-                        cand = p_item[2]
-                        if any(n.get("class_type") == "ZITMatrixSequencerNode" for n in cand.values()):
-                            return copy.deepcopy(cand)
+                    if not (p_item and len(p_item) >= 3 and isinstance(p_item[2], dict)):
+                        continue
+                    extra = p_item[3] if len(p_item) > 3 and isinstance(p_item[3], dict) else {}
+                    if extra.get("client_id") == WEBUI_CLIENT_ID:
+                        continue  # never mirror our own dispatches (self-poisoning)
+                    cand = p_item[2]
+                    if any(n.get("class_type") == "ZITMatrixSequencerNode" for n in cand.values()):
+                        return copy.deepcopy(cand)
         except Exception:
             pass
         return None
@@ -1391,6 +1433,8 @@ def _load_base_prompt_graph(workflow_mode: str = "standard") -> Optional[dict]:
         custom_tpl = DATA_DIR / mode
         if custom_tpl.exists() and custom_tpl.suffix.lower() == ".json":
             tpl_path = custom_tpl
+    elif mode in ("standard", "facedetailer"):
+        _refresh_template_from_gui_history(tpl_path, _fetch_from_history(), want_facedetailer=(mode == "facedetailer"))
     if tpl_path.exists():
         try:
             return json.loads(tpl_path.read_text(encoding="utf-8"))
@@ -1522,6 +1566,71 @@ def _extract_node_settings_from_prompt(prompt_graph: dict) -> Dict[str, Any]:
     return out
 
 
+def _sync_recipe_from_folder(pngs: List[Path]) -> Dict[str, Any]:
+    """Load the folder's Global Stack (live_recipe_json) from render metadata into the dataset recipes.
+
+    Prefers renders made in the ComfyUI GUI; falls back to WebUI-dispatched renders. The current
+    recipe is backed up to data/backups/ before being replaced.
+    """
+    gui_hit = None
+    web_hit = None
+    for p in pngs[:25]:
+        try:
+            with Image.open(p) as im:
+                raw = im.info.get("prompt")
+                webui_made = "vespera_450_dispatch" in im.info
+            if not raw:
+                continue
+            pg = json.loads(raw) if isinstance(raw, str) else raw
+            for ninfo in pg.values():
+                if not (isinstance(ninfo, dict) and ninfo.get("class_type") == "ZITHyperLoRALoader"):
+                    continue
+                lj = ninfo.get("inputs", {}).get("live_recipe_json")
+                if not isinstance(lj, str) or not lj.strip():
+                    continue
+                rec = json.loads(lj)
+                if not (isinstance(rec, dict) and (rec.get("global_stack") is not None or rec.get("tiers"))):
+                    continue
+                if webui_made:
+                    web_hit = web_hit or (p.name, rec)
+                else:
+                    gui_hit = gui_hit or (p.name, rec)
+        except Exception:
+            continue
+        if gui_hit:
+            break
+    hit = gui_hit or web_hit
+    if not hit:
+        return {"found": False, "applied": False}
+
+    src_name, rec = hit
+    current = load_dataset_recipes()
+    canon = lambda d: json.dumps(d, sort_keys=True)
+    if canon(current) == canon(rec):
+        return {"found": True, "applied": False, "source_file": src_name, "unchanged": True}
+
+    backup = None
+    try:
+        bdir = DATA_DIR / "backups"
+        bdir.mkdir(parents=True, exist_ok=True)
+        backup = bdir / f"dataset_450_recipes_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        if DATASET_RECIPE_PATH.exists():
+            shutil.copy2(DATASET_RECIPE_PATH, backup)
+    except Exception:
+        backup = None
+    save_dataset_recipes(rec)
+    invalidate_cache()
+    return {
+        "found": True,
+        "applied": True,
+        "source_file": src_name,
+        "from_gui_render": bool(gui_hit),
+        "stack_size": len(rec.get("global_stack") or []),
+        "master_identity": (rec.get("master_identity") or {}).get("lora"),
+        "backup": backup.name if backup else None,
+    }
+
+
 @app.get("/api/folder_metadata")
 def get_folder_metadata(workspace_dir: Optional[str] = Query(None)):
     """Inspect PNG metadata in target folder to auto-load matching workflow and node settings."""
@@ -1558,11 +1667,16 @@ def get_folder_metadata(workspace_dir: Optional[str] = Query(None)):
         try:
             with Image.open(p) as im:
                 raw_prompt = im.info.get("prompt")
-            if not raw_prompt:
-                continue
+                webui_made = "vespera_450_dispatch" in im.info
+            if not raw_prompt or webui_made:
+                continue  # skip WebUI-dispatched renders; they echo back stale overrides
             pg = json.loads(raw_prompt) if isinstance(raw_prompt, str) else raw_prompt
-            if isinstance(pg, dict) and pg:
-                extracted.append((p.name, _extract_node_settings_from_prompt(pg)))
+            if not (isinstance(pg, dict) and pg):
+                continue
+            st = _extract_node_settings_from_prompt(pg)
+            if str(st.get("sweep_mode", "")).endswith("Single Slot Direct Index"):
+                continue  # legacy WebUI-dispatch signature (pre-marker renders)
+            extracted.append((p.name, st))
         except Exception:
             continue
 
@@ -1573,7 +1687,8 @@ def get_folder_metadata(workspace_dir: Optional[str] = Query(None)):
             "source_file": None,
             "scanned_count": len(pngs),
             "settings": None,
-            "message": "Renders found, but no ComfyUI prompt metadata detected — please choose a target workflow.",
+            "recipe": _sync_recipe_from_folder(pngs),
+            "message": "Renders found, but no usable GUI workflow metadata detected — please choose a target workflow.",
         }
 
     def _sig(s: Dict[str, Any]) -> tuple:
@@ -1587,6 +1702,7 @@ def get_folder_metadata(workspace_dir: Optional[str] = Query(None)):
 
     sigs = {_sig(s) for _, s in extracted}
     latest_file, latest_settings = extracted[0]
+    recipe_info = _sync_recipe_from_folder(pngs)
     if len(sigs) == 1:
         return {
             "status": "consistent",
@@ -1594,6 +1710,7 @@ def get_folder_metadata(workspace_dir: Optional[str] = Query(None)):
             "source_file": latest_file,
             "scanned_count": len(extracted),
             "settings": latest_settings,
+            "recipe": recipe_info,
             "message": f"Auto-loaded consistent workflow metadata from {latest_file}.",
         }
     return {
@@ -1602,6 +1719,7 @@ def get_folder_metadata(workspace_dir: Optional[str] = Query(None)):
         "source_file": latest_file,
         "scanned_count": len(extracted),
         "settings": latest_settings,
+        "recipe": recipe_info,
         "message": f"Mixed render metadata detected — loaded latest from {latest_file}.",
     }
 
@@ -1650,17 +1768,15 @@ def _dispatch_slot_jobs_to_comfy(
         max_seed = max(max_seed, int(r["seed"] or 0))
 
     ws_path.mkdir(parents=True, exist_ok=True)
-    recipe_data = load_dataset_recipes()
-    if recipe_data.get("global_stack"):
-        _sync_global_stack_across_tiers(recipe_data, recipe_data["global_stack"])
-    recipe_str = json.dumps(recipe_data) if recipe_data else ""
+    # DECOUPLED: the deficit engine never reads the Unified Global LoRA Stack
+    # (dataset_450_recipes.json). The LoRA stack + parameters come exclusively from the
+    # workflow graph itself (the GUI-mirrored template / ComfyUI history), so ComfyUI
+    # always receives the same live_recipe_json the Hyper LoRA Loader node holds.
 
     for _, ninfo in base_graph.items():
         ctype = ninfo.get("class_type", "")
         inputs = ninfo.get("inputs", {})
         if ctype == "ZITHyperLoRALoader":
-            if recipe_str and "live_recipe_json" in inputs:
-                inputs["live_recipe_json"] = recipe_str
             if "weight_jitter_bracket" in ov and ov["weight_jitter_bracket"] is not None:
                 inputs["weight_jitter_bracket"] = float(ov["weight_jitter_bracket"])
             else:
@@ -1729,7 +1845,11 @@ def _dispatch_slot_jobs_to_comfy(
 
             req = urllib.request.Request(
                 f"{COMFY_URL}/prompt",
-                data=json.dumps({"prompt": p_graph, "client_id": "vespera_450_studio"}).encode("utf-8"),
+                data=json.dumps({
+                    "prompt": p_graph,
+                    "client_id": WEBUI_CLIENT_ID,
+                    "extra_data": {"extra_pnginfo": {"vespera_450_dispatch": "1"}},
+                }).encode("utf-8"),
                 headers={"Content-Type": "application/json"},
             )
             with _LOCAL_OPENER.open(req, timeout=5.0) as resp:

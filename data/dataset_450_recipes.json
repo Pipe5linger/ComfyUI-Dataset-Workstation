@@ -1,9 +1,9 @@
 {
   "_description": "Vespera ZIT v2.0 Phase 2 Unified Global Stack Recipes: v4_3000 identity anchor + 4 lightweight realism/dermal/proportion stabilizers applied identically across T1-T5.",
   "master_identity": {
-    "lora": "vespera_zit_phase2_h100_cont.safetensors",
-    "default_strength_model": 1.0,
-    "default_strength_clip": 1.0,
+    "lora": "amy_face_seed_a100_hq.safetensors",
+    "default_strength_model": 1.4,
+    "default_strength_clip": 1.4,
     "enabled": true,
     "role": "Promoted via 450 Studio Calibration Lab"
   },
@@ -19,7 +19,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -31,7 +31,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -43,7 +43,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -53,9 +53,9 @@
       "loras": [
         {
           "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-          "strength_model": 0.08,
-          "strength_clip": 0.0,
-          "enabled": true,
+          "strength_model": 1,
+          "strength_clip": 0.5,
+          "enabled": false,
           "role": "Promoted via 450 Studio Calibration Lab"
         }
       ]
@@ -71,7 +71,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -83,7 +83,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -95,7 +95,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -104,11 +104,39 @@
       },
       "loras": [
         {
-          "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-          "strength_model": 0.08,
-          "strength_clip": 0.0,
+          "lora": "Body-Bust_Slider.safetensors",
+          "strength_model": 0.3,
+          "strength_clip": 0,
           "enabled": true,
           "role": "Promoted via 450 Studio Calibration Lab"
+        },
+        {
+          "lora": "Body-Hips_Slider.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0,
+          "enabled": true,
+          "role": "custom tier modifier"
+        },
+        {
+          "lora": "Body-thigh_slider.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0,
+          "enabled": true,
+          "role": "custom tier modifier"
+        },
+        {
+          "lora": "Skin-AntiPlastic_Analog.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0,
+          "enabled": true,
+          "role": "custom tier modifier"
+        },
+        {
+          "lora": "XXX-Anatomy_Master_v1.safetensors",
+          "strength_model": 0.15,
+          "strength_clip": 0,
+          "enabled": true,
+          "role": "custom tier modifier"
         }
       ]
     },
@@ -123,7 +151,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -135,7 +163,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -147,7 +175,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -156,11 +184,25 @@
       },
       "loras": [
         {
-          "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-          "strength_model": 0.08,
-          "strength_clip": 0.0,
+          "lora": "Body-Bust_Slider.safetensors",
+          "strength_model": 0.3,
+          "strength_clip": 0,
           "enabled": true,
           "role": "Promoted via 450 Studio Calibration Lab"
+        },
+        {
+          "lora": "Body-Hips_Slider.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0,
+          "enabled": true,
+          "role": "custom tier modifier"
+        },
+        {
+          "lora": "Body-thigh_slider.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0,
+          "enabled": true,
+          "role": "custom tier modifier"
         }
       ]
     },
@@ -175,7 +217,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -187,7 +229,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -199,7 +241,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -208,11 +250,25 @@
       },
       "loras": [
         {
-          "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-          "strength_model": 0.08,
-          "strength_clip": 0.0,
+          "lora": "Body-Bust_Slider.safetensors",
+          "strength_model": 0.3,
+          "strength_clip": 0,
           "enabled": true,
           "role": "Promoted via 450 Studio Calibration Lab"
+        },
+        {
+          "lora": "Body-Hips_Slider.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0,
+          "enabled": true,
+          "role": "custom tier modifier"
+        },
+        {
+          "lora": "Body-thigh_slider.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0,
+          "enabled": true,
+          "role": "custom tier modifier"
         }
       ]
     },
@@ -227,7 +283,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -239,7 +295,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -251,7 +307,7 @@
             {
               "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
               "strength_model": 0.08,
-              "strength_clip": 0.0,
+              "strength_clip": 0,
               "enabled": true,
               "role": "Promoted via 450 Studio Calibration Lab"
             }
@@ -260,11 +316,25 @@
       },
       "loras": [
         {
-          "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
-          "strength_model": 0.08,
-          "strength_clip": 0.0,
+          "lora": "Body-Bust_Slider.safetensors",
+          "strength_model": 0.3,
+          "strength_clip": 0,
           "enabled": true,
           "role": "Promoted via 450 Studio Calibration Lab"
+        },
+        {
+          "lora": "Body-Hips_Slider.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0,
+          "enabled": true,
+          "role": "custom tier modifier"
+        },
+        {
+          "lora": "Body-thigh_slider.safetensors",
+          "strength_model": 0.35,
+          "strength_clip": 0,
+          "enabled": true,
+          "role": "custom tier modifier"
         }
       ]
     }
@@ -273,9 +343,11 @@
     {
       "lora": "Body-Skinny_Voluptuous_Slider.safetensors",
       "strength_model": 0.08,
-      "strength_clip": 0.0,
+      "strength_clip": 0,
       "enabled": true,
       "role": "Promoted via 450 Studio Calibration Lab"
     }
-  ]
+  ],
+  "unified_source_tier": "T2",
+  "separate_tier_stacks": true
 }

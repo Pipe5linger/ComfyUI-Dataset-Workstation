@@ -786,7 +786,7 @@
                     </label>
                 </div>
             </details>
-            <div id="queuePlanStatus" style="font-size:11px; color:var(--silver-dim);">Queues renders using the Unified Global Stack identically across T1–T5 into the active workspace folder.</div>
+            <div id="queuePlanStatus" style="font-size:11px; color:var(--silver-dim);">Queues renders using the LoRA stack and parameters from the selected workflow (decoupled from the Global Stack) into the active workspace folder.</div>
         </div>
 
         <div class="pipeline-box">
@@ -1191,6 +1191,8 @@ async function applyWorkspaceDir(createMissing) {
     lastFingerprint = '';
     await fetchRenders(true);
     showToast(`Loaded workspace: ${appConfig.workspace_dir}`, 'ok');
+    _lastMetadataWorkspace = '';
+    await syncFolderMetadata(appConfig.workspace_dir);
 }
 
 async function saveStagingPath() {
@@ -1871,6 +1873,7 @@ async function syncFolderMetadata(workspaceDir) {
         const statusEl = document.getElementById('queuePlanStatus');
 
         if (data.status === 'empty' || data.status === 'no_metadata' || !data.settings) {
+            if (data.recipe && data.recipe.applied) await loadRecipeTelemetry();
             showToast(data.message || 'No renders in folder — choose a target workflow.', 'warn');
             if (statusEl) statusEl.textContent = data.message || 'Choose a target workflow.';
             return;
@@ -1902,6 +1905,11 @@ async function syncFolderMetadata(workspaceDir) {
         setRng('ctrlTierStackMultiplier', 'valTierMult', s.tier_stack_multiplier);
 
         await saveDispatchConfig();
+        const rc = data.recipe;
+        if (rc && rc.applied) {
+            await loadRecipeTelemetry();
+            showToast(`Global Stack loaded from ${rc.source_file} (${rc.stack_size} LoRA${rc.stack_size === 1 ? '' : 's'}, identity: ${rc.master_identity || 'none'}). Previous stack backed up.`, 'ok');
+        }
         if (statusEl) statusEl.textContent = data.message;
         showToast(data.message, data.status === 'mixed' ? 'warn' : 'ok');
     } catch (_) {}
