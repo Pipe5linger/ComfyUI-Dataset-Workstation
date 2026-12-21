@@ -721,9 +721,13 @@
     <!-- Dual Pipeline Row: ComfyUI Deficit Queueing + Staging & JoyCaption -->
     <div class="pipeline-row">
         <div class="pipeline-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <b style="font-size:12.5px; color:#7dd3fc;">🎛️ ComfyUI Targeted Deficit Dispatcher</b>
-                <span id="deficitSummaryText" style="font-size:11.5px; color:var(--silver-dim);">0 deficit renders</span>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span id="deficitSummaryText" style="font-size:11.5px; color:var(--silver-dim);">0 deficit renders</span>
+                    <button class="btn btn-blue" onclick="queueDeficitComfy(false)" style="padding:2px 9px; font-size:10.5px;" title="Queue deficit slots into ComfyUI (stays visible when this panel is collapsed)">🚀 Queue</button>
+                    <button class="btn btn-ghost" onclick="queueDeficitComfy(true)" style="padding:2px 9px; font-size:10.5px;" title="Preview deficit plan">👁 Plan</button>
+                </div>
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                 <label style="font-size:11.5px; color:var(--silver); display:flex; align-items:center; gap:4px;">
