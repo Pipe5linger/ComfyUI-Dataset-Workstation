@@ -275,7 +275,7 @@ def load_config() -> Dict[str, Any]:
         "weight_jitter_bracket": 0.03,
         "master_identity_weight": 1.0,
         "tier_stack_multiplier": 1.0,
-        "anti_burn_limiter": "High Headroom (2.5 max)",
+        "anti_burn_limiter": "Off",
         "custom_recipe_path": "data/tier_lora_recipes_phase1.json",
     }
     if CONFIG_PATH.exists():
@@ -2434,6 +2434,7 @@ def synthesize_and_queue(body: dict = Body(default={})):
                 "max_queue": max_queue,
                 "exploration_mode": "Bypass Sets (Use Raw Tier Recipe)",
                 "workflow_mode": workflow_mode,
+                "anti_burn_limiter": body.get("anti_burn_limiter"),
             })
 
         return {
