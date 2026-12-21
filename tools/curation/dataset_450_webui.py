@@ -1753,8 +1753,14 @@ def _dispatch_slot_jobs_to_comfy(
     workflow_mode: str = "standard",
     exploration_mode: str = "Bypass Sets (Use Raw Tier Recipe)",
     dispatch_overrides: Optional[Dict[str, Any]] = None,
-) -> int:
-    """Queue a list of slot IDs in ComfyUI using the locked Global Stack recipe and node overrides."""
+    tier_stack_map: Optional[Dict[str, Any]] = None,
+    timeout: float = 15.0,
+) -> Dict[str, Any]:
+    """Queue slot IDs in ComfyUI with per-job resilience and optional per-tier stack injection.
+
+    Each job is dispatched independently so a single ComfyUI failure does not abort
+    the entire batch. Returns per-job success/failure details.
+    """
     base_graph = _load_base_prompt_graph(workflow_mode=workflow_mode)
     if not base_graph:
         raise HTTPException(status_code=500, detail="No ZITMatrixSequencerNode workflow in ComfyUI history or template.")
@@ -1768,12 +1774,11 @@ def _dispatch_slot_jobs_to_comfy(
         max_seed = max(max_seed, int(r["seed"] or 0))
 
     ws_path.mkdir(parents=True, exist_ok=True)
-    # DECOUPLED: the deficit engine never reads the Unified Global LoRA Stack
-    # (dataset_450_recipes.json). The LoRA stack + parameters come exclusively from the
-    # workflow graph itself (the GUI-mirrored template / ComfyUI history), so ComfyUI
-    # always receives the same live_recipe_json the Hyper LoRA Loader node holds.
 
-    for _, ninfo in base_graph.items():
+    # Pre-wire static overrides into a template graph copy so we only mutate
+    # per-job fields (seed, slot index, round, and optional tier stack) inside the loop.
+    template_graph = copy.deepcopy(base_graph)
+    for _, ninfo in template_graph.items():
         ctype = ninfo.get("class_type", "")
         inputs = ninfo.get("inputs", {})
         if ctype == "ZITHyperLoRALoader":
@@ -1810,7 +1815,7 @@ def _dispatch_slot_jobs_to_comfy(
                 inputs["custom_output_dir"] = str(ws_path)
 
     seed_fields: List[tuple] = []
-    for nid, ninfo in base_graph.items():
+    for nid, ninfo in template_graph.items():
         inputs = ninfo.get("inputs", {})
         ctype = ninfo.get("class_type", "")
         if "seed" in inputs and isinstance(inputs["seed"], int):
@@ -1821,47 +1826,115 @@ def _dispatch_slot_jobs_to_comfy(
             seed_fields.append((nid, "value"))
 
     queued = 0
+    failed = 0
+    details: List[Dict[str, Any]] = []
     slot_round_cursor = dict(max_round_by_slot)
     next_seed = max_seed + 1
     override_sweep_mode = str(ov.get("sweep_mode") or "").strip()
 
+    # Pre-flight connectivity check — if ComfyUI is unreachable, fail fast
+    # instead of letting every job in the batch time out individually.
     try:
+        probe = urllib.request.Request(f"{COMFY_URL}/system_stats", headers={"User-Agent": "Vespera450DatasetStudio"})
+        with _LOCAL_OPENER.open(probe, timeout=3.0) as resp:
+            resp.read()
+    except Exception as exc:
         for sid in jobs:
-            p_graph = copy.deepcopy(base_graph)
-            next_round = slot_round_cursor.get(sid, 0) + 1
-            slot_round_cursor[sid] = next_round
-            this_seed = next_seed
-            next_seed += 1
+            failed += 1
+            details.append({
+                "slot_id": sid,
+                "tier": tier_for_slot(sid),
+                "tier_name": TIER_SLOT_BLUEPRINTS.get(tier_for_slot(sid), {}).get("name", tier_for_slot(sid)),
+                "status": "failed",
+                "error": f"ComfyUI unreachable at {COMFY_URL}: {exc}",
+            })
+        return {
+            "queued": 0,
+            "failed": failed,
+            "total": len(jobs),
+            "details": details,
+        }
 
-            for nid, fld in seed_fields:
-                p_graph[nid]["inputs"][fld] = this_seed
+    for sid in jobs:
+        p_graph = copy.deepcopy(template_graph)
+        next_round = slot_round_cursor.get(sid, 0) + 1
+        # Clamp starting_round to ComfyUI's max (100000) — corrupted round_number
+        # values in render metadata (timestamps/seeds leaking in) can otherwise
+        # cause HTTP 400 validation errors on ZITMatrixSequencerNode.
+        if next_round > 100000:
+            next_round = 1
+        slot_round_cursor[sid] = next_round
+        this_seed = next_seed
+        next_seed += 1
 
+        for nid, fld in seed_fields:
+            p_graph[nid]["inputs"][fld] = this_seed
+
+        tier_key = tier_for_slot(sid)
+        tier_label = TIER_SLOT_BLUEPRINTS.get(tier_key, {}).get("name", tier_key)
+
+        # Per-tier stack injection: if a tier_stack_map was provided, swap the
+        # live_recipe_json on the Hyper LoRA Loader for this slot's tier.
+        if tier_stack_map and tier_key in tier_stack_map:
+            tier_recipe = tier_stack_map[tier_key]
+            recipe_json = tier_recipe if isinstance(tier_recipe, str) else json.dumps(tier_recipe)
             for _, ninfo in p_graph.items():
-                if ninfo.get("class_type") == "ZITMatrixSequencerNode":
-                    inp = ninfo.get("inputs", {})
-                    inp["sweep_mode"] = override_sweep_mode or "🎲 Single Slot Direct Index"
-                    inp["direct_slot_index"] = sid
-                    inp["starting_round"] = next_round
+                if ninfo.get("class_type") == "ZITHyperLoRALoader":
+                    ninfo.get("inputs", {})["live_recipe_json"] = recipe_json
 
+        for _, ninfo in p_graph.items():
+            if ninfo.get("class_type") == "ZITMatrixSequencerNode":
+                inp = ninfo.get("inputs", {})
+                inp["sweep_mode"] = override_sweep_mode or "🎲 Single Slot Direct Index"
+                inp["direct_slot_index"] = sid
+                inp["starting_round"] = next_round
+
+        try:
             req = urllib.request.Request(
                 f"{COMFY_URL}/prompt",
                 data=json.dumps({
                     "prompt": p_graph,
                     "client_id": WEBUI_CLIENT_ID,
-                    "extra_data": {"extra_pnginfo": {"vespera_450_dispatch": "1"}},
+                    "extra_data": {"extra_pnginfo": {"vespera_450_dispatch": "1", "tier": tier_key}},
                 }).encode("utf-8"),
                 headers={"Content-Type": "application/json"},
             )
-            with _LOCAL_OPENER.open(req, timeout=5.0) as resp:
+            with _LOCAL_OPENER.open(req, timeout=timeout) as resp:
                 resp.read()
-                queued += 1
-    except urllib.error.HTTPError as exc:
-        err_body = exc.read().decode("utf-8", errors="replace") if hasattr(exc, "read") else str(exc)
-        raise HTTPException(status_code=502, detail=f"ComfyUI rejected prompt (HTTP {exc.code}): {err_body}")
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Failed to reach ComfyUI at {COMFY_URL}: {exc}")
+            queued += 1
+            details.append({
+                "slot_id": sid,
+                "tier": tier_key,
+                "tier_name": tier_label,
+                "status": "queued",
+                "seed": this_seed,
+                "round": next_round,
+            })
+        except Exception as exc:
+            failed += 1
+            # Capture HTTP error body from ComfyUI if available (e.g. 400 Bad Request details)
+            error_detail = str(exc)
+            if isinstance(exc, urllib.error.HTTPError):
+                try:
+                    body = exc.read().decode("utf-8", errors="replace")
+                    if body.strip():
+                        error_detail = f"HTTP {exc.code}: {body[:300]}"
+                except Exception:
+                    pass
+            details.append({
+                "slot_id": sid,
+                "tier": tier_key,
+                "tier_name": tier_label,
+                "status": "failed",
+                "error": error_detail,
+            })
 
-    return queued
+    return {
+        "queued": queued,
+        "failed": failed,
+        "total": len(jobs),
+        "details": details,
+    }
 
 
 @app.post("/api/save_global_stack")
@@ -1912,20 +1985,23 @@ def queue_parity_test(body: dict = Body(default={})):
             jobs.extend(rep_slots_by_tier[t][:per_tier])
 
     feed = get_renders(tier="ALL", workspace_dir=ws)
-    queued = _dispatch_slot_jobs_to_comfy(
+    dispatch_result = _dispatch_slot_jobs_to_comfy(
         jobs=jobs,
         renders=feed["renders"],
         ws_path=ws_path,
         workflow_mode=workflow_mode,
         exploration_mode="Bypass Sets (Use Raw Tier Recipe)",
     )
+    queued = dispatch_result["queued"]
+    failed = dispatch_result["failed"]
     label = "Half-Tier Sweep (T1:7, T2:5, T3:7, T4:5, T5:7)" if mode == "half_tiers" else "cross-tier parity test render(s)"
     return {
         "status": "queued",
         "queued": queued,
+        "failed": failed,
         "jobs": jobs,
         "workspace_dir": ws,
-        "message": f"Queued {queued} {label} into {ws_path.name}!",
+        "message": f"Queued {queued} {label} into {ws_path.name}!{f' ({failed} failed)' if failed else ''}",
     }
 
 
@@ -2009,22 +2085,34 @@ def queue_deficit_comfy(body: dict = Body(default={})):
         "anti_burn_limiter": body.get("anti_burn_limiter") if body.get("anti_burn_limiter") is not None else cfg.get("anti_burn_limiter"),
         "custom_recipe_path": body.get("custom_recipe_path") if body.get("custom_recipe_path") is not None else cfg.get("custom_recipe_path"),
     }
-    queued = _dispatch_slot_jobs_to_comfy(
+    tier_stack_map = body.get("tier_stack_map")
+    timeout = float(body.get("timeout", 15.0))
+
+    dispatch_result = _dispatch_slot_jobs_to_comfy(
         jobs=jobs,
         renders=renders,
         ws_path=ws_path,
         workflow_mode=workflow_mode,
         exploration_mode=exploration_mode,
         dispatch_overrides=dispatch_overrides,
+        tier_stack_map=tier_stack_map,
+        timeout=timeout,
+    )
+
+    queued = dispatch_result["queued"]
+    failed = dispatch_result["failed"]
+    detail_summary = " | ".join(
+        f"#{d['slot_id']}({d['tier']}):{d.get('error', d['status'])}" for d in dispatch_result["details"]
     )
 
     return {
         "status": "queued",
         "queued": queued,
+        "failed": failed,
         "total_deficit": sum(p["need"] for p in plan),
         "plan": plan,
         "workspace_dir": ws,
-        "message": f"Queued {queued} targeted deficit render(s) across {len(plan)} slot(s) into {ws_path.name}!",
+        "message": f"Queued {queued} targeted deficit render(s) across {len(plan)} slot(s) into {ws_path.name}!{f' ({failed} failed)' if failed else ''} {detail_summary}".strip(),
     }
 
 

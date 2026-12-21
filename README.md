@@ -94,7 +94,7 @@ All **10 public GUI workflows** are graph-validated, free of hardcoded local pat
 Public installations ship **SFW-by-default** (`ZIT_ENABLE_ADULT_PACK=0`) via `zit_content_packs.py` so every ComfyUI node dropdown (`COMBO` schema) and saved workflow loads cleanly out of the box without explicit prompts or boudoir pools:
 
 - **Default (`ZIT_ENABLE_ADULT_PACK=0`)**: `ZITMatrixSequencerNode`, `zit_data.py`, and `zit_nodes.py` restrict Tier 2, Tier 5, wardrobe pools, and Cosplay spice filters to SFW editorial/athletic entries. Selecting legacy NSFW options falls back safely without `KeyError` or broken node schemas.
-- **Enable Optional Adult Pack (`ZIT_ENABLE_ADULT_PACK=1`)**: Extract the companion pack files into `data/packs/adult/` and set `ZIT_ENABLE_ADULT_PACK=1` in your `.env` file, then restart ComfyUI / the Curation Studio.
+- **Enable Optional Adult Pack (`ZIT_ENABLE_ADULT_PACK=1`)**: Download the companion pack from the mature-content listing on [civitai.red](https://civitai.red/models/3075130) (it is intentionally not hosted on GitHub), extract the pack files into `data/packs/adult/` and set `ZIT_ENABLE_ADULT_PACK=1` in your `.env` file, then restart ComfyUI / the Curation Studio.
 - **Maintainer Packaging**: Validate and bundle the companion pack cleanly with:
   ```bash
   python scripts/export_adult_pack.py --verify
