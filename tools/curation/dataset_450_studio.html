@@ -722,14 +722,23 @@
     <div class="pipeline-row">
         <div class="pipeline-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                <b style="font-size:12.5px; color:#7dd3fc;">🎛️ ComfyUI Targeted Deficit Dispatcher</b>
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <b style="font-size:12.5px; color:#7dd3fc;">🎛️ ComfyUI Targeted Deficit Dispatcher</b>
                     <span id="deficitSummaryText" style="font-size:11.5px; color:var(--silver-dim);">0 deficit renders</span>
-                    <button class="btn btn-blue" onclick="queueDeficitComfy(false)" style="padding:2px 9px; font-size:10.5px;" title="Queue deficit slots into ComfyUI (stays visible when this panel is collapsed)">🚀 Queue</button>
-                    <button class="btn btn-ghost" onclick="queueDeficitComfy(true)" style="padding:2px 9px; font-size:10.5px;" title="Preview deficit plan">👁 Plan</button>
+                    <label style="font-size:11.5px; color:var(--silver); display:flex; align-items:center; gap:4px;">
+                        Queue Count:
+                        <input id="maxQueueInput" type="number" min="1" max="500" value="45" style="width:60px; background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:5px; padding:3px 6px; font-size:11.5px;">
+                    </label>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-blue" id="btnQueueDeficit" onclick="queueDeficitComfy(false)" style="padding:3px 9px; font-size:10.5px;" title="Queue deficit slots into ComfyUI (stays visible when this panel is collapsed)">🚀 Queue Deficit Slots</button>
+                    <button class="btn btn-ghost" onclick="queueDeficitComfy(true)" style="padding:3px 9px; font-size:10.5px;" title="Preview deficit plan">👁️ Preview</button>
+                    <button class="btn btn-green" onclick="queueParityTest(1)" style="padding:3px 9px; font-size:10.5px;" title="Queue 1 representative slot from each tier T1-T5 with the locked Global Stack">🧪 5-Tier (1/Tier)</button>
+                    <button class="btn btn-ghost" onclick="queueParityTest(2)" style="padding:3px 9px; font-size:10.5px;" title="Queue 2 representative slots from each tier T1-T5 with the locked Global Stack">🧪 10-Render (2/Tier)</button>
+                    <button class="btn btn-green" style="background:#0f766e; border-color:#2dd4bf; padding:3px 9px; font-size:10.5px;" onclick="queueParityTest(0, 'half_tiers')" title="Queue half of each tier (T1:7, T2:5, T3:7, T4:5, T5:7 = 31 renders) with the locked Global Stack">🧪 Half-Tier (31)</button>
                 </div>
             </div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px;">
                 <label style="font-size:11.5px; color:var(--silver); display:flex; align-items:center; gap:4px;">
                     Workflow:
                     <select id="workflowModeSelect" onchange="saveDispatchConfig()" style="background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:5px; padding:4px 8px; font-size:12px;">
@@ -738,15 +747,6 @@
                         <option value="comfy_history">Active ComfyUI History (Last Run)</option>
                     </select>
                 </label>
-                <label style="font-size:11.5px; color:var(--silver); display:flex; align-items:center; gap:4px;">
-                    Queue Count:
-                    <input id="maxQueueInput" type="number" min="1" max="500" value="45" style="width:64px; background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:5px; padding:4px 6px; font-size:12px;">
-                </label>
-                <button class="btn btn-blue" id="btnQueueDeficit" onclick="queueDeficitComfy(false)">🚀 Queue Deficit Slots in ComfyUI</button>
-                <button class="btn btn-ghost" onclick="queueDeficitComfy(true)">👁️ Preview Plan</button>
-                <button class="btn btn-green" onclick="queueParityTest(1)" title="Queue 1 representative slot from each tier T1-T5 with the locked Global Stack">🧪 5-Tier Parity Test (1/Tier)</button>
-                <button class="btn btn-ghost" onclick="queueParityTest(2)" title="Queue 2 representative slots from each tier T1-T5 with the locked Global Stack">🧪 10-Render Test (2/Tier)</button>
-                <button class="btn btn-green" style="background:#0f766e; border-color:#2dd4bf;" onclick="queueParityTest(0, 'half_tiers')" title="Queue half of each tier (T1:7, T2:5, T3:7, T4:5, T5:7 = 31 renders) with the locked Global Stack">🧪 Half-Tier Sweep (31)</button>
             </div>
             <details id="dispatchNodeControls" open style="margin-top:6px; background:#0b0b12; border:1px solid var(--card-border); border-radius:6px; padding:8px 10px;">
                 <summary style="cursor:pointer; font-size:11.5px; color:#cbd5e1; font-weight:600;">⚙️ Node Overrides — #20 Character/Phase · #5 Sweep Mode · #4 LoRA Loader</summary>
