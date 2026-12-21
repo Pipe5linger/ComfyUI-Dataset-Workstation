@@ -144,3 +144,6 @@ scripts/setup_and_run_v5_test.py
 data/avatar_*.json
 scripts/*_avatar*.py
 scripts/*vespera_mpfb2*.py
+
+# Workflow mirror runtime state (local hashes, not source)
+data/.workflow_mirror_state.json
