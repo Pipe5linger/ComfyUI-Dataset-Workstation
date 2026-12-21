@@ -676,6 +676,15 @@
     </div>
     <div id="qaBanner" style="display:none; margin-top:8px; padding:8px 12px; border-radius:8px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.35); font-size:12px;"></div>
 
+    <!-- Persistent Deficit Queue Status — visible even when cockpit drawer is collapsed -->
+    <div id="persistentDeficitBar" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; padding:8px 12px; border-radius:8px; background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.25); font-size:11.5px; color:var(--silver-bright);">
+        <span id="persistentDeficitCount" style="font-weight:700; color:#a78bfa;">0 deficit renders</span>
+        <span id="persistentDeficitMsg" style="color:var(--silver-dim); font-size:10.5px;">—</span>
+        <span style="flex:1;"></span>
+        <button class="btn btn-blue" id="btnQuickQueueDeficit" style="padding:3px 10px; font-size:11px;" title="Queue deficit slots into ComfyUI (works even when pipeline drawer is collapsed)">🚀 Queue Deficit</button>
+        <button class="btn btn-ghost" id="btnQuickPreviewDeficit" style="padding:3px 10px; font-size:11px;" title="Preview deficit plan">👁️ Preview</button>
+    </div>
+
     <div id="cockpitDrawerBody" class="cockpit-drawer-body collapsed">
     <!-- Tier Ratio Progress Cards -->
     <div class="tier-ratio-grid" id="tierRatioGrid"></div>
@@ -1101,6 +1110,21 @@ try {
     if (localStorage.getItem('zit_cockpit_open') === '1') toggleCockpitDrawer(true);
 } catch (e) {}
 
+// Persistent deficit bar button wiring
+const btnQq = document.getElementById('btnQuickQueueDeficit');
+const btnQp = document.getElementById('btnQuickPreviewDeficit');
+if (btnQq) btnQq.onclick = () => queueDeficitComfy(false);
+if (btnQp) btnQp.onclick = () => queueDeficitComfy(true);
+
+// Restore last queue message into persistent bar
+try {
+    const lastMsg = localStorage.getItem('vespera_last_queue_msg');
+    if (lastMsg) {
+        const pmEl = document.getElementById('persistentDeficitMsg');
+        if (pmEl) pmEl.textContent = lastMsg;
+    }
+} catch (e) {}
+
 function toggleShortcutsModal(force = null) {
     const modal = document.getElementById('shortcutsModal');
     if (!modal) return;
@@ -1280,6 +1304,8 @@ function renderBalanceDeck() {
 
     document.getElementById('deficitSummaryText').textContent =
         `${ov.deficit_total} missing across ${Object.values(sc).filter(x => x.deficit > 0).length} underfilled slot(s)`;
+    const pc = document.getElementById('persistentDeficitCount');
+    if (pc) pc.textContent = `${ov.deficit_total} deficit render(s)`;
 
     const ratioGrid = document.getElementById('tierRatioGrid');
     ratioGrid.innerHTML = ['T1', 'T2', 'T3', 'T4', 'T5'].map(tKey => {
@@ -1937,12 +1963,16 @@ async function queueDeficitComfy(dryRun) {
     if (!res.ok) return showToast(data.detail || 'Queue failed', 'err');
 
     const statusEl = document.getElementById('queuePlanStatus');
+    const pmEl = document.getElementById('persistentDeficitMsg');
     if (dryRun) {
         const preview = (data.plan || []).map(p => `Slot #${p.slot_id} (${p.tier}): ${p.queued_count ?? p.need}x (need ${p.need})`).join(' | ');
         statusEl.textContent = data.queued ? `Preview (${data.queued} queued / ${data.total_deficit} total deficit): ${preview}` : data.message;
+        if (pmEl) pmEl.textContent = `Preview: ${data.queued} queued / ${data.total_deficit} total deficit`;
     } else {
         statusEl.textContent = data.message;
         showToast(data.message, 'ok');
+        if (pmEl) pmEl.textContent = data.message;
+        try { localStorage.setItem('vespera_last_queue_msg', data.message); } catch (e) {}
     }
 }
 
