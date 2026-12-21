@@ -181,6 +181,31 @@ def test_joycaption_sanitization():
     assert "velvet coat" in cleaned.lower()
 
 
+def test_preserve_identity_keeps_descriptors():
+    """Preserve-identity mode must retain hair/skin/eye descriptors (vespera_phase3_250 style)."""
+    raw = "A photograph of vespera. vespera has light skin and voluminous jet-black 3B/3C spiral curls with indigo highlights, wearing a black satin top."
+    out = joycap.sanitize_raw_caption(raw, [], trigger_name="vespera", preserve_identity=True)
+    assert "light skin" in out.lower()
+    assert "spiral curls" in out.lower()
+    assert "indigo highlights" in out.lower()
+
+
+def test_dangling_fragment_cleanup():
+    """Orphan hair-length fragments before a verb are removed; valid noun phrases preserved."""
+    inline = joycap.sanitize_raw_caption(
+        "vespera, curly, shoulder-length, looking directly at the camera with a neutral expression.",
+        [], trigger_name="vespera", preserve_identity=True,
+    )
+    assert inline.lower().startswith("vespera, looking")
+    assert "curly, shoulder-length" not in inline.lower()
+    # A valid phrase with a noun must survive untouched.
+    valid = joycap.sanitize_raw_caption(
+        "vespera, curly hair, looking at the camera with a smile.",
+        [], trigger_name="vespera", preserve_identity=True,
+    )
+    assert "curly hair" in valid.lower()
+
+
 def test_positive_quick_tags_and_recipe_ui_parity(isolated_app):
     client, ws_dir, _ = isolated_app
     _make_render(ws_dir, "T1_S01_R01.png", slot_id=0, tier="T1", sit=1, rnd=1, seed=31)

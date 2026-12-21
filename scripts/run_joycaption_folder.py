@@ -85,6 +85,50 @@ def load_strip_regexes(vespera_json: Path) -> list[str]:
     return list(FALLBACK_STRIP_PATTERNS)
 
 
+def _clean_dangling_fragments(text: str, trig: str) -> str:
+    """Remove orphan descriptor fragments left before a verb, e.g.
+    'vespera, curly, shoulder-length, looking...' -> 'vespera, looking...'.
+
+    Only strips comma-delimited runs of hair length/texture adjectives that lack a noun and are
+    immediately followed by a gerund/verb or a period. Valid phrases like 'curly hair,' are preserved.
+    """
+    desc = (
+        r"(?:curly|wavy|straight|short|long|shoulder[- ]length|mid[- ]back(?:[- ]length)?|"
+        r"voluminous|airy|spiral(?:ed)?|coiled|ringlets|bouncy|layered|tousled|sleek|"
+        r"chin[- ]length|waist[- ]length|bob|pixie)"
+    )
+    verb = (
+        r"(?:looking|gazing|smiling|standing|sitting|posing|facing|staring|glancing|"
+        r"leaning|walking|turning|laughing|resting|holding|wearing|gazing|smirking)"
+    )
+    # 1. Trigger, <descriptor>, <descriptor>, <verb>  ->  Trigger, <verb>
+    text = re.sub(
+        rf"({re.escape(trig)})\s*,\s*(?:{desc}\s*,\s*){{1,4}}(?={verb}\b)",
+        r"\1, ",
+        text,
+        flags=re.IGNORECASE,
+    )
+    # 2. Trigger, <descriptor>, <descriptor>.  ->  Trigger.
+    text = re.sub(
+        rf"({re.escape(trig)})\s*,\s*(?:{desc}\s*,\s*)+\.\s*",
+        r"\1. ",
+        text,
+        flags=re.IGNORECASE,
+    )
+    # 3. Anywhere: ", <descriptor>, <descriptor>, <verb>" orphan run before a verb
+    text = re.sub(
+        rf"(?:,\s*{desc}){{1,4}}\s*,\s*(?={verb}\b)",
+        ", ",
+        text,
+        flags=re.IGNORECASE,
+    )
+    # Tidy punctuation artifacts from the removals
+    text = re.sub(r",\s*,", ", ", text)
+    text = re.sub(r",\s*\.", ".", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
 def sanitize_raw_caption(raw_text: str, strip_patterns: list[str], trigger_name: str = "vespera",
                          preserve_identity: bool = False) -> str:
     """Clean meta-prefixes and, unless preserving identity, strip invariant biometric/hair descriptors.
@@ -126,6 +170,7 @@ def sanitize_raw_caption(raw_text: str, strip_patterns: list[str], trigger_name:
     if preserve_identity:
         # Light cosmetic cleanup only — normalize trigger casing + whitespace, leave traits intact.
         cleaned = re.sub(rf"\b{re.escape(trig)}\b", trig, cleaned, flags=re.IGNORECASE)
+        cleaned = _clean_dangling_fragments(cleaned, trig)
         cleaned = re.sub(r"\s+", " ", cleaned).strip()
         cleaned = re.sub(r"^[,\-;:\s]+", "", cleaned)
         return cleaned.strip(" ,")
@@ -196,6 +241,7 @@ def sanitize_raw_caption(raw_text: str, strip_patterns: list[str], trigger_name:
 
     # 4. Normalize trigger word casing (Vespera -> vespera)
     cleaned = re.sub(rf"\b{re.escape(trig)}\b", trig, cleaned, flags=re.IGNORECASE)
+    cleaned = _clean_dangling_fragments(cleaned, trig)
     return cleaned
 
 
