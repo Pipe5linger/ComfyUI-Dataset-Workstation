@@ -801,8 +801,14 @@
 
         <div class="pipeline-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                <b style="font-size:12.5px; color:#d8b4fe;">📝 Staging &amp; JoyCaption Beta One</b>
-                <div style="display:flex; gap:10px; font-size:11px; color:var(--silver-dim);">
+                <b style="font-size:12.5px; color:#d8b4fe;">📝 Staging &amp; Captioning</b>
+                <div style="display:flex; gap:10px; font-size:11px; color:var(--silver-dim); flex-wrap:wrap; align-items:center;">
+                    <label style="display:flex; align-items:center; gap:4px;">Engine:
+                        <select id="captionEngineSelect" onchange="saveCaptionEngine()" title="Captioning engine" style="background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:5px; padding:3px 8px; font-size:11.5px;">
+                            <option value="joycaption">JoyCaption Beta One (LLaVA)</option>
+                            <option value="qwen">Qwen2.5-VL (Ollama)</option>
+                        </select>
+                    </label>
                     <label style="cursor:pointer;"><input type="checkbox" id="chkOverwriteCaptions"> Overwrite .txt</label>
                     <label style="cursor:pointer;"><input type="checkbox" id="chkForceUnbalanced"> Allow Unbalanced Override</label>
                 </div>
@@ -810,7 +816,7 @@
             <div class="staging-row">
                 <input id="stagingDirInput" class="path-input" style="flex:1; min-width:220px;" placeholder="Target staging path (e.g. /path/to/lora_dataset/images or C:\AI\datasets\my_character)" onchange="saveStagingPath()">
                 <input id="triggerInput" class="path-input" style="width:105px;" value="" placeholder="trigger_word, " title="Trigger prefix">
-                <button class="btn" id="btnStageCaption" onclick="stageAndCaption()">📝 Stage &amp; Queue JoyCaption</button>
+                <button class="btn" id="btnStageCaption" onclick="stageAndCaption()">📝 Stage &amp; Caption</button>
             </div>
             <div id="captionProgressWrap" style="display:none; flex-direction:column; gap:4px;">
                 <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--silver);">
@@ -1180,6 +1186,9 @@ async function loadConfig() {
     const trgInput = document.getElementById('triggerInput');
     if (trgInput && appConfig.trigger_prefix !== undefined) trgInput.value = appConfig.trigger_prefix;
 
+    const engSel = document.getElementById('captionEngineSelect');
+    if (engSel && appConfig.caption_engine) engSel.value = appConfig.caption_engine;
+
     const presetSel = document.getElementById('workspacePresetSelect');
     if (presetSel) {
         const presets = data.workspace_presets || [];
@@ -1222,6 +1231,18 @@ async function saveStagingPath() {
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({ staging_dir: st, trigger_prefix: trg })
     });
+}
+
+async function saveCaptionEngine() {
+    const sel = document.getElementById('captionEngineSelect');
+    if (!sel) return;
+    try {
+        await fetch('/api/config', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ caption_engine: sel.value })
+        });
+    } catch (e) {}
 }
 
 async function fetchRenders(force = false) {
@@ -1995,6 +2016,7 @@ async function stageAndCaption() {
     const triggerPrefix = document.getElementById('triggerInput').value;
     const overwrite = document.getElementById('chkOverwriteCaptions').checked;
     const forceUnbalanced = document.getElementById('chkForceUnbalanced').checked;
+    const captionEngine = document.getElementById('captionEngineSelect')?.value || 'joycaption';
 
     const res = await fetch('/api/stage_and_caption', {
         method: 'POST',
@@ -2004,7 +2026,8 @@ async function stageAndCaption() {
             staging_dir: stagingDir,
             trigger_prefix: triggerPrefix,
             overwrite_captions: overwrite,
-            force_unbalanced: forceUnbalanced
+            force_unbalanced: forceUnbalanced,
+            caption_engine: captionEngine
         })
     });
     const data = await res.json();

@@ -148,6 +148,7 @@ _CAPTION_JOB: Dict[str, Any] = {
     "started_at": 0.0,
     "finished_at": 0.0,
     "returncode": None,
+    "engine": "joycaption",
     "logs": [],
     "process": None,
 }
@@ -277,6 +278,7 @@ def load_config() -> Dict[str, Any]:
         "tier_stack_multiplier": 1.0,
         "anti_burn_limiter": "Off",
         "custom_recipe_path": "data/tier_lora_recipes_phase1.json",
+        "caption_engine": "joycaption",
     }
     if CONFIG_PATH.exists():
         try:
@@ -297,6 +299,7 @@ def load_config() -> Dict[str, Any]:
                     "set_exploration_mode",
                     "anti_burn_limiter",
                     "custom_recipe_path",
+                    "caption_engine",
                 ):
                     if key in saved and saved[key] is not None:
                         cfg[key] = str(saved[key])
@@ -746,6 +749,7 @@ def update_config(body: dict = Body(...)):
         "set_exploration_mode",
         "anti_burn_limiter",
         "custom_recipe_path",
+        "caption_engine",
     ):
         if key in body and body[key] is not None:
             cfg[key] = str(body[key]).strip()
@@ -2451,11 +2455,18 @@ def synthesize_and_queue(body: dict = Body(default={})):
         _set_synth_stage("Idle")
 
 
-def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool) -> None:
-    """Run scripts/run_joycaption_folder.py and stream logs into _CAPTION_JOB."""
+def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool, engine: str = "joycaption") -> None:
+    """Run the selected captioning engine (JoyCaption Beta One or Qwen2.5-VL via Ollama)."""
+    engine_key = (engine or "joycaption").strip().lower()
+    if engine_key in ("qwen", "qwen2.5vl", "qwen2.5-vl", "qwen-vl"):
+        script = BASE_DIR / "scripts" / "run_qwen_caption_folder.py"
+        engine_label = "Qwen2.5-VL (Ollama)"
+    else:
+        script = JOYCAPTION_SCRIPT
+        engine_label = "JoyCaption Beta One"
     cmd = [
         sys.executable,
-        str(JOYCAPTION_SCRIPT),
+        str(script),
         "--target-dir",
         str(staging_path),
         "--trigger",
@@ -2517,6 +2528,7 @@ def stage_and_caption(body: dict = Body(...)):
     force_unbalanced = bool(body.get("force_unbalanced", False))
     overwrite_captions = bool(body.get("overwrite_captions", False))
     stage_only = bool(body.get("stage_only", False))
+    caption_engine = str(body.get("caption_engine") or cfg.get("caption_engine") or "joycaption").strip().lower()
 
     if not staging_dir_raw:
         raise HTTPException(
@@ -2597,14 +2609,15 @@ def stage_and_caption(body: dict = Body(...)):
                 "started_at": time.time(),
                 "finished_at": 0.0,
                 "returncode": None,
-                "logs": [f"[*] Staged {len(staged_files)} PNGs -> {staging_path}. Launching JoyCaption Beta One..."],
+                "engine": caption_engine,
+                "logs": [f"[*] Staged {len(staged_files)} PNGs -> {staging_path}. Launching captioner ({caption_engine})..."],
                 "process": None,
             }
         )
 
     t = threading.Thread(
         target=_caption_worker,
-        args=(staging_path, trigger_prefix, overwrite_captions),
+        args=(staging_path, trigger_prefix, overwrite_captions, caption_engine),
         daemon=True,
     )
     t.start()
@@ -2613,7 +2626,8 @@ def stage_and_caption(body: dict = Body(...)):
         "status": "started",
         "staged_count": len(staged_files),
         "staging_dir": str(staging_path),
-        "message": f"Staged {len(staged_files)} PNG(s) and started JoyCaption Beta One pass!",
+        "engine": caption_engine,
+        "message": f"Staged {len(staged_files)} PNG(s) and started {caption_engine} captioning pass!",
     }
 
 
@@ -2636,6 +2650,7 @@ def get_caption_status():
             "captioned_txts": txts,
             "pct": pct,
             "returncode": _CAPTION_JOB["returncode"],
+            "engine": _CAPTION_JOB.get("engine", "joycaption"),
             "logs": list(_CAPTION_JOB["logs"][-40:]),
         }
 
