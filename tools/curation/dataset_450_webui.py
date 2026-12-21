@@ -100,6 +100,7 @@ MATRIX_VAULT_PATH = DATA_DIR / "zit_matrix_poses_2275.json"
 SLOTS_50_PATH = DATA_DIR / "zit_50_pose_slots.json"
 TURNAROUND_REF_PATH = DATA_DIR / "vespera_turnaround_reference.png"
 JOYCAPTION_SCRIPT = BASE_DIR / "scripts" / "run_joycaption_folder.py"
+CHARACTERS_DIR = DATA_DIR / "characters"
 HTML_PATH = Path(__file__).resolve().parent / "dataset_450_studio.html"
 
 COMFY_OUTPUT_ROOT = get_comfy_output_dir()
@@ -280,6 +281,7 @@ def load_config() -> Dict[str, Any]:
         "custom_recipe_path": "data/tier_lora_recipes_phase1.json",
         "caption_engine": "joycaption",
         "caption_preserve_identity": True,
+        "character_profile": "",
     }
     if CONFIG_PATH.exists():
         try:
@@ -301,6 +303,7 @@ def load_config() -> Dict[str, Any]:
                     "anti_burn_limiter",
                     "custom_recipe_path",
                     "caption_engine",
+                    "character_profile",
                 ):
                     if key in saved and saved[key] is not None:
                         cfg[key] = str(saved[key])
@@ -712,6 +715,25 @@ def list_workspace_presets() -> List[str]:
     return presets
 
 
+def list_character_profiles() -> List[Dict[str, Any]]:
+    """List available character profile JSONs (name, trigger word, filename)."""
+    profiles: List[Dict[str, Any]] = []
+    if CHARACTERS_DIR.exists():
+        for jf in sorted(CHARACTERS_DIR.glob("*.json")):
+            try:
+                data = json.loads(jf.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            name = str(data.get("character_name") or jf.stem)
+            trigger = str(data.get("trigger_word") or "").strip()
+            profiles.append({
+                "file": jf.name,
+                "name": name,
+                "trigger_word": trigger,
+            })
+    return profiles
+
+
 @app.get("/api/config")
 def get_config():
     cfg = load_config()
@@ -721,6 +743,7 @@ def get_config():
         "positive_tags": POSITIVE_TAGS,
         "defect_tags": DEFECT_TAGS,
         "slot_names": get_slot_names(),
+        "character_profiles": list_character_profiles(),
     }
 
 
@@ -753,6 +776,7 @@ def update_config(body: dict = Body(...)):
         "anti_burn_limiter",
         "custom_recipe_path",
         "caption_engine",
+        "character_profile",
     ):
         if key in body and body[key] is not None:
             cfg[key] = str(body[key]).strip()
@@ -2462,7 +2486,7 @@ def synthesize_and_queue(body: dict = Body(default={})):
 
 
 def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool, engine: str = "joycaption",
-                    preserve_identity: bool = False) -> None:
+                    preserve_identity: bool = False, character_json: str = "") -> None:
     """Run the selected captioning engine (JoyCaption Beta One or Qwen2.5-VL via Ollama)."""
     engine_key = (engine or "joycaption").strip().lower()
     if engine_key in ("qwen", "qwen2.5vl", "qwen2.5-vl", "qwen-vl"):
@@ -2483,6 +2507,8 @@ def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool, en
         cmd.append("--overwrite")
     if preserve_identity:
         cmd.append("--preserve-identity")
+    if character_json and Path(character_json).exists():
+        cmd.extend(["--vespera-json", character_json])
 
     try:
         proc = subprocess.Popen(
@@ -2539,6 +2565,21 @@ def stage_and_caption(body: dict = Body(...)):
     stage_only = bool(body.get("stage_only", False))
     caption_engine = str(body.get("caption_engine") or cfg.get("caption_engine") or "joycaption").strip().lower()
     preserve_identity = body.get("preserve_identity") if body.get("preserve_identity") is not None else bool(cfg.get("caption_preserve_identity", False))
+
+    # Resolve the selected character profile -> trigger prefix + strip-regex JSON path.
+    character_file = str(body.get("character_profile") or cfg.get("character_profile") or "").strip()
+    character_json_path = ""
+    if character_file:
+        candidate = CHARACTERS_DIR / Path(character_file).name
+        if candidate.exists() and candidate.suffix.lower() == ".json":
+            try:
+                prof = json.loads(candidate.read_text(encoding="utf-8"))
+                prof_trigger = str(prof.get("trigger_word") or "").strip()
+                if prof_trigger and not body.get("trigger_prefix"):
+                    trigger_prefix = f"{prof_trigger}, "
+                character_json_path = str(candidate)
+            except Exception:
+                character_json_path = str(candidate)
 
     if not staging_dir_raw:
         raise HTTPException(
@@ -2627,7 +2668,7 @@ def stage_and_caption(body: dict = Body(...)):
 
     t = threading.Thread(
         target=_caption_worker,
-        args=(staging_path, trigger_prefix, overwrite_captions, caption_engine, preserve_identity),
+        args=(staging_path, trigger_prefix, overwrite_captions, caption_engine, preserve_identity, character_json_path),
         daemon=True,
     )
     t.start()

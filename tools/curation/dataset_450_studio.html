@@ -803,6 +803,11 @@
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <b style="font-size:12.5px; color:#d8b4fe;">📝 Staging &amp; Captioning</b>
                 <div style="display:flex; gap:10px; font-size:11px; color:var(--silver-dim); flex-wrap:wrap; align-items:center;">
+                    <label style="display:flex; align-items:center; gap:4px;">Character:
+                        <select id="characterProfileSelect" onchange="onCharacterProfileChange()" title="Character profile (sets trigger + strip patterns)" style="background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:5px; padding:3px 8px; font-size:11.5px;">
+                            <option value="">(Custom / manual trigger)</option>
+                        </select>
+                    </label>
                     <label style="display:flex; align-items:center; gap:4px;">Engine:
                         <select id="captionEngineSelect" onchange="saveCaptionEngine()" title="Captioning engine" style="background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:5px; padding:3px 8px; font-size:11.5px;">
                             <option value="joycaption">JoyCaption Beta One (LLaVA)</option>
@@ -1088,6 +1093,7 @@ let recipeData = null;
 let globalStack = [];
 let loraPins = {};
 let injectLoras = [];
+let characterProfiles = [];
 
 function showToast(message, type = 'info', durationMs = 4200) {
     const stack = document.getElementById('toastStack');
@@ -1190,6 +1196,15 @@ async function loadConfig() {
     const engSel = document.getElementById('captionEngineSelect');
     if (engSel && appConfig.caption_engine) engSel.value = appConfig.caption_engine;
 
+    // Populate character profiles dropdown
+    characterProfiles = data.character_profiles || [];
+    const charSel = document.getElementById('characterProfileSelect');
+    if (charSel) {
+        charSel.innerHTML = '<option value="">(Custom / manual trigger)</option>' +
+            characterProfiles.map(p => `<option value="${p.file}">${p.name}${p.trigger_word ? ' (' + p.trigger_word + ')' : ''}</option>`).join('');
+        if (appConfig.character_profile) charSel.value = appConfig.character_profile;
+    }
+
     const preserveChk = document.getElementById('chkPreserveIdentity');
     if (preserveChk && appConfig.caption_preserve_identity !== undefined) {
         preserveChk.checked = Boolean(appConfig.caption_preserve_identity);
@@ -1250,6 +1265,23 @@ async function saveCaptionEngine() {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(payload)
+        });
+    } catch (e) {}
+}
+
+async function onCharacterProfileChange() {
+    const sel = document.getElementById('characterProfileSelect');
+    const trgInput = document.getElementById('triggerInput');
+    const file = sel ? sel.value : '';
+    if (file && trgInput) {
+        const prof = characterProfiles.find(p => p.file === file);
+        if (prof && prof.trigger_word) trgInput.value = prof.trigger_word + ', ';
+    }
+    try {
+        await fetch('/api/config', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ character_profile: file, trigger_prefix: trgInput ? trgInput.value : undefined })
         });
     } catch (e) {}
 }
@@ -2038,7 +2070,8 @@ async function stageAndCaption() {
             overwrite_captions: overwrite,
             force_unbalanced: forceUnbalanced,
             caption_engine: captionEngine,
-            preserve_identity: preserveIdentity
+            preserve_identity: preserveIdentity,
+            character_profile: document.getElementById('characterProfileSelect')?.value || ''
         })
     });
     const data = await res.json();
