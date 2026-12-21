@@ -3599,7 +3599,14 @@ def serve_image(fname: str, workspace_dir: Optional[str] = Query(None)):
 def index():
     if not HTML_PATH.exists():
         raise HTTPException(status_code=500, detail="dataset_450_studio.html not found")
-    return HTMLResponse(content=HTML_PATH.read_text(encoding="utf-8"))
+    return HTMLResponse(
+        content=HTML_PATH.read_text(encoding="utf-8"),
+        headers={
+            "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+            "Pragma": "no-cache",
+            "Expires": "0",
+        },
+    )
 
 
 def main() -> None:
