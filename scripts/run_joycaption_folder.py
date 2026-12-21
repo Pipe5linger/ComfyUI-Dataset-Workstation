@@ -85,8 +85,13 @@ def load_strip_regexes(vespera_json: Path) -> list[str]:
     return list(FALLBACK_STRIP_PATTERNS)
 
 
-def sanitize_raw_caption(raw_text: str, strip_patterns: list[str], trigger_name: str = "vespera") -> str:
-    """Clean meta-prefixes and strip invariant biometric/hair-color descriptors without mangling grammar."""
+def sanitize_raw_caption(raw_text: str, strip_patterns: list[str], trigger_name: str = "vespera",
+                         preserve_identity: bool = False) -> str:
+    """Clean meta-prefixes and, unless preserving identity, strip invariant biometric/hair descriptors.
+
+    When ``preserve_identity`` is True, only meta-openers are stripped and the trigger word is
+    normalized; all hair/skin/eye/body descriptors are KEPT (matches the vespera_phase3_250 style).
+    """
     cleaned = raw_text.strip()
     trig = trigger_name.strip(" ,") or "vespera"
 
@@ -116,6 +121,14 @@ def sanitize_raw_caption(raw_text: str, strip_patterns: list[str], trigger_name:
         )
 
     cleaned = re.sub(r"^(?:the\s+subject\s+is|the\s+woman\s+is)\s+", "", cleaned, flags=re.IGNORECASE)
+
+    # PRESERVE-IDENTITY MODE: keep all hair/skin/eye/body descriptors (vespera_phase3_250 style).
+    if preserve_identity:
+        # Light cosmetic cleanup only — normalize trigger casing + whitespace, leave traits intact.
+        cleaned = re.sub(rf"\b{re.escape(trig)}\b", trig, cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        cleaned = re.sub(r"^[,\-;:\s]+", "", cleaned)
+        return cleaned.strip(" ,")
 
     # 2. Strip invariant biometric, skin-tone, eye-color, body-build, and hair-color/curl descriptors
     # Keep trigger word intact inside sentences if Beta One used it naturally, strip only biometric patterns
@@ -280,6 +293,7 @@ def run_captioning(
     model_id: str = DEFAULT_MODEL_ID,
     vespera_json: Path = DEFAULT_VESPERA_JSON,
     target_words: int = DEFAULT_TARGET_WORDS,
+    preserve_identity: bool = False,
 ) -> tuple[int, int]:
     """Run JoyCaption Beta One 4-bit NF4 across pending PNGs in target_dir."""
     import torch
@@ -368,7 +382,8 @@ def run_captioning(
                 clean_up_tokenization_spaces=False,
             ).strip()
 
-            refined = sanitize_raw_caption(raw_caption, strip_patterns, trigger_name=trigger_name)
+            refined = sanitize_raw_caption(raw_caption, strip_patterns, trigger_name=trigger_name,
+                                           preserve_identity=preserve_identity)
             final_text = format_final_caption(refined, trigger_prefix)
 
             txt_path.write_text(final_text, encoding="utf-8")
@@ -397,6 +412,8 @@ def main() -> None:
     parser.add_argument("--model-id", default=DEFAULT_MODEL_ID, help="HuggingFace model ID.")
     parser.add_argument("--vespera-json", default=str(DEFAULT_VESPERA_JSON), help="Path to character strip regex JSON.")
     parser.add_argument("--target-words", type=int, default=DEFAULT_TARGET_WORDS, help="Target word budget (default: 110).")
+    parser.add_argument("--preserve-identity", action="store_true",
+                        help="Keep hair/skin/eye/body descriptors in captions (vespera_phase3_250 style).")
     args = parser.parse_args()
 
     _, errors = run_captioning(
@@ -406,6 +423,7 @@ def main() -> None:
         model_id=args.model_id,
         vespera_json=Path(args.vespera_json),
         target_words=args.target_words,
+        preserve_identity=args.preserve_identity,
     )
     if errors > 0:
         sys.exit(1)

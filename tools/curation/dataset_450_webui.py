@@ -279,6 +279,7 @@ def load_config() -> Dict[str, Any]:
         "anti_burn_limiter": "Off",
         "custom_recipe_path": "data/tier_lora_recipes_phase1.json",
         "caption_engine": "joycaption",
+        "caption_preserve_identity": True,
     }
     if CONFIG_PATH.exists():
         try:
@@ -309,6 +310,8 @@ def load_config() -> Dict[str, Any]:
                             cfg[fkey] = float(saved[fkey])
                         except (TypeError, ValueError):
                             pass
+                if "caption_preserve_identity" in saved and saved["caption_preserve_identity"] is not None:
+                    cfg["caption_preserve_identity"] = bool(saved["caption_preserve_identity"])
                 if isinstance(saved.get("slot_quotas"), dict):
                     merged = default_slot_quotas()
                     for k, v in saved["slot_quotas"].items():
@@ -760,6 +763,9 @@ def update_config(body: dict = Body(...)):
                 cfg[fkey] = float(body[fkey])
             except (TypeError, ValueError):
                 pass
+
+    if "caption_preserve_identity" in body and body["caption_preserve_identity"] is not None:
+        cfg["caption_preserve_identity"] = bool(body["caption_preserve_identity"])
 
     if isinstance(body.get("slot_quotas"), dict):
         merged = dict(cfg["slot_quotas"])
@@ -2455,7 +2461,8 @@ def synthesize_and_queue(body: dict = Body(default={})):
         _set_synth_stage("Idle")
 
 
-def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool, engine: str = "joycaption") -> None:
+def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool, engine: str = "joycaption",
+                    preserve_identity: bool = False) -> None:
     """Run the selected captioning engine (JoyCaption Beta One or Qwen2.5-VL via Ollama)."""
     engine_key = (engine or "joycaption").strip().lower()
     if engine_key in ("qwen", "qwen2.5vl", "qwen2.5-vl", "qwen-vl"):
@@ -2474,6 +2481,8 @@ def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool, en
     ]
     if overwrite:
         cmd.append("--overwrite")
+    if preserve_identity:
+        cmd.append("--preserve-identity")
 
     try:
         proc = subprocess.Popen(
@@ -2529,6 +2538,7 @@ def stage_and_caption(body: dict = Body(...)):
     overwrite_captions = bool(body.get("overwrite_captions", False))
     stage_only = bool(body.get("stage_only", False))
     caption_engine = str(body.get("caption_engine") or cfg.get("caption_engine") or "joycaption").strip().lower()
+    preserve_identity = body.get("preserve_identity") if body.get("preserve_identity") is not None else bool(cfg.get("caption_preserve_identity", False))
 
     if not staging_dir_raw:
         raise HTTPException(
@@ -2617,7 +2627,7 @@ def stage_and_caption(body: dict = Body(...)):
 
     t = threading.Thread(
         target=_caption_worker,
-        args=(staging_path, trigger_prefix, overwrite_captions, caption_engine),
+        args=(staging_path, trigger_prefix, overwrite_captions, caption_engine, preserve_identity),
         daemon=True,
     )
     t.start()

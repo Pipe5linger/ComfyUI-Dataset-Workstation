@@ -811,6 +811,7 @@
                     </label>
                     <label style="cursor:pointer;"><input type="checkbox" id="chkOverwriteCaptions"> Overwrite .txt</label>
                     <label style="cursor:pointer;"><input type="checkbox" id="chkForceUnbalanced"> Allow Unbalanced Override</label>
+                    <label style="cursor:pointer;" title="Keep hair/skin/eye descriptors in captions (matches vespera_phase3_250 dataset style)"><input type="checkbox" id="chkPreserveIdentity" checked onchange="saveCaptionEngine()"> Preserve Identity</label>
                 </div>
             </div>
             <div class="staging-row">
@@ -1189,6 +1190,11 @@ async function loadConfig() {
     const engSel = document.getElementById('captionEngineSelect');
     if (engSel && appConfig.caption_engine) engSel.value = appConfig.caption_engine;
 
+    const preserveChk = document.getElementById('chkPreserveIdentity');
+    if (preserveChk && appConfig.caption_preserve_identity !== undefined) {
+        preserveChk.checked = Boolean(appConfig.caption_preserve_identity);
+    }
+
     const presetSel = document.getElementById('workspacePresetSelect');
     if (presetSel) {
         const presets = data.workspace_presets || [];
@@ -1235,12 +1241,15 @@ async function saveStagingPath() {
 
 async function saveCaptionEngine() {
     const sel = document.getElementById('captionEngineSelect');
-    if (!sel) return;
+    const preserveEl = document.getElementById('chkPreserveIdentity');
+    const payload = {};
+    if (sel) payload.caption_engine = sel.value;
+    if (preserveEl) payload.caption_preserve_identity = preserveEl.checked;
     try {
         await fetch('/api/config', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({ caption_engine: sel.value })
+            body: JSON.stringify(payload)
         });
     } catch (e) {}
 }
@@ -2017,6 +2026,7 @@ async function stageAndCaption() {
     const overwrite = document.getElementById('chkOverwriteCaptions').checked;
     const forceUnbalanced = document.getElementById('chkForceUnbalanced').checked;
     const captionEngine = document.getElementById('captionEngineSelect')?.value || 'joycaption';
+    const preserveIdentity = document.getElementById('chkPreserveIdentity')?.checked ?? true;
 
     const res = await fetch('/api/stage_and_caption', {
         method: 'POST',
@@ -2027,7 +2037,8 @@ async function stageAndCaption() {
             trigger_prefix: triggerPrefix,
             overwrite_captions: overwrite,
             force_unbalanced: forceUnbalanced,
-            caption_engine: captionEngine
+            caption_engine: captionEngine,
+            preserve_identity: preserveIdentity
         })
     });
     const data = await res.json();

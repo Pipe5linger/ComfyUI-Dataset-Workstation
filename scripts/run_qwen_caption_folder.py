@@ -109,7 +109,8 @@ def _pick_model(requested: str, ollama_url: str) -> str:
 
 
 def run(target_dir: Path, trigger_prefix: str, overwrite: bool, model: str,
-        ollama_url: str, vespera_json: Path, target_words: int) -> tuple[int, int]:
+        ollama_url: str, vespera_json: Path, target_words: int,
+        preserve_identity: bool = False) -> tuple[int, int]:
     if not target_dir.exists() or not target_dir.is_dir():
         print(f"[-] Target directory not found: {target_dir}", flush=True)
         return 0, 0
@@ -153,7 +154,8 @@ def run(target_dir: Path, trigger_prefix: str, overwrite: bool, model: str,
             raw_caption = _ollama_caption(model, img_path, user_prompt, ollama_url)
             if not raw_caption:
                 raise RuntimeError("empty caption returned by model")
-            refined = sanitize_raw_caption(raw_caption, strip_patterns, trigger_name=trigger_name)
+            refined = sanitize_raw_caption(raw_caption, strip_patterns, trigger_name=trigger_name,
+                                           preserve_identity=preserve_identity)
             final_text = format_final_caption(refined, trigger_prefix)
             txt_path.write_text(final_text, encoding="utf-8")
             success_count += 1
@@ -182,6 +184,8 @@ def main() -> None:
     parser.add_argument("--ollama-url", default=DEFAULT_OLLAMA_URL, help="Ollama base URL.")
     parser.add_argument("--vespera-json", default=str(DEFAULT_VESPERA_JSON), help="Character strip regex JSON.")
     parser.add_argument("--target-words", type=int, default=DEFAULT_TARGET_WORDS, help="Target word budget (default: 110).")
+    parser.add_argument("--preserve-identity", action="store_true",
+                        help="Keep hair/skin/eye/body descriptors in captions (vespera_phase3_250 style).")
     args = parser.parse_args()
 
     run(
@@ -192,6 +196,7 @@ def main() -> None:
         ollama_url=args.ollama_url.rstrip("/"),
         vespera_json=Path(args.vespera_json),
         target_words=args.target_words,
+        preserve_identity=args.preserve_identity,
     )
 
 
