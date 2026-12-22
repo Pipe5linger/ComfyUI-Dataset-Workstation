@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
-## [Unreleased]
+## [2.3.8] - 2026-12-22
 
 ### Added
 - **Cloud Training Notebooks (`notebooks/`)**: Drop-in **ai-toolkit** training on rented GPUs — `colab_lora_training.ipynb` (Google Drive–backed) and `runpod_lora_training.ipynb` (`/workspace`-backed). Settings-driven: GPU check, dataset-zip extraction with 1:1 PNG↔TXT pairing gate, auto-generated `<RUN_NAME>.yaml` config (ZIT-proven defaults: 1024 px, 3000 steps, rank 64, qfloat8), checkpoint review, and resume via ai-toolkit's latest-save picker. `notebooks/build_training_notebooks.py` is the single source of truth for both `.ipynb` files.
