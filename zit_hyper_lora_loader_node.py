@@ -30,6 +30,8 @@ try:
 except Exception:
     _HAS_PROMPT_SERVER = False
 
+from zit_path_safety import confine_to_root, safe_base_name
+
 DATA_DIR = Path(__file__).resolve().parent / "data"
 DEFAULT_PHASE = "Phase 1"
 
@@ -68,22 +70,16 @@ def _phase_recipe_path(phase: str) -> Path:
 
 
 def _resolve_recipe_path(custom_path: str = "", phase: str = DEFAULT_PHASE) -> Path:
-    """Resolve explicit custom recipe path first, falling back to phase-specific JSON."""
+    """Resolve explicit custom recipe path first, falling back to phase-specific JSON.
+
+    `custom_path` is confined to a safe basename inside DATA_DIR to prevent path
+    traversal or arbitrary file read/write.
+    """
     if custom_path and str(custom_path).strip():
-        cp = Path(str(custom_path).strip())
-        if cp.is_absolute():
-            return cp
-        rel_repo = Path(__file__).resolve().parent / cp
-        if rel_repo.exists() or ("/" in str(cp) or "\\" in str(cp)):
-            return rel_repo
-        rel_data = DATA_DIR / cp.name
+        base = safe_base_name(str(custom_path).strip())
+        rel_data = DATA_DIR / base
         if rel_data.exists():
             return rel_data
-        if folder_paths:
-            rel_comfy = Path(folder_paths.base_path) / cp
-            if rel_comfy.exists():
-                return rel_comfy
-        return rel_data
     return _phase_recipe_path(phase)
 
 

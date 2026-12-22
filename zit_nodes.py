@@ -13,10 +13,14 @@ try:
 except ModuleNotFoundError:
     folder_paths = None  # graceful fallback for standalone inspection
 
+from .zit_content_packs import get_env_flag, is_adult_pack_enabled
+
 try:
-    from .zit_content_packs import get_env_flag, is_adult_pack_enabled
+    from .zit_paths import get_comfy_output_dir
 except ImportError:
-    from zit_content_packs import get_env_flag, is_adult_pack_enabled
+    from zit_paths import get_comfy_output_dir
+
+from zit_path_safety import confine_to_root, safe_base_name
 
 try:
     from .zit_data import (
@@ -1093,11 +1097,12 @@ class ZITMasterPromptWorkstation:
 
         raw_tag = f"vespera_{active_tier_tag}"
         
-        # Build path-aware prefixes for ComfyUI SaveImage
-        img_sub = image_subfolder.strip().strip("/\\")
-        upscale_sub = upscale_subfolder.strip().strip("/\\")
-        mask_sub = mask_subfolder.strip().strip("/\\")
-        cap_sub = caption_subfolder.strip().strip("/\\")
+        # Build path-aware prefixes for ComfyUI SaveImage — subfolders confined to safe basenames
+        base_out = get_comfy_output_dir()
+        img_sub = safe_base_name(image_subfolder) if image_subfolder.strip() else ""
+        upscale_sub = safe_base_name(upscale_subfolder) if upscale_subfolder.strip() else ""
+        mask_sub = safe_base_name(mask_subfolder) if mask_subfolder.strip() else ""
+        cap_sub = safe_base_name(caption_subfolder) if caption_subfolder.strip() else "dataset_captions"
 
         image_filename_prefix = f"{img_sub}/{raw_tag}" if img_sub else raw_tag
         mask_filename_prefix = f"{mask_sub}/{raw_tag}" if mask_sub else raw_tag
@@ -1105,8 +1110,7 @@ class ZITMasterPromptWorkstation:
 
         saved_caption_path = "DISABLED"
         if auto_save_caption:
-            base_out = folder_paths.get_output_directory()
-            cap_dir = Path(base_out) / cap_sub if cap_sub else Path(base_out)
+            cap_dir = confine_to_root(cap_sub, base_out, default_name="dataset_captions")
             cap_dir.mkdir(parents=True, exist_ok=True)
             
             # Synchronize 1:1 with ComfyUI SaveImage counter naming (_00001_.txt)

@@ -59,6 +59,7 @@ from memory_release import MemoryReleaseBusy, free_workstation_memory  # noqa: E
 from undo_manager import UndoSnapshot, clear_undo, normalize_state, peek_undo, take_undo  # noqa: E402
 from appearance_policy import apply_appearance_policy, resolve_policy  # noqa: E402
 from calibration_eval import build_contact_sheet, hybrid_rank_score, wilson_lower_bound  # noqa: E402
+from zit_path_safety import confine_to_root, safe_base_name  # noqa: E402
 
 try:
     from send2trash import send2trash
@@ -107,6 +108,24 @@ COMFY_OUTPUT_ROOT = get_comfy_output_dir()
 DEFAULT_WORKSPACE_DIR = str(get_workspace_dir())
 COMFY_URL = get_comfy_url()
 _LOCAL_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def resolve_workspace_dir(ws_str: str) -> Path:
+    """Confine a user-supplied workspace_dir to within the ComfyUI output root.
+
+    Prevents path traversal and arbitrary file read/write outside the configured
+    output directory. Falls back to DEFAULT_WORKSPACE_DIR if the input is empty
+    or escapes the root.
+    """
+    root = COMFY_OUTPUT_ROOT.resolve()
+    if not ws_str or not str(ws_str).strip():
+        return get_workspace_dir()
+    try:
+        return confine_to_root(str(ws_str).strip(), root, default_name="ZIT_450_Sweeps")
+    except ValueError:
+        return get_workspace_dir()
+
+
 
 TIER_SLOT_BLUEPRINTS: Dict[str, Dict[str, Any]] = {
     "T1": {"slots": list(range(0, 15)), "name": "Tier 1: Identity Anchors", "total_slots": 15},
@@ -753,12 +772,12 @@ def update_config(body: dict = Body(...)):
     cfg = load_config()
 
     if "workspace_dir" in body:
-        ws = str(body.get("workspace_dir") or "").strip()
-        if not ws:
+        ws = str(resolve_workspace_dir(body.get("workspace_dir") or ""))
+        if not str(ws):
             raise HTTPException(status_code=400, detail="workspace_dir cannot be empty")
         if body.get("create_if_missing", False):
             Path(ws).mkdir(parents=True, exist_ok=True)
-        cfg["workspace_dir"] = ws
+        cfg["workspace_dir"] = str(ws)
 
     if "staging_dir" in body:
         cfg["staging_dir"] = str(body.get("staging_dir") or "").strip()
@@ -839,7 +858,7 @@ def update_config(body: dict = Body(...)):
 def get_renders(tier: Optional[str] = Query(None), workspace_dir: Optional[str] = Query(None)):
     """Dynamic render feed joined with SQLite state and 450-slot balance telemetry."""
     cfg = load_config()
-    active_ws = (workspace_dir or cfg["workspace_dir"]).strip()
+    active_ws = str(resolve_workspace_dir(workspace_dir or cfg["workspace_dir"]))
     ws_path = Path(active_ws)
     t_filter = (tier or "ALL").upper().strip()
 
@@ -1063,7 +1082,7 @@ def _find_entry_on_disk(workspace_dir: str, filename: str) -> Dict[str, Any]:
 def rate_render(body: dict = Body(...)):
     """Set RPG tier (S/A/B/C/F). Respects Soft Quota Guard when auto-accepting S."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     filename = str(body.get("filename") or "").strip()
     raw_tier = str(body.get("rpg_tier") or body.get("tier") or "").upper().strip()
     rpg_tier = raw_tier if raw_tier in ("S", "A", "B", "C", "F") else ""
@@ -1096,7 +1115,7 @@ def rate_render(body: dict = Body(...)):
 def lock_render(body: dict = Body(...)):
     """Toggle Accepted/Locked state with Soft Quota Guard."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     filename = str(body.get("filename") or "").strip()
     force = bool(body.get("force", False))
     if not filename:
@@ -1136,7 +1155,7 @@ def lock_render(body: dict = Body(...)):
 def flag_defect(body: dict = Body(...)):
     """Toggle or set structured defect tags (auto-marks F and unlocks)."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     filename = str(body.get("filename") or "").strip()
     if not filename:
         raise HTTPException(status_code=400, detail="Missing filename")
@@ -1175,7 +1194,7 @@ def flag_defect(body: dict = Body(...)):
 def flag_positive(body: dict = Body(...)):
     """Toggle or set structured positive comment tags without altering lock or tier."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     filename = str(body.get("filename") or "").strip()
     if not filename:
         raise HTTPException(status_code=400, detail="Missing filename")
@@ -1208,7 +1227,7 @@ def flag_positive(body: dict = Body(...)):
 @app.post("/api/skip_render")
 def skip_render(body: dict = Body(...)):
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     filename = str(body.get("filename") or "").strip()
     if not filename:
         raise HTTPException(status_code=400, detail="Missing filename")
@@ -1232,7 +1251,7 @@ def skip_render(body: dict = Body(...)):
 @app.post("/api/save_note")
 def save_note(body: dict = Body(...)):
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     filename = str(body.get("filename") or "").strip()
     note = str(body.get("director_note") or "")
     if not filename:
@@ -1246,7 +1265,7 @@ def save_note(body: dict = Body(...)):
 def auto_fill_slots(body: dict = Body(default={})):
     """Auto-accept top S/A candidates for underfilled slots, preferring distinct rounds."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     tiers_allowed = set(body.get("allowed_rpg_tiers") or ["S", "A"])
     target_tier = body.get("tier")
 
@@ -1327,7 +1346,7 @@ def auto_fill_slots(body: dict = Body(default={})):
 def purge_rejected(body: dict = Body(default={})):
     """Delete files on disk ONLY for B/C/F-tier/mutated/skipped renders (never accepted ones)."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     ws_path = Path(ws)
     if not ws_path.exists():
         raise HTTPException(status_code=404, detail="Workspace directory not found")
@@ -1669,7 +1688,7 @@ def _sync_recipe_from_folder(pngs: List[Path]) -> Dict[str, Any]:
 def get_folder_metadata(workspace_dir: Optional[str] = Query(None)):
     """Inspect PNG metadata in target folder to auto-load matching workflow and node settings."""
     cfg = load_config()
-    ws = str(workspace_dir or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(workspace_dir or cfg["workspace_dir"]))
     ws_path = Path(ws)
     if not ws_path.exists():
         return {
@@ -2557,8 +2576,10 @@ def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool, en
 def stage_and_caption(body: dict = Body(...)):
     """Copy accepted PNGs (shutil.copy2, zero hardlinks) to user staging_dir and launch JoyCaption."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     staging_dir_raw = str(body.get("staging_dir") if "staging_dir" in body else cfg.get("staging_dir", "")).strip()
+    if staging_dir_raw:
+        staging_dir_raw = str(confine_to_root(staging_dir_raw, COMFY_OUTPUT_ROOT, default_name="ZIT_450_Staging"))
     trigger_prefix = str(body.get("trigger_prefix") or cfg.get("trigger_prefix") or "vespera, ")
     force_unbalanced = bool(body.get("force_unbalanced", False))
     overwrite_captions = bool(body.get("overwrite_captions", False))
@@ -2953,7 +2974,7 @@ def queue_calibration_run(body: dict = Body(...)):
 @app.get("/api/calibration/leaderboard")
 def get_calibration_leaderboard(workspace_dir: str = Query(...)):
     """Aggregate live .meta.json scores grouped by calibration candidate."""
-    out_dir = Path(workspace_dir.strip())
+    out_dir = resolve_workspace_dir(workspace_dir)
     if not out_dir.exists():
         return {"rows": [], "total_renders": 0, "expected_renders": 0}
 
@@ -3047,6 +3068,7 @@ def export_calibration_grid(body: dict = Body(...)):
     ws = str(body.get("workspace_dir") or "").strip()
     if not ws or not Path(ws).exists():
         raise HTTPException(status_code=404, detail="Calibration workspace directory not found")
+    ws = str(resolve_workspace_dir(ws))
     max_cols = max(1, min(8, int(body.get("max_cols", 4))))
     thumb_size = max(128, min(768, int(body.get("thumb_size", 384))))
     lb = get_calibration_leaderboard(ws)
@@ -3228,7 +3250,7 @@ def _detect_ref_tier(img_path: Path) -> str:
 @app.get("/api/reference_folder")
 def list_reference_folder(folder_path: str = Query(...)):
     """Load reference images from a user-selected folder, arranged and tagged by tier (or Unsorted)."""
-    base = Path(str(folder_path).strip())
+    base = resolve_workspace_dir(folder_path)
     if not base.exists() or not base.is_dir():
         raise HTTPException(status_code=404, detail=f"Reference folder not found: {base}")
 
@@ -3430,7 +3452,7 @@ def _run_visual_qa_worker(ws: str, auto_quarantine: bool = True, run_vision: boo
 def start_visual_qa(body: dict = Body(default={})):
     """Launch background Auto-QA Inspector on workspace_dir."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     auto_q = bool(body.get("auto_quarantine", True))
     run_vis = bool(body.get("run_vision", True))
     with _QA_LOCK:
@@ -3641,7 +3663,7 @@ def _ensure_face_crop(ws_path: Path, parent_name: str, crop_path: Path) -> Optio
 @app.get("/images/{fname}")
 def serve_image(fname: str, workspace_dir: Optional[str] = Query(None)):
     cfg = load_config()
-    ws_path = Path((workspace_dir or cfg["workspace_dir"]).strip())
+    ws_path = resolve_workspace_dir(workspace_dir or cfg["workspace_dir"])
     safe_name = Path(fname).name
 
     direct = ws_path / safe_name

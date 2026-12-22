@@ -34,6 +34,7 @@ try:
     from .zit_paths import get_comfy_output_dir
 except ImportError:
     from zit_paths import get_comfy_output_dir
+from zit_path_safety import confine_to_root
 
 try:
     import cv2
@@ -193,21 +194,14 @@ class ZITBiometricCullingGateNode:
         save_txt_caption: bool = False,
         min_biometric_sim: float = 0.65
     ):
-        # Resolve output destination without any hardcoded project paths
-        raw_out = (custom_output_dir or "").strip()
-        base_out = folder_paths.get_output_directory() if (folder_paths and folder_paths.get_output_directory()) else None
-        if raw_out:
-            cand = Path(raw_out)
-            if cand.is_absolute():
-                target_dir = cand
-            elif base_out:
-                target_dir = Path(base_out) / raw_out.strip("/\\")
-            else:
-                target_dir = Path.cwd() / "output" / raw_out.strip("/\\")
-        elif base_out:
-            target_dir = Path(base_out)
+        # Resolve output destination confined to the ComfyUI output directory
+        base_out = get_comfy_output_dir()
+        if custom_output_dir and str(custom_output_dir).strip():
+            target_dir = confine_to_root(
+                str(custom_output_dir).strip(), base_out, default_name="dataset_images"
+            )
         else:
-            target_dir = Path.cwd() / "output"
+            target_dir = base_out
 
         target_dir.mkdir(parents=True, exist_ok=True)
         crops_dir = target_dir / "crops"

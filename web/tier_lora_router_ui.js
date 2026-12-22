@@ -958,13 +958,24 @@ function buildRouterUI(node) {
     function renderActiveTierSlots() {
         slotsList.innerHTML = "";
         const separate = isSeparateTierStacks();
-        const tKey = getEffectiveEditTier();
+        // Accept only fixed tier names to prevent XSS via innerHTML
+        const rawTKey = getEffectiveEditTier();
+        const tKey = Object.prototype.hasOwnProperty.call(TIER_META, rawTKey) ? rawTKey : "T1";
         const meta = TIER_META[tKey];
         const tierObj = state.recipe?.tiers?.[tKey];
 
-        tierHeader.innerHTML = separate
-            ? `<span style="font-weight:600; color:#d8b4fe;">${meta.icon} ${meta.short}</span><span>${(tierObj?.loras || []).length} LoRA slot(s)</span>`
-            : `<span style="font-weight:600; color:#6ee7b7;">🔗 Unified Stack (All Tiers T1–T5 · Source: ${tKey})</span><span>${(tierObj?.loras || []).length} LoRA slot(s)</span>`;
+        const slotCount = (tierObj?.loras || []).length;
+        const labelSpan = document.createElement("span");
+        labelSpan.style.fontWeight = "600";
+        labelSpan.style.color = separate ? "#d8b4fe" : "#6ee7b7";
+        labelSpan.textContent = separate
+            ? `${meta.icon} ${meta.short}`
+            : `🔗 Unified Stack (All Tiers T1–T5 · Source: ${tKey})`;
+        const countSpan = document.createElement("span");
+        countSpan.textContent = `${slotCount} LoRA slot(s)`;
+        tierHeader.innerHTML = "";
+        tierHeader.appendChild(labelSpan);
+        tierHeader.appendChild(countSpan);
 
         if (!tierObj || !Array.isArray(tierObj.loras) || tierObj.loras.length === 0) {
             const empty = document.createElement("div");

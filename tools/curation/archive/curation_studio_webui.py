@@ -29,6 +29,8 @@ from fastapi.staticfiles import StaticFiles
 import uvicorn
 from PIL import Image
 
+from zit_path_safety import safe_base_name
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import vision_synthesis  # noqa: E402
 from vision_synthesis import synth_log  # noqa: E402
@@ -2963,25 +2965,29 @@ def get_master_reference():
 
 @app.get("/images/{fname}")
 def get_image(fname: str):
-    """Serves full render or face crop image from workspace or golden vault."""
-    p = WORKSPACE_DIR / fname
+    """Serves full render or face crop image from workspace or golden vault.
+
+    fname is reduced to a safe base name to prevent path traversal.
+    """
+    safe = safe_base_name(fname)
+    p = WORKSPACE_DIR / safe
     if p.exists():
         return FileResponse(p)
-    cp = CROPS_DIR / fname
+    cp = CROPS_DIR / safe
     if cp.exists():
         return FileResponse(cp)
 
     for t in ["T1", "T2", "T3", "T4", "T5"]:
-        gp = GOLDEN_ANCHOR_DIR / t / fname
+        gp = GOLDEN_ANCHOR_DIR / t / safe
         if gp.exists():
             return FileResponse(gp)
-        gcp = GOLDEN_ANCHOR_DIR / t / "crops" / fname
+        gcp = GOLDEN_ANCHOR_DIR / t / "crops" / safe
         if gcp.exists():
             return FileResponse(gcp)
 
     # Graceful fallback: if a crop_<file> hasn't been generated yet, serve the parent full render
-    if fname.startswith("crop_"):
-        parent_name = fname[5:]
+    if safe.startswith("crop_"):
+        parent_name = safe[5:]
         parent_p = WORKSPACE_DIR / parent_name
         if parent_p.exists():
             return FileResponse(parent_p)

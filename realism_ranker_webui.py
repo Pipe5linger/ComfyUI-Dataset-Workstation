@@ -18,6 +18,8 @@ from PIL import Image
 
 from zit_paths import get_comfy_output_dir
 
+from zit_path_safety import safe_base_name
+
 app = FastAPI(title="Realism Sweep Ranker")
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -165,7 +167,8 @@ def save_rank(data: dict = Body(...)):
 
 @app.get("/crops/{crop_name}")
 def serve_crop(crop_name: str):
-    p = CROP_DIR / crop_name
+    safe = safe_base_name(crop_name)
+    p = CROP_DIR / safe
     if not p.exists():
         raise HTTPException(status_code=404, detail="Crop not found")
     return FileResponse(p)
@@ -173,7 +176,9 @@ def serve_crop(crop_name: str):
 
 @app.get("/full/{scheduler}/{filename}")
 def serve_full(scheduler: str, filename: str):
-    p = SWEEP_DIR / scheduler / filename
+    safe_sched = safe_base_name(scheduler)
+    safe_file = safe_base_name(filename)
+    p = SWEEP_DIR / safe_sched / safe_file
     if not p.exists():
         raise HTTPException(status_code=404, detail="Full image not found")
     return FileResponse(p)
