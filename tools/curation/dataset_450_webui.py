@@ -171,6 +171,7 @@ _CAPTION_JOB: Dict[str, Any] = {
     "engine": "joycaption",
     "logs": [],
     "process": None,
+    "cancel_requested": False,
 }
 _SYNTH_STATE: Dict[str, Any] = {"running": False, "stage": "Idle", "updated_at": 0.0}
 
@@ -2011,7 +2012,7 @@ def save_global_stack(body: dict = Body(...)):
 def queue_parity_test(body: dict = Body(default={})):
     """Queue representative slots across T1-T5, or half of each tier (T1:7, T2:5, T3:7, T4:5, T5:7 = 31)."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     ws_path = Path(ws)
     mode = str(body.get("mode") or "").strip().lower()
     workflow_mode = str(body.get("workflow_mode") or cfg.get("workflow_mode") or "standard").strip().lower()
@@ -2062,7 +2063,7 @@ def queue_parity_test(body: dict = Body(default={})):
 def queue_deficit_comfy(body: dict = Body(default={})):
     """Compute exact per-slot deficits and queue ONLY needed slots in ComfyUI."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     ws_path = Path(ws)
     tier_filter = body.get("tier")
     explicit_slots = body.get("slot_ids")
@@ -2216,7 +2217,7 @@ def synthesize_and_queue(body: dict = Body(default={})):
     """Evaluate rated/quick-tagged renders with Vision + Reasoning AI, evolve Set A/B/C in
     data/dataset_450_recipes.json, optionally purge F/Skipped, and queue deficit slots."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     ws_path = Path(ws)
     req_tier = str(body.get("active_tier") or "AUTO").upper().strip()
     guidance_notes = str(body.get("guidance_notes") or "").strip()
@@ -2529,6 +2530,7 @@ def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool, en
     if character_json and Path(character_json).exists():
         cmd.extend(["--vespera-json", character_json])
 
+    proc = None
     try:
         proc = subprocess.Popen(
             cmd,
@@ -2542,6 +2544,9 @@ def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool, en
         )
         with _CAPTION_LOCK:
             _CAPTION_JOB["process"] = proc
+            already_cancelled = bool(_CAPTION_JOB.get("cancel_requested"))
+        if already_cancelled:
+            _terminate_process_tree(proc)
 
         if proc.stdout is not None:
             for line in iter(proc.stdout.readline, ""):
@@ -2557,19 +2562,29 @@ def _caption_worker(staging_path: Path, trigger_prefix: str, overwrite: bool, en
 
         rc = proc.wait()
         with _CAPTION_LOCK:
+            if _CAPTION_JOB.get("process") is not proc:
+                return  # a newer job owns the state now
+            cancelled = bool(_CAPTION_JOB.get("cancel_requested"))
             _CAPTION_JOB["running"] = False
             _CAPTION_JOB["returncode"] = rc
             _CAPTION_JOB["finished_at"] = time.time()
             _CAPTION_JOB["captioned_txts"] = len(list(staging_path.glob("*.txt")))
-            _CAPTION_JOB["status"] = "completed" if rc == 0 else f"error (exit {rc})"
+            if cancelled:
+                _CAPTION_JOB["status"] = "cancelled"
+            else:
+                _CAPTION_JOB["status"] = "completed" if rc == 0 else f"error (exit {rc})"
             _CAPTION_JOB["process"] = None
+            _CAPTION_JOB["cancel_requested"] = False
     except Exception as exc:
         with _CAPTION_LOCK:
+            if _CAPTION_JOB.get("process") is not None and _CAPTION_JOB.get("process") is not proc:
+                return  # a newer job owns the state now
             _CAPTION_JOB["running"] = False
             _CAPTION_JOB["status"] = f"failed: {exc}"
             _CAPTION_JOB["finished_at"] = time.time()
             _CAPTION_JOB["logs"].append(f"[!] Worker exception: {exc}")
             _CAPTION_JOB["process"] = None
+            _CAPTION_JOB["cancel_requested"] = False
 
 
 @app.post("/api/stage_and_caption")
@@ -2579,7 +2594,10 @@ def stage_and_caption(body: dict = Body(...)):
     ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     staging_dir_raw = str(body.get("staging_dir") if "staging_dir" in body else cfg.get("staging_dir", "")).strip()
     if staging_dir_raw:
-        staging_dir_raw = str(confine_to_root(staging_dir_raw, COMFY_OUTPUT_ROOT, default_name="ZIT_450_Staging"))
+        try:
+            staging_dir_raw = str(confine_to_root(staging_dir_raw, COMFY_OUTPUT_ROOT, default_name="ZIT_450_Staging"))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid staging_dir: {exc}")
     trigger_prefix = str(body.get("trigger_prefix") or cfg.get("trigger_prefix") or "vespera, ")
     force_unbalanced = bool(body.get("force_unbalanced", False))
     overwrite_captions = bool(body.get("overwrite_captions", False))
@@ -2684,6 +2702,7 @@ def stage_and_caption(body: dict = Body(...)):
                 "engine": caption_engine,
                 "logs": [f"[*] Staged {len(staged_files)} PNGs -> {staging_path}. Launching captioner ({caption_engine})..."],
                 "process": None,
+                "cancel_requested": False,
             }
         )
 
@@ -2727,20 +2746,44 @@ def get_caption_status():
         }
 
 
+def _terminate_process_tree(proc: subprocess.Popen) -> None:
+    """Kill a captioner subprocess and any children (Windows-safe)."""
+    if proc is None:
+        return
+    try:
+        if os.name == "nt":
+            subprocess.run(
+                ["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=10,
+            )
+        else:
+            proc.terminate()
+    except Exception:
+        pass
+    try:
+        proc.wait(timeout=5)
+    except Exception:
+        try:
+            proc.kill()
+        except Exception:
+            pass
+
+
 @app.post("/api/cancel_caption")
 def cancel_caption():
     with _CAPTION_LOCK:
+        if not _CAPTION_JOB["running"]:
+            return {"status": "idle"}
         proc = _CAPTION_JOB.get("process")
-        if proc is not None and _CAPTION_JOB["running"]:
-            try:
-                proc.terminate()
-            except Exception:
-                pass
-            _CAPTION_JOB["running"] = False
-            _CAPTION_JOB["status"] = "cancelled"
-            _CAPTION_JOB["logs"].append("[!] JoyCaption job cancelled by user.")
-            return {"status": "cancelled"}
-    return {"status": "idle"}
+        _CAPTION_JOB["cancel_requested"] = True
+        _CAPTION_JOB["running"] = False
+        _CAPTION_JOB["status"] = "cancelled"
+        _CAPTION_JOB["finished_at"] = time.time()
+        _CAPTION_JOB["logs"].append("[!] JoyCaption job cancelled by user.")
+    _terminate_process_tree(proc)
+    return {"status": "cancelled"}
 
 
 @app.get("/api/calibration/options")
@@ -3065,10 +3108,12 @@ def get_calibration_leaderboard(workspace_dir: str = Query(...)):
 @app.post("/api/calibration/export_grid")
 def export_calibration_grid(body: dict = Body(...)):
     """Render a labelled PNG contact sheet comparing top calibration candidates."""
-    ws = str(body.get("workspace_dir") or "").strip()
-    if not ws or not Path(ws).exists():
+    raw_ws = str(body.get("workspace_dir") or "").strip()
+    if not raw_ws:
         raise HTTPException(status_code=404, detail="Calibration workspace directory not found")
-    ws = str(resolve_workspace_dir(ws))
+    ws = str(resolve_workspace_dir(raw_ws))
+    if not Path(ws).exists():
+        raise HTTPException(status_code=404, detail="Calibration workspace directory not found")
     max_cols = max(1, min(8, int(body.get("max_cols", 4))))
     thumb_size = max(128, min(768, int(body.get("thumb_size", 384))))
     lb = get_calibration_leaderboard(ws)
@@ -3519,7 +3564,7 @@ def get_hud():
 @app.get("/api/undo")
 def get_undo_offer(workspace_dir: Optional[str] = Query(None)):
     cfg = load_config()
-    ws = str(workspace_dir or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(workspace_dir or cfg["workspace_dir"]))
     return {"undo": peek_undo(ws)}
 
 
@@ -3527,7 +3572,7 @@ def get_undo_offer(workspace_dir: Optional[str] = Query(None)):
 def apply_undo(body: dict = Body(default={})):
     """Restore the last bulk triage snapshot, skipping rows modified since."""
     cfg = load_config()
-    ws = str(body.get("workspace_dir") or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(body.get("workspace_dir") or cfg["workspace_dir"]))
     snap = take_undo(ws)
     if not snap:
         raise HTTPException(status_code=404, detail="No undo snapshot available")
@@ -3581,7 +3626,7 @@ def get_caption_coverage(
 ):
     """Zero-GPU caption coverage & Phase 2 hosiery budget analysis."""
     cfg = load_config()
-    ws = str(workspace_dir or cfg["workspace_dir"]).strip()
+    ws = str(resolve_workspace_dir(workspace_dir or cfg["workspace_dir"]))
     ws_path = Path(ws)
     feed = get_renders(tier="ALL", workspace_dir=ws)
     renders = feed.get("renders", [])

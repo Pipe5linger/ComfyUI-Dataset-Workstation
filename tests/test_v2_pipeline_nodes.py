@@ -105,7 +105,9 @@ def test_prompt_caption_compiler_dissociation():
     assert "slender straight nose" not in caption_txt
     assert "hazel-green eyes" not in caption_txt
 
-def test_biometric_culling_gate():
+def test_biometric_culling_gate(monkeypatch):
+    import zit_biometric_culling_gate_node as gate_mod
+    monkeypatch.setattr(gate_mod, "get_comfy_output_dir", lambda: WORKSPACE_DIR / "data")
     gate = ZITBiometricCullingGateNode()
 
     # Create dummy 512x512 image tensor (with some noise for Laplacian test)

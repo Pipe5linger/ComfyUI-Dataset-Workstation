@@ -591,6 +591,7 @@
         .quota-modal-body { flex: 1; overflow-y: auto; padding: 14px 18px; }
         .empty-state { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--silver-dim); background: var(--panel); border: 1px dashed var(--card-border); border-radius: 10px; }
         .cockpit-drawer-body.collapsed { display: none; }
+        .panel-collapsed > *:not(:first-child) { display: none !important; }
         .onboarding-card { max-width: 760px; margin: 0 auto; text-align: left; }
         .onboarding-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 16px; }
         .onboarding-step { background: rgba(10, 10, 18, 0.72); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px 14px; }
@@ -827,7 +828,7 @@
             <div id="captionProgressWrap" style="display:none; flex-direction:column; gap:4px;">
                 <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--silver);">
                     <span id="captionStatusText">Idle</span>
-                    <button class="chip" onclick="cancelCaption()" style="padding:1px 7px; border-color:var(--red); color:#fecdd3;">⏹ Cancel</button>
+                    <button class="chip" id="btnCancelCaption" onclick="cancelCaption()" style="padding:1px 7px; border-color:var(--red); color:#fecdd3;">⏹ Cancel</button>
                 </div>
                 <div class="tier-progress-track"><div id="captionProgressBar" class="tier-progress-fill" style="width:0%; background:var(--accent);"></div></div>
                 <pre id="captionLogPreview" style="margin:0; font-size:10.5px; color:var(--silver-dim); background:#07070c; padding:6px 8px; border-radius:5px; max-height:70px; overflow-y:auto; white-space:pre-wrap;"></pre>
@@ -1041,7 +1042,7 @@
         <span id="refFileLabel" style="margin-left:auto; font-size:11px; color:#93c5fd; align-self:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:220px;">6-Panel Sheet</span>
     </div>
     <div id="refCustomFolderBar" style="display:none; gap:6px; padding:6px 12px; border-bottom:1px solid var(--border); background:rgba(15,23,42,0.55); align-items:center;">
-        <input id="refCustomFolderInput" type="text" placeholder="Path to Ref images folder (e.g. D:\AI\refs\amy)" style="flex:1; background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:3px 7px; font-size:11px;">
+        <input id="refCustomFolderInput" type="text" placeholder="Path to Ref images folder (e.g. refs/amy)" style="flex:1; background:#0b0b12; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:3px 7px; font-size:11px;">
         <button class="chip" onclick="loadCustomRefFolder()">Load</button>
     </div>
     <div id="refScrollBox" class="ref-viewport" style="overflow:auto; flex:1; padding:10px; background:#090910; cursor:grab; text-align:center;">
@@ -1094,6 +1095,15 @@ let globalStack = [];
 let loraPins = {};
 let injectLoras = [];
 let characterProfiles = [];
+
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 
 function showToast(message, type = 'info', durationMs = 4200) {
     const stack = document.getElementById('toastStack');
@@ -1167,6 +1177,7 @@ function isUserInteracting() {
 async function init() {
     setCardSize(currentCardSize);
     await loadConfig();
+    await loadWorkflowOptions();
     await loadRecipeTelemetry();
     await fetchRenders(true);
     pollHud();
@@ -1895,8 +1906,17 @@ async function loadWorkflowOptions() {
             const el = document.getElementById(id);
             if (!el || !Array.isArray(items)) return;
             const head = defaultLabel ? `<option value="">${escapeHtml(defaultLabel)}</option>` : '';
-            el.innerHTML = head + items.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
-            if (savedVal !== undefined && savedVal !== null) el.value = savedVal;
+            const opts = items.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+            el.innerHTML = head + opts;
+            if (savedVal !== undefined && savedVal !== null && savedVal !== '') {
+                if (!Array.from(el.options).some(o => o.value === savedVal)) {
+                    const extra = document.createElement('option');
+                    extra.value = savedVal;
+                    extra.textContent = savedVal;
+                    el.appendChild(extra);
+                }
+                el.value = savedVal;
+            }
         };
         fillSelect('ctrlCharacterPreset', data.node20?.character_presets, '(Use Workflow Default)', appConfig.character_preset || '');
         fillSelect('ctrlPhaseMode', data.node20?.phase_modes, '(Use Workflow Default)', appConfig.phase_mode || '');
@@ -1918,7 +1938,9 @@ async function loadWorkflowOptions() {
 
         const crp = document.getElementById('ctrlCustomRecipePath');
         if (crp) crp.value = appConfig.custom_recipe_path || data.node4?.default_custom_recipe_path || 'data/tier_lora_recipes_phase1.json';
-    } catch (_) {}
+    } catch (err) {
+        console.error('[loadWorkflowOptions] failed to populate node dropdowns:', err);
+    }
     await syncFolderMetadata(appConfig.workspace_dir);
 }
 
@@ -1997,8 +2019,6 @@ async function syncFolderMetadata(workspaceDir) {
         showToast(data.message, data.status === 'mixed' ? 'warn' : 'ok');
     } catch (_) {}
 }
-
-window.addEventListener('DOMContentLoaded', () => { setTimeout(loadWorkflowOptions, 150); });
 
 async function queueDeficitComfy(dryRun) {
     const maxQ = parseInt(document.getElementById('maxQueueInput').value, 10) || 45;
@@ -2080,28 +2100,60 @@ async function stageAndCaption() {
     pollCaptionStatus();
 }
 
+function setCaptionUiState(st) {
+    const wrap = document.getElementById('captionProgressWrap');
+    const cancelBtn = document.getElementById('btnCancelCaption');
+    const statusEl = document.getElementById('captionStatusText');
+    const barEl = document.getElementById('captionProgressBar');
+    const logEl = document.getElementById('captionLogPreview');
+    if (!wrap) return;
+    const running = Boolean(st.running);
+    if (!running) {
+        wrap.style.display = 'none';
+        if (cancelBtn) {
+            cancelBtn.style.display = 'none';
+            cancelBtn.disabled = true;
+        }
+        return;
+    }
+    wrap.style.display = 'flex';
+    if (statusEl) {
+        statusEl.textContent = `JoyCaption (${st.status}): ${st.captioned_txts} / ${st.total_pngs} (${st.pct}%) → ${st.staging_dir}`;
+    }
+    if (barEl) barEl.style.width = (st.pct || 0) + '%';
+    if (cancelBtn) {
+        cancelBtn.style.display = '';
+        cancelBtn.disabled = false;
+    }
+    if (logEl) {
+        logEl.textContent = (st.logs || []).join('\n');
+        logEl.scrollTop = logEl.scrollHeight;
+    }
+}
+
 async function pollCaptionStatus() {
     try {
         const res = await fetch('/api/caption_status');
         if (!res.ok) return;
         const st = await res.json();
-        const wrap = document.getElementById('captionProgressWrap');
-        if (st.status === 'idle' && !st.logs.length) {
-            wrap.style.display = 'none';
-            return;
-        }
-        wrap.style.display = 'flex';
-        document.getElementById('captionStatusText').textContent = `JoyCaption (${st.status}): ${st.captioned_txts} / ${st.total_pngs} (${st.pct}%) → ${st.staging_dir}`;
-        document.getElementById('captionProgressBar').style.width = st.pct + '%';
-        const logEl = document.getElementById('captionLogPreview');
-        logEl.textContent = (st.logs || []).join('\n');
-        logEl.scrollTop = logEl.scrollHeight;
+        setCaptionUiState(st);
     } catch (e) {}
 }
 
 async function cancelCaption() {
-    await fetch('/api/cancel_caption', { method: 'POST' });
-    pollCaptionStatus();
+    const cancelBtn = document.getElementById('btnCancelCaption');
+    if (cancelBtn) {
+        cancelBtn.disabled = true;
+        cancelBtn.textContent = '⏳ Cancelling…';
+    }
+    try {
+        await fetch('/api/cancel_caption', { method: 'POST' });
+    } catch (e) {}
+    await pollCaptionStatus();
+    if (cancelBtn) {
+        cancelBtn.textContent = '⏹ Cancel';
+        cancelBtn.disabled = false;
+    }
 }
 
 let _wasComfyBusy = false;
@@ -2447,10 +2499,7 @@ function initCollapsiblePanels() {
         btn.className = 'chip';
         btn.style.cssText = 'padding:1px 7px; font-size:10.5px; margin-left:6px;';
         const applyState = (collapsed) => {
-            Array.from(panel.children).forEach((child, idx) => {
-                if (idx === 0) return;
-                child.style.display = collapsed ? 'none' : '';
-            });
+            panel.classList.toggle('panel-collapsed', collapsed);
             btn.textContent = collapsed ? '▸ Expand' : '▾ Collapse';
             btn.title = collapsed ? 'Show this panel' : 'Collapse this panel';
         };

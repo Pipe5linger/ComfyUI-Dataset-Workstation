@@ -24,6 +24,7 @@ EXPECTED_PUBLIC_WORKFLOWS = {
     "workflows/08_LoRA_StressTest_Lab.json",
     "workflows/09_Flux_Dataset_Generator.json",
     "workflows/10_SDXL_Illustrious_Dataset_Generator.json",
+    "workflows/11_Chroma_Dataset_Generator.json",
 }
 
 PUBLIC_RECIPE_AND_TEMPLATE_FILES = [

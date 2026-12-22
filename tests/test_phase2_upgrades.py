@@ -28,7 +28,8 @@ def test_wilson_lower_bound_penalizes_small_sample_flukes() -> None:
     assert proven > fluke
 
 
-def test_calibration_leaderboard_wilson_and_export_grid(tmp_path: Path) -> None:
+def test_calibration_leaderboard_wilson_and_export_grid(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(webui, "COMFY_OUTPUT_ROOT", tmp_path)
     calib_dir = tmp_path / "calib"
     calib_dir.mkdir()
 

@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [Unreleased]
+
+### Added
+- **Cloud Training Notebooks (`notebooks/`)**: Drop-in **ai-toolkit** training on rented GPUs — `colab_lora_training.ipynb` (Google Drive–backed) and `runpod_lora_training.ipynb` (`/workspace`-backed). Settings-driven: GPU check, dataset-zip extraction with 1:1 PNG↔TXT pairing gate, auto-generated `<RUN_NAME>.yaml` config (ZIT-proven defaults: 1024 px, 3000 steps, rank 64, qfloat8), checkpoint review, and resume via ai-toolkit's latest-save picker. `notebooks/build_training_notebooks.py` is the single source of truth for both `.ipynb` files.
+- **`notebooks/README.md`**: Dataset-zip preparation, hyperparameter reference table, outputs layout, and troubleshooting (including the `scipy==1.12.0` install trap and 24 GB GPU batch settings).
+- **Native Chroma Workflow (`11_Chroma_Dataset_Generator.json`)**: Added `workflows/11_Chroma_Dataset_Generator.json` (`UnetLoaderGGUF` `Chroma1-HD-Q6_K.gguf` + `CLIPLoader` `t5xxl` `chroma` + `EmptySD3LatentImage` + `30`-step `euler`/`simple`, `FluxGuidance` bypassed for native CFG) and mirrored it into `example_workflows/` for ComfyUI **Browse Templates** discovery.
+
+### Fixed
+- **Portable API Prompt Template (`data/phase1_api_prompt_template.json`)**: Replaced the hardcoded `D:\AI\Projects\ComfyUI\output\Amy_Dataset_Phase1` `output_path` with the portable relative `ZIT_Phase1_Workspace` subfolder (matching the FaceDetailer template and public workflows).
+- **Path-Safety Confinement (`zit_path_safety.py`)**: `confine_to_root` now accepts absolute paths only when they resolve inside the configured root (rejecting escapes), so legitimate absolute workspace/staging/output paths work while traversal remains blocked. `dataset_450_webui.py` routes `queue_parity_test`, `queue_deficit_comfy`, `synthesize_and_queue`, `undo`, `coverage`, and `calibration/export_grid` through `resolve_workspace_dir`, and returns HTTP 400 for invalid `staging_dir` instead of raising.
+- **Portable Studio Placeholder (`tools/curation/dataset_450_studio.html`)**: Replaced the hardcoded `D:\AI\refs\amy` reference-folder placeholder with `refs/amy`.
+- **Test Isolation (`tests/`)**: WebUI and culling-gate tests now monkeypatch `COMFY_OUTPUT_ROOT` / `get_comfy_output_dir` to `tmp_path` so absolute temp paths stay inside the confined root.
+
+---
+
 ## [2.3.1] - 2026-12-16
 
 ### Fixed

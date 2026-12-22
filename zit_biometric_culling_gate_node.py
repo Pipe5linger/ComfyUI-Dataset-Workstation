@@ -133,6 +133,7 @@ class ZITBiometricCullingGateNode:
                 "golden_anchor_dir": ("STRING", {"default": "", "multiline": False}),
                 "save_txt_caption": ("BOOLEAN", {"default": False}),
                 "min_biometric_sim": ("FLOAT", {"default": 0.65, "min": 0.0, "max": 1.0, "step": 0.01}),
+                "character_profile": ("CHARACTER_PROFILE",),
             }
         }
 
@@ -192,7 +193,8 @@ class ZITBiometricCullingGateNode:
         custom_output_dir: str = "",
         golden_anchor_dir: str = "",
         save_txt_caption: bool = False,
-        min_biometric_sim: float = 0.65
+        min_biometric_sim: float = 0.65,
+        character_profile: dict = None,
     ):
         # Resolve output destination confined to the ComfyUI output directory
         base_out = get_comfy_output_dir()
@@ -292,6 +294,10 @@ class ZITBiometricCullingGateNode:
         set_name = lora_stack_data[0].get("set_name", "Primary Recipe") if lora_stack_data else "Primary Recipe"
 
         # Metadata payload for Curation Studio WebUI
+        profile = character_profile if isinstance(character_profile, dict) else {}
+        phase_mode = str(profile.get("phase_mode") or slot_payload.get("phase_mode") or "").strip()
+        character_name = str(profile.get("name") or slot_payload.get("character_name") or "").strip()
+        trigger_word = str(profile.get("trigger_word") or slot_payload.get("trigger_word") or "").strip()
         meta = {
             "filename": f"{fname_base}.png",
             "crop_filename": f"crop_{fname_base}.png",
@@ -302,6 +308,9 @@ class ZITBiometricCullingGateNode:
             "set_id": set_id,
             "set_name": set_name,
             "seed": seed,
+            "phase_mode": phase_mode,
+            "character_name": character_name,
+            "trigger_word": trigger_word,
             "framing": slot_payload.get("framing", ""),
             "pose": slot_payload.get("pose", ""),
             "expression": slot_payload.get("expression", ""),

@@ -2,7 +2,7 @@
   "id": "e5294d88-f2b2-4b34-a09d-11e3043324a3",
   "revision": 0,
   "last_node_id": 103,
-  "last_link_id": 1006,
+  "last_link_id": 1007,
   "nodes": [
     {
       "id": 1,
@@ -1374,7 +1374,8 @@
           "type": "CHARACTER_PROFILE",
           "slot_index": 0,
           "links": [
-            101
+            101,
+            1007
           ]
         },
         {
@@ -1526,6 +1527,12 @@
             "name": "min_biometric_sim"
           },
           "link": null
+        },
+        {
+          "localized_name": "character_profile",
+          "name": "character_profile",
+          "type": "CHARACTER_PROFILE",
+          "link": 1007
         }
       ],
       "outputs": [
@@ -1947,6 +1954,14 @@
       10,
       4,
       "INT"
+    ],
+    [
+      1007,
+      20,
+      0,
+      23,
+      11,
+      "CHARACTER_PROFILE"
     ]
   ],
   "groups": [

@@ -55,7 +55,7 @@
     "\\bcupid'?s\\s+bow\\b",
     "\\b3[bB](?:/3[cC])?(?:\\s+springy)?(?:\\s+spiral)?(?:\\s+corkscrew)?\\s+(?:curls|ringlets)\\b",
     "\\b(?:violet|electric)[- ]indigo\\s+(?:highlights|strands|streaks)\\b",
-    "\\b(?:an?\\s+)?(?:voluptuous|curvy|athletic|slender|toned|slim|petite|full[- ]figured)?\\s*hourglass(?:\\s+(?:figure|silhouette|physique|body|frame))?\\b",
+    "\\b(?:an?\\s+)?(?:voluptuous|curvy|athletic|slender|toned|slim|petite|full[- ]figured)?\\s*hourglass(?:\\s+(?:figure|physique|body|frame))?\\b(?!\\s+(?:silhouette|pose|poise|posture|curves?|shape|stance|line))",
     "\\b[dD][- ]cup\\s+(?:bust|breasts)\\b",
     "\\b(?:small|medium(?:[- ]sized)?|large|full|firm|perky|ample|round|natural)\\s+(?:teardrop\\s+)?(?:breasts|bust|chest)\\b",
     "\\b(?:long|short|thick|voluminous|airy|curly|wavy|spiraled?|corkscrew|dark|black|jet[- ]black|brown)(?:[,\\s]+(?:and\\s+)?(?:long|short|thick|voluminous|airy|curly|wavy|spiraled?|corkscrew|dark|black|jet[- ]black|brown))*\\s+(?:hair|curls|ringlets)\\b"

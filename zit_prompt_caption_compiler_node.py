@@ -409,17 +409,18 @@ class ZITPromptCaptionCompilerNode:
         # 4. Build Training Caption (.txt for ai-toolkit)
         # CRITICAL DISSOCIATION: Start strictly with trigger_word, followed by VARIABLE features only.
         # Strips all invariant bone structure, eye color, and body measurements so the UNet isolates identity.
-        raw_variable_caption = (
-            f"{slot_payload.get('framing', '')} shot, "
-            f"{slot_payload.get('pose', '')}, "
-            f"{slot_payload.get('expression', '')}, "
-            f"{hair_chunk}, "
-            f"{cosmetic_caption_chunk}, "
-            f"{wardrobe_clean}, "
-            f"{footwear_clean}, "
-            f"{slot_payload.get('scene', '')}, "
-            f"{slot_payload.get('lighting', '')}"
-        )
+        caption_parts = [
+            f"{slot_payload.get('framing', '')} shot".strip(),
+            slot_payload.get("pose", ""),
+            slot_payload.get("expression", ""),
+            hair_chunk,
+            cosmetic_caption_chunk,
+            wardrobe_clean,
+            footwear_clean,
+            slot_payload.get("scene", ""),
+            slot_payload.get("lighting", ""),
+        ]
+        raw_variable_caption = ", ".join(p.strip() for p in caption_parts if p and p.strip())
         
         # Scrub invariant patterns
         scrubbed_variables = self._strip_invariants(raw_variable_caption, character_profile.get("invariant_strip_regex", []))

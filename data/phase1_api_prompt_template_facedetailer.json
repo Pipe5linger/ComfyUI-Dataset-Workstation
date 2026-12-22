@@ -282,6 +282,10 @@
         "4",
         4
       ],
+      "character_profile": [
+        "20",
+        0
+      ],
       "min_biometric_sim": 0.65,
       "save_txt_caption": false
     },

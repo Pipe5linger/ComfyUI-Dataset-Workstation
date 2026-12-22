@@ -52,7 +52,7 @@
     "\\belectric[- ]indigo highlights\\b",
     "\\bneutral[- ]warm olive(?: skin| complexion)?\\b",
     "\\bmediterranean complexion\\b",
-    "\\b(?:an?\\s+)?(?:voluptuous|curvy|athletic|slender|toned|slim|petite|full[- ]figured)?\\s*hourglass(?:\\s+(?:figure|silhouette|physique|body|frame))?\\b",
+    "\\b(?:an?\\s+)?(?:voluptuous|curvy|athletic|slender|toned|slim|petite|full[- ]figured)?\\s*hourglass(?:\\s+(?:figure|physique|body|frame))?\\b(?!\\s+(?:silhouette|pose|poise|posture|curves?|shape|stance|line))",
     "\\b(?:a\\s+)?(?:curvy|voluptuous|athletic|toned)\\s+(?:physique|figure|body|build|frame)\\b",
     "\\b24[- ]inch waist\\b",
     "\\b38[- ]inch hips\\b",

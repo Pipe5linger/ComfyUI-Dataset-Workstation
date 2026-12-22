@@ -13,7 +13,10 @@ try:
 except ModuleNotFoundError:
     folder_paths = None  # graceful fallback for standalone inspection
 
-from .zit_content_packs import get_env_flag, is_adult_pack_enabled
+try:
+    from .zit_content_packs import get_env_flag, is_adult_pack_enabled
+except ImportError:
+    from zit_content_packs import get_env_flag, is_adult_pack_enabled
 
 try:
     from .zit_paths import get_comfy_output_dir

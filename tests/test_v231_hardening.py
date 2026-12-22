@@ -117,6 +117,7 @@ def test_webui_localhost_csrf_and_trusted_host_guard() -> None:
 
 def test_culling_gate_reports_not_checked_without_insightface(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setattr(gate_mod, "HAS_INSIGHTFACE", False)
+    monkeypatch.setattr(gate_mod, "get_comfy_output_dir", lambda: tmp_path)
     anchor_dir = tmp_path / "anchors"
     anchor_dir.mkdir()
     out_dir = tmp_path / "out"
@@ -134,3 +135,76 @@ def test_culling_gate_reports_not_checked_without_insightface(tmp_path: Path, mo
     meta = json.loads(telemetry_json)
     assert bio_sim == -1.0
     assert meta["biometric_status"] == "NOT_CHECKED"
+
+
+def test_culling_gate_records_phase_mode_from_character_profile(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(gate_mod, "get_comfy_output_dir", lambda: tmp_path)
+    gate = gate_mod.ZITBiometricCullingGateNode()
+    dummy_img = torch.rand((1, 128, 128, 3), dtype=torch.float32)
+    profile = {
+        "name": "Amy",
+        "trigger_word": "amy",
+        "phase_mode": "Phase 2/3: Trigger + Reinforce (Locked LoRA Active)",
+    }
+    _img, _status, _pore, _rg, telemetry_json, _bio = gate.evaluate_and_save(
+        image=dummy_img,
+        training_caption_txt="amy, daylight",
+        slot_payload={"slot_id": 0, "slot_in_tier": 1, "round_number": 1, "tier": "T1", "seed": 42},
+        enable_culling_gate=False,
+        custom_output_dir=str(tmp_path / "out"),
+        character_profile=profile,
+    )
+    meta = json.loads(telemetry_json)
+    assert meta["phase_mode"] == "Phase 2/3: Trigger + Reinforce (Locked LoRA Active)"
+    assert meta["character_name"] == "Amy"
+    assert meta["trigger_word"] == "amy"
+
+
+def test_invariant_strip_preserves_pose_hourglass_silhouette() -> None:
+    """The hourglass strip rule must not eat pose vocabulary like 'hourglass silhouette'."""
+    import re
+
+    amy = json.loads((ROOT / "data" / "characters" / "amy.json").read_text(encoding="utf-8"))
+    text = "standing in a confident hourglass silhouette, lean athletic hourglass figure"
+    cleaned = text
+    for pat in amy["invariant_strip_regex"]:
+        cleaned = re.sub(pat, "", cleaned, flags=re.IGNORECASE)
+    assert "hourglass silhouette" in cleaned
+    assert "hourglass figure" not in cleaned
+
+
+def test_training_caption_has_no_double_comma_when_wardrobe_stripped() -> None:
+    from zit_prompt_caption_compiler_node import ZITPromptCaptionCompilerNode
+
+    profile = {
+        "trigger_word": "amy",
+        "phase_mode": "Phase 1: Full Biometric Injection (Foundation)",
+        "invariant_traits": {},
+        "default_bare_cosmetics": {},
+        "variable_cosmetic_palettes": ["bare natural face"],
+        "variable_hair_arrangements": ["loose curls"],
+        "negative_prompt_anchor": "",
+        "invariant_strip_regex": [],
+    }
+    payload = {
+        "tier": "T1",
+        "slot_id": 1,
+        "slot_in_tier": 2,
+        "round_number": 1,
+        "seed": 1,
+        "framing": "close-up",
+        "pose": "head tilted",
+        "expression": "soft smile",
+        "wardrobe": "wool trousers",
+        "footwear": "leather boots",
+        "scene": "quiet studio",
+        "lighting": "soft key light",
+        "is_bare_face": True,
+    }
+    _pos, _neg, caption, _fd, _prefix, _telem = ZITPromptCaptionCompilerNode().compile_prompts(
+        character_profile=profile, slot_payload=payload
+    )
+    assert ", ," not in caption
+    assert ",," not in caption
+    assert "wool trousers" not in caption
+    assert "leather boots" not in caption

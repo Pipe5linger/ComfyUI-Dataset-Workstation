@@ -85,7 +85,7 @@ The workstation separates **generation**, **curation**, and **captioning** into 
 
 ## Curated Flagship Workflows (`workflows/` & `example_workflows/`)
 
-All **10 public GUI workflows** are graph-validated, free of hardcoded local paths, and mirrored into `example_workflows/` so ComfyUI automatically lists them under **Workflow → Browse Templates**:
+All **11 public GUI workflows** are graph-validated, free of hardcoded local paths, and mirrored into `example_workflows/` so ComfyUI automatically lists them under **Workflow → Browse Templates**:
 
 1. `workflows/01_Solo_Minimal.json` — Streamlined 14-node solo inference + FaceDetailer starter canvas (`LoraLoader` bypassed by default for instant first-run safety).
 2. `workflows/02_Solo_HyperStudio.json` — 18-node Phase 2 `3500`-step solo dataset generation & biometric culling canvas (`data/phase2_3500_solo_recipe.json`).
@@ -97,6 +97,7 @@ All **10 public GUI workflows** are graph-validated, free of hardcoded local pat
 8. `workflows/08_LoRA_StressTest_Lab.json` — 24-node interactive Auto-vs-Custom prompt LoRA stress-testing lab with upscale & FaceDetailer.
 9. `workflows/09_Flux_Dataset_Generator.json` — Native **Flux.1** (`DualCLIPLoader` `t5xxl` + `clip_l` + `FluxGuidance` `3.5` + `24`-step `euler`/`simple`) dataset generator.
 10. `workflows/10_SDXL_Illustrious_Dataset_Generator.json` — Native **SDXL / Pony / Illustrious** (`CheckpointLoaderSimple` + `EmptyLatentImage` + `28`-step `dpmpp_2m`/`karras`) dataset generator.
+11. `workflows/11_Chroma_Dataset_Generator.json` — Native **Chroma** (`UnetLoaderGGUF` `Chroma1-HD-Q6_K.gguf` + `CLIPLoader` `t5xxl` `chroma` + `EmptySD3LatentImage` + `30`-step `euler`/`simple`, `FluxGuidance` bypassed for native CFG) dataset generator.
 
 > **Workflow Sync Rule**: Use `python scripts/sync_to_comfy.py` to synchronize workflows with ComfyUI. When cloned directly inside `ComfyUI/custom_nodes/`, `sync_to_comfy.py` automatically skips duplicate node copying, reverse-syncs newer GUI canvas layouts from `<ComfyUI>/user/default/workflows` back into `workflows/`, and mirrors them into `example_workflows/` using true file copies (`shutil.copy2`, zero hardlinks).
 
@@ -134,7 +135,7 @@ Copy-Item .env.example .env   # or: cp .env.example .env
 python run_studio.py
 ```
 
-Restart ComfyUI and open **Workflow → Browse Templates → `ComfyUI-Dataset-Workstation`** to load any of the 10 built-in workflows (`01_Solo_Minimal.json` through `10_SDXL_Illustrious_Dataset_Generator.json`).
+Restart ComfyUI and open **Workflow → Browse Templates → `ComfyUI-Dataset-Workstation`** to load any of the 11 built-in workflows (`01_Solo_Minimal.json` through `11_Chroma_Dataset_Generator.json`).
 
 ### Option B — External Workspace Sync (Windows / Linux)
 
@@ -174,7 +175,7 @@ Want to build a brand-new character LoRA from zero? Follow these 5 steps:
 2. **Open `workflows/04_Dataset_Generator_Phase1.json` in ComfyUI**: Pre-configured out of the box for `Phase 1: Full Biometric Injection (Foundation)`, `Full 65-Pose Master Matrix (1 Round: T1->T5)`, incrementing seed from `0`, and the character-agnostic `data/tier_lora_recipes_phase1_template.json` recipe. Pick your character JSON and queue 65–250 renders.
 3. **Curate & Balance in the Studio (`python run_studio.py`)**: Open `http://127.0.0.1:8886`, load `ZIT_Phase1_Workspace`, Fast Triage with `K`/`L` (Accept) and `X` (Skip), and use the **ComfyUI Deficit Dispatcher** inside the Pipeline drawer to fill any underfilled slots until the balance pill turns green.
 4. **Stage & Auto-Caption**: Enter a target staging folder in the Pipeline drawer and click **Stage & Queue JoyCaption** to copy accepted renders (`shutil.copy2`, zero hardlinks) and generate regex-dissociated `.txt` captions with zero biometric bleed.
-5. **Train & Graduate to Phase 2**: Train your foundation LoRA (e.g., `ai-toolkit` or `kohya_ss`), drop the resulting `.safetensors` into ComfyUI `models/loras/`, and switch to `workflows/02_Solo_HyperStudio.json` or `workflows/01_Solo_Minimal.json`.
+5. **Train & Graduate to Phase 2**: Train your foundation LoRA (e.g., `ai-toolkit` or `kohya_ss` — or the drop-in Colab / RunPod notebooks in [`notebooks/`](notebooks/README.md)), drop the resulting `.safetensors` into ComfyUI `models/loras/`, and switch to `workflows/02_Solo_HyperStudio.json` or `workflows/01_Solo_Minimal.json`.
 
 *(For deeper curation background, see [Zero_to_Hero_ZIT_Curation_Guide.md](docs/Zero_to_Hero_ZIT_Curation_Guide.md) and [WORKFLOW_AND_NODE_GUIDES.md](docs/WORKFLOW_AND_NODE_GUIDES.md).)*
 
@@ -190,6 +191,19 @@ The core dataset engine (`ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `Z
   - **SDXL / Pony / Illustrious**: Swap `EmptySD3LatentImage` for standard `EmptyLatentImage` (4-channel), and set `KSampler` to your usual settings (e.g., `25–35` steps, `CFG 5–7`, `dpmpp_2m` / `euler_a`, `karras`).
 - **LoRAs (`ZITHyperLoRALoader`)**: The bundled recipe JSONs (`data/*.json`) reference Z-Image-Turbo LoRAs, which will not load on SDXL/Flux. Either bypass `ZITHyperLoRALoader` (set `tier_override` to `Bypass (Raw Model)` or remove it) or point the recipe JSONs at LoRAs trained for your target base model.
 - **Prompt Style**: The compiler outputs rich natural-language prompts (ideal for ZIT, Flux, SD3.5, and Lumina2). For Pony / Illustrious, add quality/booru tags into `custom_prompt_suffix`.
+
+---
+
+## Cloud Training Notebooks (`notebooks/`)
+
+Train a captioned dataset on a rented GPU without local CUDA or 12 GB VRAM — two drop-in **ai-toolkit** notebooks:
+
+| Notebook | Provider | Storage root |
+| :--- | :--- | :--- |
+| [colab_lora_training.ipynb](notebooks/colab_lora_training.ipynb) | Google Colab | Google Drive (`MyDrive/Lora_training`) |
+| [runpod_lora_training.ipynb](notebooks/runpod_lora_training.ipynb) | RunPod (JupyterLab) | Pod volume (`/workspace`) |
+
+Both are settings-driven: verify GPU → edit the Settings cell (zip, `RUN_NAME`, `TRIGGER`, hyperparameters) → install ai-toolkit → unzip dataset (1:1 PNG↔TXT pairing enforced) → auto-generated training config → train → review checkpoints. Defaults are the ZIT-proven recipe (`1024 px · 3000 steps · rank 64 · qfloat8`). Full walkthrough: [notebooks/README.md](notebooks/README.md).
 
 ---
 

@@ -11,6 +11,9 @@ Provides:
     safe_base_name(name)   -> str   # reduce a user string to a safe filesystem basename
     confine_to_root(user_path, root, default_name=None) -> Path  # confine to root dir
     is_within(path, root)  -> bool  # containment check
+
+Absolute paths are permitted only when they resolve inside the configured root;
+relative paths are reduced to a safe basename so traversal cannot escape the root.
 """
 
 from __future__ import annotations
@@ -59,9 +62,9 @@ def safe_base_name(name: str) -> str:
 def confine_to_root(user_path: str, root: Path, default_name: str | None = None) -> Path:
     """Confine a user-supplied path to within `root`.
 
-    - Rejects absolute paths.
-    - Strips directory traversal (.., /, \).
-    - Returns root / safe_base_name(user_path).
+    - Absolute paths are accepted only when they resolve inside `root`; otherwise rejected.
+    - Relative paths are reduced to a safe basename (directory traversal stripped).
+    - Returns root / safe_base_name(user_path) for relative input.
     - If user_path is empty and default_name is given, returns root / default_name.
     """
     root = root.resolve()
@@ -69,12 +72,16 @@ def confine_to_root(user_path: str, root: Path, default_name: str | None = None)
         if default_name:
             return root / safe_base_name(default_name)
         raise ValueError("empty path")
-    rel = str(user_path).strip()
-    if Path(rel).is_absolute():
-        raise ValueError("absolute paths not allowed")
-    if ".." in Path(rel).parts:
+    raw = str(user_path).strip()
+    candidate = Path(raw)
+    if candidate.is_absolute():
+        resolved = candidate.resolve()
+        if not _is_within(resolved, root):
+            raise ValueError("path escapes root")
+        return resolved
+    if ".." in candidate.parts:
         raise ValueError("path traversal not allowed")
-    safe = safe_base_name(rel)
+    safe = safe_base_name(raw)
     target = root / safe
     if not _is_within(target, root):
         raise ValueError("path escapes root")

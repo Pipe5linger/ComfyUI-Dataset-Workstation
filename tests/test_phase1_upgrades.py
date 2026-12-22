@@ -100,6 +100,7 @@ def _setup_temp_webui(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(webui, "CONFIG_PATH", cfg_path)
     monkeypatch.setattr(webui, "DB_PATH", db_path)
     monkeypatch.setattr(webui, "DEFAULT_WORKSPACE_DIR", str(ws))
+    monkeypatch.setattr(webui, "COMFY_OUTPUT_ROOT", tmp_path)
     webui.save_config({"workspace_dir": str(ws), "comfy_url": "http://127.0.0.1:8188"})
     webui.init_db()
     undo_manager.reset_undo()

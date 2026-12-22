@@ -26,6 +26,7 @@ def isolated_app(tmp_path, monkeypatch):
     monkeypatch.setattr(webui, "CONFIG_PATH", cfg_path)
     monkeypatch.setattr(webui, "DB_PATH", db_path)
     monkeypatch.setattr(webui, "DEFAULT_WORKSPACE_DIR", str(ws_dir))
+    monkeypatch.setattr(webui, "COMFY_OUTPUT_ROOT", tmp_path)
     webui._RENDERS_CACHE["time"] = 0.0
     webui.init_db()
 
@@ -316,3 +317,58 @@ def test_dedicated_recipes_and_synthesis_pipeline(isolated_app, tmp_path, monkey
     assert [x["filename"] for x in calls[0]["items_middle"]] == ["T1_S01_R04_new.png"]
     assert calls[0]["items_top"] == []
     assert calls[0]["items_bottom"] == []
+
+
+def test_workflow_options_exposes_all_node_dropdowns(isolated_app):
+    client, _ws_dir, _ = isolated_app
+    res = client.get("/api/workflow_options")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["node20"]["character_presets"]
+    assert data["node20"]["phase_modes"]
+    assert data["node5"]["sweep_modes"]
+    assert data["node4"]["tier_overrides"]
+    assert data["node4"]["set_exploration_modes"]
+    assert data["node4"]["anti_burn_limiters"]
+
+
+def test_studio_html_defines_escape_html_and_caption_cancel_button():
+    html = (REPO_ROOT / "tools" / "curation" / "dataset_450_studio.html").read_text(encoding="utf-8")
+    assert "function escapeHtml(" in html
+    assert 'id="btnCancelCaption"' in html
+    assert "panel-collapsed" in html
+
+
+def test_cancel_caption_terminates_running_job(isolated_app, monkeypatch):
+    client, _ws_dir, _ = isolated_app
+    killed = []
+
+    class FakeProc:
+        pid = 4242
+
+    monkeypatch.setattr(webui, "_terminate_process_tree", lambda proc: killed.append(proc))
+    with webui._CAPTION_LOCK:
+        webui._CAPTION_JOB.update({
+            "running": True,
+            "status": "running",
+            "process": FakeProc(),
+            "cancel_requested": False,
+            "logs": [],
+        })
+    try:
+        res = client.post("/api/cancel_caption")
+        assert res.status_code == 200
+        assert res.json()["status"] == "cancelled"
+        assert killed, "cancel_caption must terminate the captioner process"
+        assert webui._CAPTION_JOB["running"] is False
+        assert webui._CAPTION_JOB["status"] == "cancelled"
+        assert webui._CAPTION_JOB["cancel_requested"] is True
+    finally:
+        with webui._CAPTION_LOCK:
+            webui._CAPTION_JOB.update({
+                "running": False,
+                "status": "idle",
+                "process": None,
+                "cancel_requested": False,
+                "logs": [],
+            })
