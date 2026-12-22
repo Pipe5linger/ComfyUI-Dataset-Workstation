@@ -1,4 +1,4 @@
-# ComfyUI Dataset Workstation (v2.3.1)
+# ComfyUI Dataset Workstation (v2.3.8)
 
 [![Release](https://img.shields.io/github/v/release/Pipe5linger/ComfyUI-Dataset-Workstation?color=6366f1&label=Release)](https://github.com/Pipe5linger/ComfyUI-Dataset-Workstation/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
