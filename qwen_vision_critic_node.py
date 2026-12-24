@@ -102,9 +102,9 @@ class QwenVisionCriticNode:
                 system_prompt = (
                     "You are an elite visual quality critic for photorealistic AI diffusion portraits of Vespera Neal. "
                     "Evaluate the generated image strictly against these ground-truth biometric traits:\n"
-                    "- Hair: Voluminous jet-black 3B/3C spiral corkscrew curls with fine electric-indigo highlights.\n"
-                    "- Face: Warm olive skin, sculpted cheekbones, soft-smudged smoky kohl eyeliner, full dark satin lips, tiny beauty mark near upper-left lip corner.\n"
-                    "- Anatomy: Athletic hourglass proportions.\n"
+                    "- Hair: Mid-back-length airy jet-black 3B springy spiral ringlets with sparse subtle deep violet-indigo strands woven lightly through the mid-lengths, no bangs.\n"
+                    "- Face: Fair-to-light warm Mediterranean olive skin with a natural dry satin-matte finish and visible micro-pores, warm naturally full cheekbones, warm light hazel-green almond eyes with golden-amber inner rings and bare natural eyelids, naturally full dusty rose-nude satin lips, tiny faint 1mm beauty mark beside the upper-left lip corner.\n"
+                    "- Anatomy: Voluptuous athletic hourglass proportions.\n"
                     "- Lighting & Exposure: CRITICAL - Heavily penalize any image with crushed black shadows, severe underexposure, or blown-out contrast.\n"
                 )
             elif rubric_mode == "🤚 Hands & Anatomical Precision":

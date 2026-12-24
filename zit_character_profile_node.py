@@ -87,21 +87,21 @@ class ZITCharacterProfileNode:
                 profile_data = {
                     "character_name": "Vespera",
                     "trigger_word": "vespera",
-                    "demographics": {"age": "late 30s", "height": "5'5\"", "heritage": "French-Levantine and Mediterranean"},
+                    "demographics": {"age": "late 30s", "height": "5'5\"", "heritage": "French-Levantine and Southern European Mediterranean"},
                     "invariant_traits": {
-                        "facial_structure": "sculpted French-Levantine facial structure with high cheekbones, subtle cheek hollows, chiseled heart-oval jawline, elegant soft-tapered button nose with delicate narrow bridge",
-                        "eyes": "deep hazel-green almond-shaped eyes with amber-gold flecks, dark limbal rings",
-                        "lips": "full soft naturally contoured satin lips with defined cupid's bow",
-                        "beauty_mark": "tiny 1mm beauty mark beside upper-left lip corner",
-                        "skin": "authentic luminous neutral-warm olive Mediterranean complexion, visible epidermal micro-pores, natural dermal micro-texture, zero plastic CGI smoothing",
-                        "hair_base": "voluminous Mediterranean jet-black glossy spiral ringlets and defined corkscrew curls with fine interwoven electric-indigo highlights without bangs framing face",
-                        "body_measurements": "narrow 24-inch waist with defined vertical navel, wide 38-inch hips with full rounded gluteal contours, toned thighs, natural firm high-set D-cup bust"
+                        "facial_structure": "balanced soft oval-heart face with warm naturally full cheekbones, soft feminine jawline, and a slender straight nose with a gently rounded tip",
+                        "eyes": "warm light hazel-green almond-shaped eyes with golden-amber inner rings, dark limbal rings, natural upper lashline, and full softly arched natural dark espresso eyebrows with visible individual hairs",
+                        "lips": "naturally full, balanced dusty rose-nude satin lips with a soft cupid's bow",
+                        "beauty_mark": "tiny faint 1mm beauty mark beside the upper-left lip corner",
+                        "skin": "fair-to-light warm Mediterranean olive complexion with a natural dry satin-matte finish, visible epidermal micro-pores, subtle natural skin texture, zero bronzer, zero oily glare, zero plastic smoothing",
+                        "hair_base": "mid-back-length airy jet-black 3B springy spiral ringlets cascading naturally with sparse, subtle deep violet-indigo strands woven lightly through the mid-lengths, parted naturally off-center with soft loose curls framing the temples and no bangs",
+                        "body_measurements": "curvy voluptuous hourglass figure, narrow waist with natural vertical navel, wide generous hips, thick plush thighs, full rounded glutes, and full natural teardrop D-cup breasts"
                     },
                     "default_bare_cosmetics": {
                         "eyelids": "bare natural eyelids, untreated dark lashes, zero eyeliner, zero eyeshadow",
-                        "lips": "bare uncolored natural satin lips, natural moisture, no lipstick",
+                        "lips": "bare uncolored dusty rose-nude satin lips, no lipstick",
                         "nails": "clean minimalist buffed sheer natural nails",
-                        "face_finish": "raw un-retouched matte skin finish, zero foundation, zero bronzer, zero highlighter"
+                        "face_finish": "raw un-retouched dry satin-matte skin finish, zero foundation, zero bronzer, zero blush, zero highlighter"
                     },
                     "variable_cosmetic_palettes": [
                         "chic minimalist Parisian daytime styling, soft diffused taupe eyeshadow wash, subtle tightlined upper lashline, neutral rose-nude satin lip",
@@ -109,16 +109,16 @@ class ZITCharacterProfileNode:
                         "after-dark boudoir aesthetic, soft-smudged smoky kohl liner, glossy tinted berry lip, dewy skin highlights"
                     ],
                     "variable_hair_arrangements": [
-                        "voluminous natural 3B/3C spiral corkscrew curls cascading down shoulders and back",
+                        "mid-back-length airy jet-black 3B springy spiral ringlets with sparse subtle deep violet-indigo strands cascading down shoulders and back",
                         "high-piled textured updo with loose spiral corkscrew tendrils framing sculpted cheekbones and neck",
                         "sweeping deep side-parted voluminous curls tumbling over one shoulder"
                     ],
                     "negative_prompt_anchor": "blond hair, blue eyes, pale porcelain skin, freckles, round face, chubby cheeks, double chin, overfilled lips, duck lips, plastic skin, airbrushed, cartoon, 3d render, anime, deformed, blurry, extra limbs, bad hands, mutated fingers, orange skin, bronzer, spray tan, sunburn, jaundiced yellow skin",
                     "invariant_strip_regex": [
-                        "\\bvespera\\b", "\\bhazel[- ]green eyes\\b", "\\bhigh cheekbones\\b",
-                        "\\bbutton nose\\b", "\\bcupid'?s bow\\b", "\\bbeauty mark\\b",
-                        "\\b3[bB]/3[cC](?: spiral)? curls\\b", "\\belectric[- ]indigo highlights\\b",
-                        "\\bneutral[- ]warm olive\\b", "\\bhourglass\\b"
+                        "\\bvespera\\b", "\\bhazel[- ]green eyes\\b", "\\bwarm naturally full cheekbones\\b",
+                        "\\bslender straight nose\\b", "\\bcupid'?s bow\\b", "\\bbeauty mark\\b",
+                        "\\b3B springy spiral ringlets\\b", "\\bdeep violet-indigo strands\\b",
+                        "\\bfair-to-light warm Mediterranean olive\\b", "\\bhourglass\\b"
                     ]
                 }
 

@@ -11,48 +11,53 @@ except ImportError:
 
 DEFAULT_VESPERA_PROMPT_PREFIX = (
     "Amateur raw photography, unretouched, zero makeup, visible skin micro-pores, natural asymmetry. "
-    "vespera woman, curvaceous hourglass figure, wide hips, defined narrow waist, soft feminine curves, voluptuous silhouette, (full voluptuous D-cup bust:1.1), "
-    "a 5'5\" French woman of French-Levantine and Mediterranean heritage. "
-    "Distinctive facial bone structure with full sensual cheeks, a soft youthful heart-oval facial contour, high sculpted cheekbones, and a cute refined soft-tapered button nose with a delicate bridge. "
-    "Deep-set captivating almond-shaped hazel-green eyes with amber-gold flecks and a positive canthal tilt, framed by clean bare natural eyelids and arched dark-natural eyebrows. "
-    "full soft bare natural lips with a defined philtrum and sharp cupid's bow, natural white teeth, and an exact 1mm beauty mark positioned just above the left corner of her upper lip. "
-    "Luminous natural neutral-olive Mediterranean skin with authentic biological micro-pore texture, soft subcutaneous dermal warmth, and a dewy specular sheen. "
-    "Heavy, tousled 3B/3C spiral ringlet curls in jet-black interwoven with vibrant electric indigo highlights, cascading mid-back framing her jaw and collarbones with no bangs. "
-    "Athletic hourglass silhouette with a narrow 24-inch waist, 38-inch flared hips (0.66 waist-to-hip ratio), and thick 30-inch muscular thighs."
+    "vespera woman, voluptuous athletic hourglass figure, wide generous hips, narrow waist, soft feminine curves, voluptuous silhouette, (full natural teardrop D-cup breasts:1.1), "
+    "a 5'5\" French woman of French-Levantine and Southern European Mediterranean heritage. "
+    "Balanced soft oval-heart face with warm naturally full cheekbones, a soft feminine jawline, and a slender straight nose with a gently rounded tip. "
+    "Warm light hazel-green almond-shaped eyes with golden-amber inner rings, dark limbal rings, natural upper lashline, and full softly arched natural dark espresso eyebrows with visible individual hairs, framed by bare natural eyelids and untreated dark lashes. "
+    "Naturally full, balanced dusty rose-nude satin lips with a soft cupid's bow, natural white teeth, and a tiny faint 1mm beauty mark beside the upper-left lip corner. "
+    "Fair-to-light warm Mediterranean olive skin with a natural dry satin-matte finish, visible epidermal micro-pores, subtle natural skin texture, zero bronzer, zero oily glare, and zero plastic smoothing. "
+    "Mid-back-length airy jet-black 3B springy spiral ringlets cascading naturally with sparse, subtle deep violet-indigo strands woven lightly through the mid-lengths, parted naturally off-center with soft loose curls framing the temples and no bangs. "
+    "Curvy voluptuous hourglass figure with a narrow waist and natural vertical navel, wide generous hips, thick plush thighs, full rounded glutes, and full natural teardrop D-cup breasts."
 )
 
 VESPERA_VARIATIONS = [
     (
-        "vespera woman, curvaceous hourglass figure, wide hips, defined narrow waist, soft feminine curves, voluptuous silhouette, (full voluptuous D-cup bust:1.1), "
-        "A hyper-realistic photographic capture of Vespera, a 5'5\" French woman of French-Levantine and Mediterranean descent. "
-        "Full sensual cheeks, a cute refined soft-tapered button nose with delicate bridge, soft heart-oval jawline contour, sculpted cheekbones. "
-        "Deep-set almond hazel-green eyes with amber-gold striations and clean bare natural eyelids. "
-        "soft bare natural lips with defined cupid's bow, 1mm mole above left upper lip corner, radiant olive skin with natural epidermal pores. "
-        "Voluminous 3B/3C jet-black spiral ringlets with electric indigo highlights falling to mid-back, narrow 24-inch waist, flared 38-inch hips, thick 30-inch muscular thighs."
+        "vespera woman, voluptuous athletic hourglass figure, wide generous hips, narrow waist, soft feminine curves, voluptuous silhouette, (full natural teardrop D-cup breasts:1.1), "
+        "A hyper-realistic photographic capture of Vespera, a 5'5\" French woman of French-Levantine and Southern European Mediterranean descent. "
+        "Balanced soft oval-heart face with warm naturally full cheekbones, a soft feminine jawline, and a slender straight nose with a gently rounded tip. "
+        "Warm light hazel-green almond-shaped eyes with golden-amber inner rings, dark limbal rings, natural upper lashline, and full softly arched natural dark espresso eyebrows, framed by bare natural eyelids and untreated dark lashes. "
+        "Naturally full, balanced dusty rose-nude satin lips with a soft cupid's bow, tiny faint 1mm beauty mark beside the upper-left lip corner, fair-to-light warm Mediterranean olive skin with a natural dry satin-matte finish and visible epidermal micro-pores. "
+        "Mid-back-length airy jet-black 3B springy spiral ringlets with sparse subtle deep violet-indigo strands woven lightly through the mid-lengths, parted naturally off-center, no bangs, narrow waist with natural vertical navel, wide generous hips, thick plush thighs, full rounded glutes, full natural teardrop D-cup breasts."
     ),
     (
-        "vespera woman, curvaceous hourglass figure, wide hips, defined narrow waist, soft feminine curves, voluptuous silhouette, (full voluptuous D-cup bust:1.1), "
-        "A 35mm raw cinematic still of Vespera, a 5'5\" French woman with authentic Levantine and Mediterranean facial architecture and Mediterranean olive complexion. "
-        "High sculpted cheekbones with full youthful cheeks, cute refined button-tapered nose, soft jawline contour. "
-        "Almond hazel-green eyes with amber flecks and natural untreated lash line, defined soft bare natural lips with sharp cupid's bow, 1mm beauty mark at left lip corner. "
-        "Authentic natural biological skin texture with dewy specular highlights. Heavy tousled jet-black 3B/3C curls with indigo strands framing face, athletic 0.66 waist-to-hip hourglass proportions."
+        "vespera woman, voluptuous athletic hourglass figure, wide generous hips, narrow waist, soft feminine curves, voluptuous silhouette, (full natural teardrop D-cup breasts:1.1), "
+        "A 35mm raw cinematic still of Vespera, a 5'5\" French woman with authentic Levantine and Southern European Mediterranean facial architecture and fair-to-light warm Mediterranean olive complexion. "
+        "Balanced soft oval-heart face with warm naturally full cheekbones, soft feminine jawline, slender straight nose with a gently rounded tip. "
+        "Warm light hazel-green almond-shaped eyes with golden-amber inner rings, dark limbal rings, natural upper lashline, full softly arched natural dark espresso eyebrows, bare natural eyelids, untreated dark lashes. "
+        "Naturally full, balanced dusty rose-nude satin lips with a soft cupid's bow, tiny faint 1mm beauty mark beside the upper-left lip corner. "
+        "Natural dry satin-matte skin finish with visible epidermal micro-pores, subtle natural skin texture, zero bronzer, zero oily glare, zero plastic smoothing. "
+        "Mid-back-length airy jet-black 3B springy spiral ringlets with sparse subtle deep violet-indigo strands woven lightly through the mid-lengths, parted naturally off-center, no bangs, narrow waist with natural vertical navel, wide generous hips, thick plush thighs, full rounded glutes, full natural teardrop D-cup breasts."
     ),
     (
-        "vespera woman, curvaceous hourglass figure, wide hips, defined narrow waist, soft feminine curves, voluptuous silhouette, (full voluptuous D-cup bust:1.1), "
-        "An editorial high-fashion photographic capture of Vespera, a 5'5\" French woman with distinctive Levantine and Mediterranean bone structure. "
-        "High sculpted cheekbones, cute refined button-tapered nose, full sensual cheeks, deep-set hazel-green eyes with positive canthal tilt and winged liner. "
-        "full soft bare natural lips, 1mm upper left beauty mark, luminous olive skin with subsurface dermal warmth and micro-perspiration sheen. "
-        "Dense springy jet-black 3B/3C spiral curls with electric indigo highlights cascading past shoulders, narrow 24-inch waist and thick 30-inch muscular thighs."
+        "vespera woman, voluptuous athletic hourglass figure, wide generous hips, narrow waist, soft feminine curves, voluptuous silhouette, (full natural teardrop D-cup breasts:1.1), "
+        "An editorial high-fashion photographic capture of Vespera, a 5'5\" French woman with distinctive Levantine and Southern European Mediterranean facial structure. "
+        "Balanced soft oval-heart face with warm naturally full cheekbones, soft feminine jawline, slender straight nose with a gently rounded tip. "
+        "Warm light hazel-green almond-shaped eyes with golden-amber inner rings, dark limbal rings, natural upper lashline, full softly arched natural dark espresso eyebrows, bare natural eyelids, untreated dark lashes. "
+        "Naturally full, balanced dusty rose-nude satin lips with a soft cupid's bow, tiny faint 1mm beauty mark beside the upper-left lip corner. "
+        "Fair-to-light warm Mediterranean olive skin with a natural dry satin-matte finish, visible epidermal micro-pores, subtle natural skin texture, zero bronzer, zero oily glare, zero plastic smoothing. "
+        "Mid-back-length airy jet-black 3B springy spiral ringlets with sparse subtle deep violet-indigo strands woven lightly through the mid-lengths, parted naturally off-center, no bangs, narrow waist with natural vertical navel, wide generous hips, thick plush thighs, full rounded glutes, full natural teardrop D-cup breasts."
     )
 ]
 
 # Dedicated micro-prompt blueprint for FaceDetailer
 VESPERA_FACE_MICROPACK = (
-    "realskin, high-fidelity macro 8k photographic portrait of Vespera, authentic Levantine and Mediterranean facial structure, "
-    "cute refined soft-tapered button nose with delicate bridge, full sensual cheeks and soft youthful jaw contour, high cheekbones, deep-set almond hazel-green eyes with amber-gold flecks, "
-    "clean bare natural eyelids, defined soft bare natural lips with cupid's bow, 1mm beauty mark near left corner of upper lip, "
-    "natural clean white teeth, authentic epidermal skin pores, subsurface dermal scattering, "
-    "3B/3C jet-black and electric indigo curls framing face and jawline"
+    "realskin, high-fidelity macro 8k photographic portrait of Vespera, authentic Levantine and Southern European Mediterranean facial structure, "
+    "balanced soft oval-heart face with warm naturally full cheekbones, soft feminine jawline, slender straight nose with a gently rounded tip, "
+    "warm light hazel-green almond-shaped eyes with golden-amber inner rings, dark limbal rings, natural upper lashline, full softly arched natural dark espresso eyebrows, "
+    "bare natural eyelids, untreated dark lashes, naturally full balanced dusty rose-nude satin lips with a soft cupid's bow, tiny faint 1mm beauty mark beside the upper-left lip corner, "
+    "natural white teeth, fair-to-light warm Mediterranean olive skin with a natural dry satin-matte finish, visible epidermal micro-pores, subtle natural skin texture, "
+    "mid-back-length airy jet-black 3B springy spiral ringlets with sparse subtle deep violet-indigo strands woven lightly through the mid-lengths, no bangs"
 )
 
 HAIR_CONFLICTS = [
@@ -152,7 +157,7 @@ SENSORY_WEATHERING_MODIFIERS = [
 ]
 
 HAIR_STATES = [
-    f"{style} 3B/3C spiral curls in jet-black with {highlight} highlights {placement}, {sensory}"
+    f"{style} mid-back-length airy jet-black 3B springy spiral ringlets with {highlight} {placement}, {sensory}"
     for style in [
         "voluminous bedhead with messy, untamed", "damp, glistening post-shower", "a messy high bun with loose, curly tendrils and",
         "tousled, pillow-disheveled", "wind-swept dynamic", "intimately side-swept over one shoulder with",
@@ -163,7 +168,7 @@ HAIR_STATES = [
         "dense, springy athletic", "rich cascading heavyweight", "sculpted high-fashion runway",
         "soft, touchable air-dried", "lush and deeply coiled", "asymmetrical swept", "regal halo-framed"
     ]
-    for highlight in ["electric indigo", "subtle electric-indigo", "fine electric-indigo reflex", "luminous electric-indigo accents", "electric-indigo highlights"]
+    for highlight in ["sparse subtle deep violet-indigo strands"]
     for placement in [
         "tumbling loosely over one eye and bare shoulders",
         "clinging to her neck and collarbone with subtle wet shine",
@@ -569,8 +574,8 @@ LORA_TIER4_SPATIAL = [
         "physics": "realskin, dynamic motion physics, crisp ringlet inertia, and authentic spatial depth"
     }
     for i, (name, pose_desc, expr_d, attire_d, env_d, rig_k) in enumerate([
-        ("Dynamic Walking Forward", "Walking confidently forward in mid-stride, 3B/3C indigo curls swaying with dynamic inertia, complete footwear and feet visible from head to toe", "a calm dominant analytical focus looking forward past the camera", "Wearing a tailored charcoal wool trench coat open over black silk camisole and trousers with leather boots", "standing on the wet cobblestones of a Montmartre alleyway at 2 AM with glistening reflections", "Denis Villeneuve (Alexa 65 Anamorphic 50mm)"),
-        ("Back View Ringlet Volume", "Viewed directly from behind, head turned slightly away, voluminous 3B/3C spiral ringlets cascading down spine to mid-back with electric indigo highlights", "subtle side profile silhouette visible glancing away from camera", "backless black silk gown exposing bare sculpted spine and shoulder blades", "on an intimate wrought-iron balcony overlooking rainy zinc rooftops of Paris", "Roger Deakins (Arri LF 32mm Tungsten)"),
+        ("Dynamic Walking Forward", "Walking confidently forward in mid-stride, mid-back-length airy jet-black 3B springy spiral ringlets with sparse subtle deep violet-indigo strands swaying with dynamic inertia, complete footwear and feet visible from head to toe", "a calm dominant analytical focus looking forward past the camera", "Wearing a tailored charcoal wool trench coat open over black silk camisole and trousers with leather boots", "standing on the wet cobblestones of a Montmartre alleyway at 2 AM with glistening reflections", "Denis Villeneuve (Alexa 65 Anamorphic 50mm)"),
+        ("Back View Ringlet Volume", "Viewed directly from behind, head turned slightly away, mid-back-length airy jet-black 3B springy spiral ringlets with sparse subtle deep violet-indigo strands cascading down spine to mid-back", "subtle side profile silhouette visible glancing away from camera", "backless black silk gown exposing bare sculpted spine and shoulder blades", "on an intimate wrought-iron balcony overlooking rainy zinc rooftops of Paris", "Roger Deakins (Arri LF 32mm Tungsten)"),
         ("Walk Away Look Back", "Body oriented away while walking, head sharply turned back looking directly over bare shoulder, showing back curvature and facial connection", "a playful sidelong glance over shoulder with clean bare natural eyelids", "tight black ribbed knit midi dress with deep open back and ankle boots", "under the wrought-iron arches of a secluded Parisian passage covered gallery", "Wong Kar-Wai (Cooke 40mm f/1.4 Neon)"),
         ("Dynamic Feline Crouch", "Crouching low to the floor in powerful athletic stance, weight on balls of feet, one hand touching ground, knees apart framing athletic thighs", "an intense predatory direct stare with dilated hazel-green pupils", "fitted black matte technical bodysuit with mesh side panels and combat boots", "inside a moody high-tech cybernetic sanctuary with dark brushed aluminum panels and floor mist", "Michael Mann (Sony CineAlta 28mm Blue Ambient)"),
         ("Bird's Eye Overhead", "From high camera angle directly above, reclining on round velvet daybed with arms extended, chin lifted looking straight up into overhead lens", "an intense mesmerizing gaze directed straight up into the camera", "emerald silk slip dress draped across daybed cushions with bare arms and legs", "in an antique French rococo salon with gilded plaster moldings and crystal chandeliers", "Quentin Tarantino (Ultra Speed 40mm Punchy)"),

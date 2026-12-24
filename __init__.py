@@ -66,7 +66,7 @@ except Exception as e:
 try:
     from .zit_prompt_override_switch_node import ZITPromptOverrideSwitchNode, ZITManualPromptBypassNode
     NODE_CLASS_MAPPINGS["ZITPromptOverrideSwitchNode"] = ZITPromptOverrideSwitchNode
-    NODE_DISPLAY_NAME_MAPPINGS["ZITPromptOverrideSwitchNode"] = "🔀 3b. Prompt Override Switch (Auto vs Custom)"
+    NODE_DISPLAY_NAME_MAPPINGS["ZITPromptOverrideSwitchNode"] = "🔀 3b. Prompt Override Switch (Auto / Custom / ZIT Prompt Generator)"
     NODE_CLASS_MAPPINGS["ZITManualPromptBypassNode"] = ZITManualPromptBypassNode
     NODE_DISPLAY_NAME_MAPPINGS["ZITManualPromptBypassNode"] = "✍️ Manual Positive Prompt & Bypass Switch"
 except Exception as e:

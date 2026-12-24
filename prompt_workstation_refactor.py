@@ -85,17 +85,17 @@ class RefactoredPromptWorkstation:
         "thoughtful captivating upward gaze with raised arched sable brow and relaxed lips",
         "radiant magnetic smile with parted lips revealing clean ivory teeth, eyes crinkling with genuine warmth",
         "dominant sultry half-lidded gaze looking down into camera with a subtle knowing smirk",
-        "enigmatic heavy-lidded bedroom gaze with soft-smudged smoky eyeliner and parted lips",
+        "enigmatic heavy-lidded bedroom gaze with bare natural eyelids and parted lips",
         "serene composed expression with closed satin lips and steady gaze",
         "sharp witty spark in hazel eyes with an amused confident micro-smirk",
         "wicked razor-sharp sarcastic micro-smirk with arched dark sable brow and amused hazel eyes",
         "breathless sensual expression with parted lips and dilated hazel pupils",
-        "an intense direct gaze with soft-smudged smoky eyeliner and subtle half-smile"
+        "an intense direct gaze with bare natural eyelids and subtle half-smile"
     ]
 
 
     DEFAULT_SUBJECT_CORE = (
-        "Vespera, an alluring woman of French-Levantine and Mediterranean heritage with a voluptuous hourglass figure, a narrow 24-inch waist, wide 38-inch hips, thick toned 30-inch thighs, and a natural firm high-set D-cup bust. She has a sculpted facial structure with high cheekbones, subtle cheek hollows, a chiseled heart-oval jawline, and a soft-tapered button nose. Her captivating deep hazel-green almond-shaped eyes have amber-gold flecks, framed by full soft naturally contoured satin lips with a defined cupid's bow and a tiny 1mm beauty mark beside the upper-left lip corner. Her voluminous jet-black 3B/3C spiral corkscrew curls feature fine interwoven electric-indigo highlights cascading naturally without bangs. Her authentic neutral-olive Mediterranean complexion exhibits natural dermal micro-pores and subtle subcutaneous warmth."
+        "Vespera, an alluring woman of French-Levantine and Southern European Mediterranean heritage with a voluptuous athletic hourglass figure, a narrow waist with natural vertical navel, wide generous hips, thick plush thighs, full rounded glutes, and full natural teardrop D-cup breasts. She has a balanced soft oval-heart face with warm naturally full cheekbones, a soft feminine jawline, and a slender straight nose with a gently rounded tip. Her warm light hazel-green almond-shaped eyes have golden-amber inner rings, dark limbal rings, natural upper lashline, and full softly arched natural dark espresso eyebrows with visible individual hairs, framed by bare natural eyelids and untreated dark lashes. She has naturally full, balanced dusty rose-nude satin lips with a soft cupid's bow and a tiny faint 1mm beauty mark beside the upper-left lip corner. Her mid-back-length airy jet-black 3B springy spiral ringlets cascade naturally with sparse, subtle deep violet-indigo strands woven lightly through the mid-lengths, parted naturally off-center with soft loose curls framing the temples and no bangs. Her fair-to-light warm Mediterranean olive complexion has a natural dry satin-matte finish, visible epidermal micro-pores, subtle natural skin texture, zero bronzer, zero oily glare, and zero plastic smoothing."
     )
 
     DEFAULT_CUSTOM_PROMPT = (
@@ -107,10 +107,12 @@ class RefactoredPromptWorkstation:
     )
 
     DEFAULT_FACE_DETAILER = (
-        "hyper-detailed 8k photograph of Vespera, deep-set almond hazel-green eyes with glowing amber-gold striations, "
-        "positive canthal tilt, delicate lash shadow, high sculpted cheekbones, "
-        "cute refined soft-tapered button nose with delicate bridge, sculpted cheekbones with subtle hollows and chiseled jawline, "
-        "full lips with defined cupid's bow, natural epidermal micro-pores, raw unedited skin texture, authentic biological dermal warmth, pristine eye focus"
+        "hyper-detailed 8k photograph of Vespera, warm light hazel-green almond-shaped eyes with golden-amber inner rings, "
+        "dark limbal rings, natural upper lashline, full softly arched natural dark espresso eyebrows with visible individual hairs, "
+        "bare natural eyelids, untreated dark lashes, warm naturally full cheekbones, soft feminine jawline, "
+        "slender straight nose with a gently rounded tip, naturally full balanced dusty rose-nude satin lips with a soft cupid's bow, "
+        "tiny faint 1mm beauty mark beside the upper-left lip corner, fair-to-light warm Mediterranean olive skin with a natural dry satin-matte finish, "
+        "visible epidermal micro-pores, subtle natural skin texture, zero bronzer, zero oily glare, zero plastic smoothing, pristine eye focus"
     )
 
     DEFAULT_AMY_SUBJECT_CORE = (
@@ -1494,12 +1496,12 @@ class RefactoredPromptWorkstation:
         active_core = subject_core.strip() if subject_core else ""
         if active_core:
             if is_natural_eye or "no makeup" in eye_makeup_override.lower() or "bare" in eye_makeup_override.lower():
-                active_core = re.sub(r'soft-smudged smoky eyeliner,?\s*', '', active_core, flags=re.IGNORECASE)
-                active_core = re.sub(r'soft-smudged smoky eyeliner shadow eyeshadow with diffused winged edges,?\s*', '', active_core, flags=re.IGNORECASE)
+                active_core = re.sub(r'bare natural eyelids,?\s*', '', active_core, flags=re.IGNORECASE)
+                active_core = re.sub(r'untreated dark lashes,?\s*', '', active_core, flags=re.IGNORECASE)
             active_core = re.sub(r'knowing sensual smirk revealing ivory teeth,?\s*', '', active_core, flags=re.IGNORECASE)
-            active_core = re.sub(r'subtle knowing asymmetrical half-smirk,?\s*(clean ivory teeth slightly visible,?)?\s*', '', active_core, flags=re.IGNORECASE)
+            active_core = re.sub(r'subtle natural asymmetrical micro-smirk,?\s*(clean ivory teeth slightly visible,?)?\s*', '', active_core, flags=re.IGNORECASE)
             active_core = re.sub(r'with\s+(dewy\s+|delicate\s+)?specular\s+highlights\s+(on|along|across)\s+cheekbones\s+and\s+collarbones,?\s*', 'with refined natural micro-texture and subtle subcutaneous warmth, ', active_core, flags=re.IGNORECASE)
-            active_core = re.sub(r'retaining\s+photorealistic\s+micro-pores,\s*skin\s+texture,\s*and\s+golden\s+undertones', 'with refined natural skin texture and delicate subcutaneous warmth', active_core, flags=re.IGNORECASE)
+            active_core = re.sub(r'fair-to-light warm Mediterranean olive skin with a natural dry satin-matte finish, visible epidermal micro-pores, subtle natural skin texture, zero bronzer, zero oily glare, and zero plastic smoothing', 'fair-to-light warm Mediterranean olive skin with a natural dry satin-matte finish and visible micro-pores', active_core, flags=re.IGNORECASE)
             active_core = re.sub(r'\bplump\s+soft\b', 'full soft', active_core, flags=re.IGNORECASE)
             active_core = re.sub(r'\s+', ' ', active_core).strip(', ')
 
@@ -1534,7 +1536,7 @@ class RefactoredPromptWorkstation:
                     flags=re.IGNORECASE
                 )
                 active_core = re.sub(
-                    r'\b(full\s+perfectly\s+rounded\s+gluteal\s+contours|gluteal\s+contours|toned\s+thighs|natural\s+firm\s+high-set\s+D-cup\s+bust|D-cup\s+bust|vertical\s+navel)\b',
+                    r'\b(full\s+perfectly\s+rounded\s+gluteal\s+contours|gluteal\s+contours|toned\s+thighs|natural\s+firm\s+high-set\s+D-cup\s+bust|D-cup\s+bust|vertical\s+navel|full\s+natural\s+teardrop\s+D-cup\s+breasts|teardrop\s+D-cup\s+breasts|thick\s+plush\s+thighs|full\s+rounded\s+glutes|wide\s+generous\s+hips)\b',
                     '',
                     active_core,
                     flags=re.IGNORECASE
