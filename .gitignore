@@ -109,6 +109,9 @@ data/test_workspace/
 *.pid
 
 # Local-Only Legacy & Personal Workflows (8 flagship workflows stay tracked)
+workflows/01_Vespera_*.json
+workflows/02_Vespera_*.json
+workflows/03_Vespera_*.json
 workflows/Amy_*.json
 workflows/Dataset_pipeline_*.json
 workflows/Master_Perfection_*.json

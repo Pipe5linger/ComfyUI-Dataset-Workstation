@@ -85,21 +85,18 @@ The workstation separates **generation**, **curation**, and **captioning** into 
 
 ## Curated Flagship Workflows (`workflows/` & `example_workflows/`)
 
-All **11 public GUI workflows** are graph-validated, free of hardcoded local paths, and mirrored into `example_workflows/` so ComfyUI automatically lists them under **Workflow → Browse Templates**:
+All **8 public GUI workflows** are graph-validated, free of hardcoded local paths, and mirrored into `example_workflows/` so ComfyUI automatically lists them under **Workflow → Browse Templates**:
 
-1. `workflows/01_Solo_Minimal.json` — Streamlined 14-node solo inference + FaceDetailer starter canvas (`LoraLoader` bypassed by default for instant first-run safety).
-2. `workflows/02_Solo_HyperStudio.json` — 18-node Phase 2 `3500`-step solo dataset generation & biometric culling canvas (`data/phase2_3500_solo_recipe.json`).
-3. `workflows/03_Solo_CosplayPro.json` — 26-node Phase 2 `3500`-step solo Cosplay Studio with upscale & FaceDetailer (`data/phase2_3500_cosplay_recipe.json`).
-4. `workflows/04_Dataset_Generator_Phase1.json` — 18-node primary Phase 1 dataset generation & culling canvas (SFW & raw-model safe out of the box).
-5. `workflows/05_Dataset_Template_Blank.json` — 15-node portable Phase 1 template canvas with `ZITManualPromptBypassNode`.
-6. `workflows/06_CosplayPro_Upscale_FaceDetailer.json` — 25-node 9-universe Cosplay Studio with upscale & FaceDetailer (`data/cosplay_lora_recipes.json`).
-7. `workflows/07_Master_Phase_Canvas.json` — 16-node master legacy-compatible phase canvas with `OllamaCoherentPromptNode` and `ExecutionWatchdogNode`.
-8. `workflows/08_LoRA_StressTest_Lab.json` — 24-node interactive Auto-vs-Custom prompt LoRA stress-testing lab with upscale & FaceDetailer.
-9. `workflows/09_Flux_Dataset_Generator.json` — Native **Flux.1** (`DualCLIPLoader` `t5xxl` + `clip_l` + `FluxGuidance` `3.5` + `24`-step `euler`/`simple`) dataset generator.
-10. `workflows/10_SDXL_Illustrious_Dataset_Generator.json` — Native **SDXL / Pony / Illustrious** (`CheckpointLoaderSimple` + `EmptyLatentImage` + `28`-step `dpmpp_2m`/`karras`) dataset generator.
-11. `workflows/11_Chroma_Dataset_Generator.json` — Native **Chroma** (`UnetLoaderGGUF` `Chroma1-HD-Q6_K.gguf` + `CLIPLoader` `t5xxl` `chroma` + `EmptySD3LatentImage` + `30`-step `euler`/`simple`, `FluxGuidance` bypassed for native CFG) dataset generator.
+1. `workflows/01_Minimal_Quickstart.json` — Streamlined 16-node ZIT quickstart canvas (`896×1152`, `LoraLoader` and `FaceDetailer` bypassed by default with 1-click `rgthree` Fast Groups Bypasser toggle).
+2. `workflows/02_Creative_Studio_ZIT.json` — 26-node unified ZIT Creative Studio with `ZITMatrixSequencerNode` (`🎲 Prompt Generator`, `🎰 Vault Roulette`, 9-universe Cosplay, 65-Pose Matrix), `ZITPromptOverrideSwitchNode` (Ollama Studio + starter vault), `ZITHyperLoRALoader`, and 1-click `rgthree` toggles for **FaceDetailer** and **Upscaler** (both OFF by default for fast base passes).
+3. `workflows/03_Dataset_Generator_ZIT.json` — 18-node ZIT Phase 1/2 dataset generation & biometric culling canvas (SFW & raw-model safe out of the box).
+4. `workflows/04_Dataset_Template_Blank.json` — 15-node portable Phase 1 template canvas with `ZITManualPromptBypassNode`.
+5. `workflows/05_LoRA_StressTest_Lab.json` — 25-node interactive Auto-vs-Custom prompt LoRA stress-testing lab with 1-click `rgthree` toggles for **FaceDetailer** and **Upscaler**.
+6. `workflows/06_Dataset_Generator_Flux.json` — Native **Flux.1** (`DualCLIPLoader` `t5xxl` + `clip_l` + `FluxGuidance` `3.5` + `24`-step `euler`/`simple`) dataset generator.
+7. `workflows/07_Dataset_Generator_SDXL_Illustrious.json` — Native **SDXL / Pony / Illustrious** (`CheckpointLoaderSimple` + `EmptyLatentImage` + `28`-step `dpmpp_2m`/`karras`) dataset generator.
+8. `workflows/08_Dataset_Generator_Chroma.json` — Native **Chroma** (`UnetLoaderGGUF` `Chroma1-HD-Q6_K.gguf` + `CLIPLoader` `t5xxl` `chroma` + `EmptySD3LatentImage` + `30`-step `euler`/`simple`, `FluxGuidance` bypassed for native CFG) dataset generator.
 
-> **Workflow Sync Rule**: Use `python scripts/sync_to_comfy.py` to synchronize workflows with ComfyUI. When cloned directly inside `ComfyUI/custom_nodes/`, `sync_to_comfy.py` automatically skips duplicate node copying, reverse-syncs newer GUI canvas layouts from `<ComfyUI>/user/default/workflows` back into `workflows/`, and mirrors them into `example_workflows/` using true file copies (`shutil.copy2`, zero hardlinks).
+> **Workflow Sync Rule**: Use `python scripts/sync_to_comfy.py` to synchronize public workflows into `<ComfyUI>/user/default/workflows/public_templates/` (keeping your top-level personal ComfyUI menu clean). `sync_to_comfy.py` reverse-syncs newer GUI canvas layouts back into `workflows/` and mirrors them into `example_workflows/` using true file copies (`shutil.copy2`, zero hardlinks).
 
 ---
 
@@ -135,7 +132,7 @@ Copy-Item .env.example .env   # or: cp .env.example .env
 python run_studio.py
 ```
 
-Restart ComfyUI and open **Workflow → Browse Templates → `ComfyUI-Dataset-Workstation`** to load any of the 11 built-in workflows (`01_Solo_Minimal.json` through `11_Chroma_Dataset_Generator.json`).
+Restart ComfyUI and open **Workflow → Browse Templates → `ComfyUI-Dataset-Workstation`** to load any of the 8 built-in flagship workflows (`01_Minimal_Quickstart.json` through `08_Dataset_Generator_Chroma.json`).
 
 ### Option B — External Workspace Sync (Windows / Linux)
 
@@ -172,10 +169,10 @@ The core 8 workstation nodes and `02`/`04`/`09`/`10` work standalone. Some optio
 Want to build a brand-new character LoRA from zero? Follow these 5 steps:
 
 1. **Create Your Character Profile**: Copy `data/characters/character_template.json` to `data/characters/<your_character>.json` and update `trigger_word`, `invariant_traits`, and `invariant_strip_regex` (or paste your description directly into `custom_biometric_override` on `ZITCharacterProfileNode`).
-2. **Open `workflows/04_Dataset_Generator_Phase1.json` in ComfyUI**: Pre-configured out of the box for `Phase 1: Full Biometric Injection (Foundation)`, `Full 65-Pose Master Matrix (1 Round: T1->T5)`, incrementing seed from `0`, and the character-agnostic `data/tier_lora_recipes_phase1_template.json` recipe. Pick your character JSON and queue 65–250 renders.
+2. **Open `workflows/03_Dataset_Generator_ZIT.json` in ComfyUI**: Pre-configured out of the box for `Phase 1: Full Biometric Injection (Foundation)`, `Full 65-Pose Master Matrix (1 Round: T1->T5)`, incrementing seed from `0`, and the character-agnostic `data/tier_lora_recipes_phase1_template.json` recipe. Pick your character JSON and queue 65–250 renders.
 3. **Curate & Balance in the Studio (`python run_studio.py`)**: Open `http://127.0.0.1:8886`, load `ZIT_Phase1_Workspace`, Fast Triage with `K`/`L` (Accept) and `X` (Skip), and use the **ComfyUI Deficit Dispatcher** inside the Pipeline drawer to fill any underfilled slots until the balance pill turns green.
 4. **Stage & Auto-Caption**: Enter a target staging folder in the Pipeline drawer and click **Stage & Queue JoyCaption** to copy accepted renders (`shutil.copy2`, zero hardlinks) and generate regex-dissociated `.txt` captions with zero biometric bleed.
-5. **Train & Graduate to Phase 2**: Train your foundation LoRA (e.g., `ai-toolkit` or `kohya_ss` — or the drop-in Colab / RunPod notebooks in [`notebooks/`](notebooks/README.md)), drop the resulting `.safetensors` into ComfyUI `models/loras/`, and switch to `workflows/02_Solo_HyperStudio.json` or `workflows/01_Solo_Minimal.json`.
+5. **Train & Graduate to Phase 2**: Train your foundation LoRA (e.g., `ai-toolkit` or `kohya_ss` — or the drop-in Colab / RunPod notebooks in [`notebooks/`](notebooks/README.md)), drop the resulting `.safetensors` into ComfyUI `models/loras/`, and switch to `workflows/02_Creative_Studio_ZIT.json` or `workflows/01_Minimal_Quickstart.json`.
 
 *(For deeper curation background, see [Zero_to_Hero_ZIT_Curation_Guide.md](docs/Zero_to_Hero_ZIT_Curation_Guide.md) and [WORKFLOW_AND_NODE_GUIDES.md](docs/WORKFLOW_AND_NODE_GUIDES.md).)*
 

@@ -1,193 +1,51 @@
 {
-  "id": "e5294d88-f2b2-4b34-a09d-11e3043324a3",
+  "id": "c0sdx110-da7a-45e7-9010-sdx100000010",
   "revision": 0,
   "last_node_id": 103,
   "last_link_id": 1006,
   "nodes": [
     {
       "id": 1,
-      "type": "UNETLoader",
+      "type": "CheckpointLoaderSimple",
       "pos": [
-        -360,
-        130
+        -350,
+        110
       ],
       "size": [
-        230,
-        40
+        340,
+        100
       ],
-      "flags": {
-        "collapsed": true,
-        "pinned": true
-      },
+      "flags": {},
       "order": 0,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "unet_name",
-          "name": "unet_name",
+          "name": "ckpt_name",
           "type": "COMBO",
           "widget": {
-            "name": "unet_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "weight_dtype",
-          "name": "weight_dtype",
-          "type": "COMBO",
-          "widget": {
-            "name": "weight_dtype"
+            "name": "ckpt_name"
           },
           "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "MODEL",
           "name": "MODEL",
           "type": "MODEL",
-          "slot_index": 0,
           "links": [
             1
           ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.31.0",
-        "Node name for S&R": "UNETLoader",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        "z_image_turbo_bf16.safetensors",
-        "default"
-      ],
-      "widgets_values_named": {
-        "unet_name": "z_image_turbo_bf16.safetensors",
-        "weight_dtype": "default"
-      },
-      "color": "rgba(0,0,0,.8)",
-      "bgcolor": "rgba(24,24,27,.9)"
-    },
-    {
-      "id": 2,
-      "type": "CLIPLoader",
-      "pos": [
-        -130,
-        130
-      ],
-      "size": [
-        230,
-        40
-      ],
-      "flags": {
-        "collapsed": true,
-        "pinned": true
-      },
-      "order": 1,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "clip_name",
-          "name": "clip_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "clip_name"
-          },
-          "link": null
         },
         {
-          "localized_name": "type",
-          "name": "type",
-          "type": "COMBO",
-          "widget": {
-            "name": "type"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "device",
-          "name": "device",
-          "shape": 7,
-          "type": "COMBO",
-          "widget": {
-            "name": "device"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "CLIP",
           "name": "CLIP",
           "type": "CLIP",
-          "slot_index": 0,
           "links": [
             2
           ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.31.0",
-        "Node name for S&R": "CLIPLoader",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        "qwen_3_4b_fp8_mixed.safetensors",
-        "lumina2",
-        "default"
-      ],
-      "widgets_values_named": {
-        "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
-        "type": "lumina2",
-        "device": "default"
-      },
-      "color": "rgba(0,0,0,.8)",
-      "bgcolor": "rgba(24,24,27,.9)"
-    },
-    {
-      "id": 3,
-      "type": "VAELoader",
-      "pos": [
-        560,
-        130
-      ],
-      "size": [
-        230,
-        40
-      ],
-      "flags": {
-        "collapsed": true,
-        "pinned": true
-      },
-      "order": 2,
-      "mode": 0,
-      "inputs": [
+        },
         {
-          "localized_name": "vae_name",
-          "name": "vae_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "vae_name"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "VAE",
           "name": "VAE",
           "type": "VAE",
-          "slot_index": 0,
           "links": [
             3
           ]
@@ -195,22 +53,11 @@
       ],
       "properties": {
         "cnr_id": "comfy-core",
-        "ver": "0.31.0",
-        "Node name for S&R": "VAELoader",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
+        "Node name for S&R": "CheckpointLoaderSimple"
       },
       "widgets_values": [
-        "ae.safetensors"
-      ],
-      "widgets_values_named": {
-        "vae_name": "ae.safetensors"
-      },
-      "color": "rgba(0,0,0,.8)",
-      "bgcolor": "rgba(24,24,27,.9)"
+        "sd_xl_base_1.0.safetensors"
+      ]
     },
     {
       "id": 90,
@@ -929,7 +776,7 @@
     },
     {
       "id": 9,
-      "type": "EmptySD3LatentImage",
+      "type": "EmptyLatentImage",
       "pos": [
         100,
         130
@@ -987,7 +834,7 @@
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.31.0",
-        "Node name for S&R": "EmptySD3LatentImage",
+        "Node name for S&R": "EmptyLatentImage",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "7.8",
@@ -1130,11 +977,11 @@
       "widgets_values": [
         0,
         "increment",
-        8,
-        1,
-        "euler",
-        "FlowMatchEulerDiscreteScheduler",
-        1
+        28,
+        6.0,
+        "dpmpp_2m",
+        "karras",
+        1.0
       ],
       "widgets_values_named": {
         "seed": 0,
@@ -1413,7 +1260,7 @@
         }
       },
       "widgets_values": [
-        "Vespera",
+        "character_template",
         "Phase 1: Full Biometric Injection (Foundation)",
         "",
         ""
@@ -1723,7 +1570,7 @@
         }
       },
       "widgets_values": [
-        "ZIT_Phase1_Workspace"
+        "SDXL_Phase1_Workspace"
       ],
       "widgets_values_named": {
         "output_path": "ZIT_Phase1_Workspace"
@@ -1743,16 +1590,16 @@
     ],
     [
       2,
-      2,
-      0,
+      1,
+      1,
       4,
       1,
       "CLIP"
     ],
     [
       3,
-      3,
-      0,
+      1,
+      2,
       11,
       1,
       "VAE"

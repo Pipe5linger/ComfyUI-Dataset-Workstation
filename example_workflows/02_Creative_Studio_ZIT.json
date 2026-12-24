@@ -1,15 +1,15 @@
 {
-  "id": "ff549f88-ebc2-4f9f-b3df-7c329a7c3b59",
+  "id": "7473bff0-a1ef-4d68-a4ec-e0bcdf026115",
   "revision": 0,
   "last_node_id": 28,
-  "last_link_id": 40,
+  "last_link_id": 39,
   "nodes": [
     {
       "id": 1,
       "type": "ZITCharacterProfileNode",
       "pos": [
-        -290,
-        40
+        700,
+        50
       ],
       "size": [
         420,
@@ -102,14 +102,14 @@
         }
       },
       "widgets_values": [
-        "Vespera",
-        "Strict Benchmark: Trigger Only",
+        "vespera",
+        "Phase 2/3: Trigger + Reinforce (Locked LoRA Active)",
         "",
         ""
       ],
       "widgets_values_named": {
-        "character_preset": "Vespera",
-        "phase_mode": "Strict Benchmark: Trigger Only",
+        "character_preset": "vespera",
+        "phase_mode": "Phase 2/3: Trigger + Reinforce (Locked LoRA Active)",
         "custom_json_path": "",
         "custom_biometric_override": ""
       },
@@ -120,15 +120,15 @@
       "id": 2,
       "type": "ZITMatrixSequencerNode",
       "pos": [
-        170,
-        40
+        1160,
+        50
       ],
       "size": [
         380,
         310
       ],
       "flags": {},
-      "order": 10,
+      "order": 9,
       "mode": 0,
       "inputs": [
         {
@@ -207,6 +207,16 @@
             "name": "cosplay_spice_level"
           },
           "link": null
+        },
+        {
+          "localized_name": "custom_cosplay_vault_path",
+          "name": "custom_cosplay_vault_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "custom_cosplay_vault_path"
+          },
+          "link": null
         }
       ],
       "outputs": [
@@ -264,23 +274,25 @@
       },
       "widgets_values": [
         0,
-        "🎭 Cosplay: Star Wars (OT Canon & Legends)",
+        "🎲 Prompt Generator",
         "⚡ Deterministic JSON Vaults (0 VRAM, 100% Reproducible)",
         0,
-        4,
-        "deepseek-r1-abliterated:qwen8b",
+        1,
+        "huihui_ai/qwen3-abliterated:14b",
         "http://127.0.0.1:11434",
-        "All Spice Levels (Mixed)"
+        "All Spice Levels (Mixed)",
+        ""
       ],
       "widgets_values_named": {
         "master_seed": 0,
-        "sweep_mode": "🎭 Cosplay: Star Wars (OT Canon & Legends)",
+        "sweep_mode": "🎲 Prompt Generator",
         "generation_engine": "⚡ Deterministic JSON Vaults (0 VRAM, 100% Reproducible)",
         "direct_slot_index": 0,
-        "starting_round": 4,
-        "ollama_model": "deepseek-r1-abliterated:qwen8b",
+        "starting_round": 1,
+        "ollama_model": "huihui_ai/qwen3-abliterated:14b",
         "ollama_url": "http://127.0.0.1:11434",
-        "cosplay_spice_level": "All Spice Levels (Mixed)"
+        "cosplay_spice_level": "All Spice Levels (Mixed)",
+        "custom_cosplay_vault_path": ""
       },
       "color": "#233",
       "bgcolor": "#355"
@@ -289,15 +301,15 @@
       "id": 3,
       "type": "ZITPromptCaptionCompilerNode",
       "pos": [
-        -290,
-        340
+        700,
+        350
       ],
       "size": [
         420,
         260
       ],
       "flags": {},
-      "order": 11,
+      "order": 10,
       "mode": 0,
       "inputs": [
         {
@@ -319,7 +331,7 @@
           "widget": {
             "name": "output_subfolder"
           },
-          "link": 40
+          "link": null
         },
         {
           "localized_name": "custom_prompt_suffix",
@@ -338,6 +350,16 @@
           "type": "STRING",
           "widget": {
             "name": "custom_negative_suffix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "prompt_format",
+          "name": "prompt_format",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "prompt_format"
           },
           "link": null
         }
@@ -408,14 +430,16 @@
         }
       },
       "widgets_values": [
-        "For_Bobbys_Eyes_Only_48th/Cosplay_Pro",
+        "ZIT_Creative_Studio",
         "cinematic widescreen 16:9, natural dermal texture, authentic micro-pores",
-        ""
+        "",
+        "Natural Prose (Qwen)"
       ],
       "widgets_values_named": {
-        "output_subfolder": "For_Bobbys_Eyes_Only_48th/Cosplay_Pro",
+        "output_subfolder": "ZIT_Creative_Studio",
         "custom_prompt_suffix": "cinematic widescreen 16:9, natural dermal texture, authentic micro-pores",
-        "custom_negative_suffix": ""
+        "custom_negative_suffix": "",
+        "prompt_format": "Natural Prose (Qwen)"
       },
       "color": "#233",
       "bgcolor": "#355"
@@ -424,15 +448,17 @@
       "id": 4,
       "type": "ZITPromptOverrideSwitchNode",
       "pos": [
-        160,
-        470
+        690,
+        720
       ],
       "size": [
-        450,
-        310
+        510,
+        480
       ],
-      "flags": {},
-      "order": 15,
+      "flags": {
+        "collapsed": false
+      },
+      "order": 14,
       "mode": 0,
       "inputs": [
         {
@@ -495,6 +521,106 @@
             "name": "auto_append_extra_triggers"
           },
           "link": null
+        },
+        {
+          "localized_name": "generator_url",
+          "name": "generator_url",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "generator_url"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "wardrobe_level",
+          "name": "wardrobe_level",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "wardrobe_level"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "generator_brief",
+          "name": "generator_brief",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "generator_brief"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "generator_model",
+          "name": "generator_model",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "generator_model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "generator_timeout",
+          "name": "generator_timeout",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "generator_timeout"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "starter_vault_path",
+          "name": "starter_vault_path",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "starter_vault_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "starter_vault_mode",
+          "name": "starter_vault_mode",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "starter_vault_mode"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "starter_vault_index",
+          "name": "starter_vault_index",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "starter_vault_index"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "starter_vault_loop",
+          "name": "starter_vault_loop",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "starter_vault_loop"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "starter_vault_reset",
+          "name": "starter_vault_reset",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "starter_vault_reset"
+          },
+          "link": null
         }
       ],
       "outputs": [
@@ -516,7 +642,7 @@
           "links": []
         }
       ],
-      "title": "🔀 4. Prompt Override Switch (Leave Blank for Auto Cosplay!)",
+      "title": "🔀 4. Prompt Override Switch (Auto / Custom / ZIT Prompt Generator)",
       "properties": {
         "cnr_id": "comfyui-dataset-workstation",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
@@ -527,25 +653,50 @@
             "custom_prompt": true,
             "auto_prepend_trigger": true,
             "trigger_word": true,
-            "auto_append_extra_triggers": true
+            "auto_append_extra_triggers": true,
+            "generator_url": true,
+            "generator_brief": true,
+            "generator_model": true,
+            "generator_timeout": true,
+            "wardrobe_level": true
           },
           "version": "7.8",
           "input_ue_unconnectable": {}
         }
       },
       "widgets_values": [
-        "✨ Smart Override (Custom if Typed, else Auto)",
+        "🎲 ZIT Prompt Generator (Ollama Studio)",
         "",
         true,
         "vespera",
-        true
+        true,
+        "http://127.0.0.1:9669",
+        "🍷 SFW Studio",
+        "",
+        "huihui_ai/qwen3-abliterated:14b",
+        300,
+        "data/prompt_starter_vault.json",
+        "🎲 Vault Random",
+        0,
+        true,
+        false
       ],
       "widgets_values_named": {
-        "prompt_source": "✨ Smart Override (Custom if Typed, else Auto)",
+        "prompt_source": "🎲 ZIT Prompt Generator (Ollama Studio)",
         "custom_prompt": "",
         "auto_prepend_trigger": true,
         "trigger_word": "vespera",
-        "auto_append_extra_triggers": true
+        "auto_append_extra_triggers": true,
+        "generator_url": "http://127.0.0.1:9669",
+        "wardrobe_level": "🍷 SFW Studio",
+        "generator_brief": "",
+        "generator_model": "huihui_ai/qwen3-abliterated:14b",
+        "generator_timeout": 300,
+        "starter_vault_path": "data/prompt_starter_vault.json",
+        "starter_vault_mode": "🎲 Vault Random",
+        "starter_vault_index": 0,
+        "starter_vault_loop": true,
+        "starter_vault_reset": false
       },
       "color": "#2a2a40",
       "bgcolor": "#383858"
@@ -554,17 +705,15 @@
       "id": 19,
       "type": "ShowText|pysssss",
       "pos": [
-        630,
-        50
+        1210,
+        530
       ],
       "size": [
-        380,
-        490
+        360,
+        290
       ],
-      "flags": {
-        "collapsed": false
-      },
-      "order": 17,
+      "flags": {},
+      "order": 16,
       "mode": 0,
       "inputs": [
         {
@@ -596,10 +745,10 @@
         }
       },
       "widgets_values": [
-        "photograph of vespera, reclined widescreen boudoir 16:9 shot, reclining languidly along the curved padded bench in tasteful artistic implied-nude chiaroscuro, with warm seductive midnight subtle half-smile, mid-back-length airy jet-black 3B springy spiral ringlets with subtle deep violet-indigo strands cascading naturally down shoulders and back, parted off-center framing her face, minimalist natural Parisian look, bare eyelids with subtle dark upper lash definition, natural dusty rose-nude satin lips, clean matte skin finish, oversized olive-brown Rebel pilot flight jacket draped loosely off her bare shoulders, black leather thigh holster, bare legs, laced Corellian leather boots, in cozy weathered weathered smuggler freighter main hold beside the curved white padded bulkhead wall and softly glowing circular Dejarik holochess table, under warm amber ship-cabin tungsten shadows and faint cyan Dejarik rim light, 50mm raw 35mm film photograph, cinematic widescreen 16:9, natural dermal texture, authentic micro-pores"
+        ""
       ],
       "widgets_values_named": {
-        "text_0": "photograph of vespera, reclined widescreen boudoir 16:9 shot, reclining languidly along the curved padded bench in tasteful artistic implied-nude chiaroscuro, with warm seductive midnight subtle half-smile, mid-back-length airy jet-black 3B springy spiral ringlets with subtle deep violet-indigo strands cascading naturally down shoulders and back, parted off-center framing her face, minimalist natural Parisian look, bare eyelids with subtle dark upper lash definition, natural dusty rose-nude satin lips, clean matte skin finish, oversized olive-brown Rebel pilot flight jacket draped loosely off her bare shoulders, black leather thigh holster, bare legs, laced Corellian leather boots, in cozy weathered weathered smuggler freighter main hold beside the curved white padded bulkhead wall and softly glowing circular Dejarik holochess table, under warm amber ship-cabin tungsten shadows and faint cyan Dejarik rim light, 50mm raw 35mm film photograph, cinematic widescreen 16:9, natural dermal texture, authentic micro-pores"
+        "text_0": ""
       },
       "color": "rgba(0,0,0,.8)",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -608,14 +757,16 @@
       "id": 5,
       "type": "UNETLoader",
       "pos": [
-        1080,
-        40
+        2030,
+        880
       ],
       "size": [
         330,
         90
       ],
-      "flags": {},
+      "flags": {
+        "collapsed": true
+      },
       "order": 1,
       "mode": 0,
       "inputs": [
@@ -675,14 +826,16 @@
       "id": 6,
       "type": "CLIPLoader",
       "pos": [
-        1080,
-        170
+        2030,
+        1010
       ],
       "size": [
         330,
         110
       ],
-      "flags": {},
+      "flags": {
+        "collapsed": true
+      },
       "order": 2,
       "mode": 0,
       "inputs": [
@@ -755,8 +908,8 @@
       "id": 7,
       "type": "VAELoader",
       "pos": [
-        1080,
-        320
+        2030,
+        1160
       ],
       "size": [
         330,
@@ -811,15 +964,17 @@
       "id": 15,
       "type": "ZITHyperLoRALoader",
       "pos": [
-        1450,
-        40
+        2400,
+        880
       ],
       "size": [
         520,
         780
       ],
-      "flags": {},
-      "order": 12,
+      "flags": {
+        "collapsed": false
+      },
+      "order": 11,
       "mode": 0,
       "inputs": [
         {
@@ -1007,33 +1162,33 @@
       },
       "widgets_values": [
         "T1",
-        "Auto (From Tag)",
-        "Bypass Sets (Use Raw Tier Recipe)",
+        "Tier 2: Anatomy",
+        "Locked Active Set",
         0,
         1,
         1,
-        "Auto Normalization (2.0 max)",
-        "data/phase2_3500_cosplay_recipe.json",
-        "{\"_description\":\"Vespera ZIT Phase 2 3500 Gold Master Cosplay Pro (Optional Scene_Smith)\",\"separate_tier_stacks\":false,\"unified_source_tier\":\"T1\",\"master_identity\":{\"lora\":\"vespera_zit_phase2_h100_cont.safetensors\",\"default_strength_model\":1,\"default_strength_clip\":1,\"enabled\":true,\"role\":\"Phase 2 3500 Gold Master\"},\"tiers\":{\"T1\":{\"name\":\"Cosplay Pro Unified Stack\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Scene Smith Optional\",\"loras\":[{\"lora\":\"Experimental-Scene_Smith.safetensors\",\"strength_model\":0.4,\"strength_clip\":0.2,\"enabled\":true,\"role\":\"Optional Scene Atmosphere\"}]}},\"loras\":[{\"lora\":\"Experimental-Gothic_Elegance.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.2,\"enabled\":true,\"role\":\"Optional Scene Atmosphere\"}]}}}"
+        "Off",
+        "data/cosplay_lora_recipes.json",
+        "{\"_description\":\"Vespera ZIT Cosplay Pro Dedicated LoRA Stack Recipe (Isolated from Dataset Curation Phase 1-3 JSONs).\",\"separate_tier_stacks\":false,\"unified_source_tier\":\"T2\",\"master_identity\":{\"lora\":\"your_identity_lora.safetensors\",\"default_strength_model\":1.5,\"default_strength_clip\":1.5,\"enabled\":true,\"role\":\"Vespera v4 3000-Step Final Identity Anchor\"},\"tiers\":{\"T1\":{\"name\":\"Tier 1: Portraits & Primary Unified Cosplay Stack\",\"description\":\"Primary Cosplay stack (used across all tiers when Separate Tier Stacks is OFF).\",\"loras\":[{\"lora\":\"Body-Bust_Slider.safetensors\",\"strength_model\":0.11,\"strength_clip\":0.05,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-Hips_Slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-thigh_slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":false,\"role\":\"custom tier modifier\"}]},\"T2\":{\"name\":\"Tier 2: Intimate Boudoir & Fine Art\",\"description\":\"Optional per-tier stack for intimate/implied-nude cosplay poses.\",\"loras\":[{\"lora\":\"Body-Bust_Slider.safetensors\",\"strength_model\":0.1,\"strength_clip\":0.05,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-Hips_Slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-thigh_slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"}]},\"T3\":{\"name\":\"Tier 3: High Couture & Armored Cosplay\",\"description\":\"Optional per-tier stack for structured cosplay outfits & corsets.\",\"loras\":[{\"lora\":\"Body-Bust_Slider.safetensors\",\"strength_model\":0.1,\"strength_clip\":0.05,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-Hips_Slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-thigh_slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"}]},\"T4\":{\"name\":\"Tier 4: Epic Spatial & Action Scenes\",\"description\":\"Optional per-tier stack for wide-angle environmental cosplay scenes.\",\"loras\":[{\"lora\":\"Body-Bust_Slider.safetensors\",\"strength_model\":0.1,\"strength_clip\":0.05,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-Hips_Slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-thigh_slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"}]},\"T5\":{\"name\":\"Tier 5: After-Hours & Crossover Mashups\",\"description\":\"Optional per-tier stack for dark noir, gothic & crossover frames.\",\"loras\":[{\"lora\":\"Body-Bust_Slider.safetensors\",\"strength_model\":0.1,\"strength_clip\":0.05,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-Hips_Slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-thigh_slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"}]}}}"
       ],
       "widgets_values_named": {
         "active_tier_tag": "T1",
-        "tier_override": "Auto (From Tag)",
-        "set_exploration_mode": "Bypass Sets (Use Raw Tier Recipe)",
+        "tier_override": "Tier 2: Anatomy",
+        "set_exploration_mode": "Locked Active Set",
         "weight_jitter_bracket": 0,
         "master_identity_weight": 1,
         "tier_stack_multiplier": 1,
-        "anti_burn_limiter": "Auto Normalization (2.0 max)",
-        "custom_recipe_path": "data/phase2_3500_cosplay_recipe.json",
-        "live_recipe_json": "{\"_description\":\"Vespera ZIT Phase 2 3500 Gold Master Cosplay Pro (Optional Scene_Smith)\",\"separate_tier_stacks\":false,\"unified_source_tier\":\"T1\",\"master_identity\":{\"lora\":\"vespera_zit_phase2_h100_cont.safetensors\",\"default_strength_model\":1,\"default_strength_clip\":1,\"enabled\":true,\"role\":\"Phase 2 3500 Gold Master\"},\"tiers\":{\"T1\":{\"name\":\"Cosplay Pro Unified Stack\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Scene Smith Optional\",\"loras\":[{\"lora\":\"Experimental-Scene_Smith.safetensors\",\"strength_model\":0.4,\"strength_clip\":0.2,\"enabled\":true,\"role\":\"Optional Scene Atmosphere\"}]}},\"loras\":[{\"lora\":\"Experimental-Gothic_Elegance.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.2,\"enabled\":true,\"role\":\"Optional Scene Atmosphere\"}]}}}"
+        "anti_burn_limiter": "Off",
+        "custom_recipe_path": "data/cosplay_lora_recipes.json",
+        "live_recipe_json": "{\"_description\":\"Vespera ZIT Cosplay Pro Dedicated LoRA Stack Recipe (Isolated from Dataset Curation Phase 1-3 JSONs).\",\"separate_tier_stacks\":false,\"unified_source_tier\":\"T2\",\"master_identity\":{\"lora\":\"your_identity_lora.safetensors\",\"default_strength_model\":1.5,\"default_strength_clip\":1.5,\"enabled\":true,\"role\":\"Vespera v4 3000-Step Final Identity Anchor\"},\"tiers\":{\"T1\":{\"name\":\"Tier 1: Portraits & Primary Unified Cosplay Stack\",\"description\":\"Primary Cosplay stack (used across all tiers when Separate Tier Stacks is OFF).\",\"loras\":[{\"lora\":\"Body-Bust_Slider.safetensors\",\"strength_model\":0.11,\"strength_clip\":0.05,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-Hips_Slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-thigh_slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":false,\"role\":\"custom tier modifier\"}]},\"T2\":{\"name\":\"Tier 2: Intimate Boudoir & Fine Art\",\"description\":\"Optional per-tier stack for intimate/implied-nude cosplay poses.\",\"loras\":[{\"lora\":\"Body-Bust_Slider.safetensors\",\"strength_model\":0.1,\"strength_clip\":0.05,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-Hips_Slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-thigh_slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"}]},\"T3\":{\"name\":\"Tier 3: High Couture & Armored Cosplay\",\"description\":\"Optional per-tier stack for structured cosplay outfits & corsets.\",\"loras\":[{\"lora\":\"Body-Bust_Slider.safetensors\",\"strength_model\":0.1,\"strength_clip\":0.05,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-Hips_Slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-thigh_slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"}]},\"T4\":{\"name\":\"Tier 4: Epic Spatial & Action Scenes\",\"description\":\"Optional per-tier stack for wide-angle environmental cosplay scenes.\",\"loras\":[{\"lora\":\"Body-Bust_Slider.safetensors\",\"strength_model\":0.1,\"strength_clip\":0.05,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-Hips_Slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-thigh_slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"}]},\"T5\":{\"name\":\"Tier 5: After-Hours & Crossover Mashups\",\"description\":\"Optional per-tier stack for dark noir, gothic & crossover frames.\",\"loras\":[{\"lora\":\"Body-Bust_Slider.safetensors\",\"strength_model\":0.1,\"strength_clip\":0.05,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-Hips_Slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"},{\"lora\":\"Body-thigh_slider.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"custom tier modifier\"}]}}}"
       }
     },
     {
       "id": 16,
       "type": "Lora Loader Stack (rgthree)",
       "pos": [
-        1080,
-        430
+        2030,
+        1270
       ],
       "size": [
         330,
@@ -1042,7 +1197,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 13,
+      "order": 12,
       "mode": 0,
       "inputs": [
         {
@@ -1198,15 +1353,15 @@
       "id": 20,
       "type": "ShowText|pysssss",
       "pos": [
-        1080,
-        520
+        2030,
+        1360
       ],
       "size": [
         320,
         430
       ],
       "flags": {},
-      "order": 14,
+      "order": 13,
       "mode": 0,
       "inputs": [
         {
@@ -1238,10 +1393,10 @@
         }
       },
       "widgets_values": [
-        "### ⚡ ZIT Hyper LoRA Loader Report\n**Active Tier**: `Tier T2` [T2]\n**Stack Mode**: `Unified (All Tiers → T1)`\n**Active Set**: `[DEFAULT: Primary Recipe]` (Mode: `Bypass Sets (Use Raw Tier Recipe)`)\n**Master Identity**: `1.00` | **Tier Multiplier**: `1.00` (Cumulative model weight: 2.00 within limit 2.00)\n\n- **vespera_zit_phase2_h100_cont.safetensors** [Master Identity Anchor] -> Model: `1.50`, CLIP: `1.50` | *Triggers: None*\n- **Experimental-Gothic_Elegance.safetensors** [Optional Scene Atmosphere] -> Model: `0.50`, CLIP: `0.20` | *Triggers: None*\n\n**Harvested Trigger Words**: *None required*"
+        ""
       ],
       "widgets_values_named": {
-        "text_0": "### ⚡ ZIT Hyper LoRA Loader Report\n**Active Tier**: `Tier T2` [T2]\n**Stack Mode**: `Unified (All Tiers → T1)`\n**Active Set**: `[DEFAULT: Primary Recipe]` (Mode: `Bypass Sets (Use Raw Tier Recipe)`)\n**Master Identity**: `1.00` | **Tier Multiplier**: `1.00` (Cumulative model weight: 2.00 within limit 2.00)\n\n- **vespera_zit_phase2_h100_cont.safetensors** [Master Identity Anchor] -> Model: `1.50`, CLIP: `1.50` | *Triggers: None*\n- **Experimental-Gothic_Elegance.safetensors** [Optional Scene Atmosphere] -> Model: `0.50`, CLIP: `0.20` | *Triggers: None*\n\n**Harvested Trigger Words**: *None required*"
+        "text_0": ""
       },
       "color": "rgba(0,0,0,.8)",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -1250,8 +1405,8 @@
       "id": 10,
       "type": "CLIPTextEncode",
       "pos": [
-        2140,
-        420
+        2080,
+        480
       ],
       "size": [
         380,
@@ -1260,7 +1415,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 18,
+      "order": 17,
       "mode": 0,
       "inputs": [
         {
@@ -1315,8 +1470,8 @@
       "id": 11,
       "type": "CLIPTextEncode",
       "pos": [
-        2070,
-        420
+        2080,
+        480
       ],
       "size": [
         380,
@@ -1325,7 +1480,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 16,
+      "order": 15,
       "mode": 0,
       "inputs": [
         {
@@ -1430,7 +1585,7 @@
           ]
         }
       ],
-      "title": "Widescreen 16:9 Canvas (1344x768)",
+      "title": "Portrait 3:4 Canvas (896x1152)",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.44.0",
@@ -1446,13 +1601,13 @@
         }
       },
       "widgets_values": [
-        1344,
-        768,
+        896,
+        1152,
         1
       ],
       "widgets_values_named": {
-        "width": 1344,
-        "height": 768,
+        "width": 896,
+        "height": 1152,
         "batch_size": 1
       }
     },
@@ -1468,7 +1623,7 @@
         680
       ],
       "flags": {},
-      "order": 19,
+      "order": 18,
       "mode": 0,
       "inputs": [
         {
@@ -1602,8 +1757,8 @@
       "id": 13,
       "type": "VAEDecode",
       "pos": [
-        2240,
-        420
+        2080,
+        480
       ],
       "size": [
         210,
@@ -1612,7 +1767,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 20,
+      "order": 19,
       "mode": 0,
       "inputs": [
         {
@@ -1655,8 +1810,8 @@
       "id": 18,
       "type": "PreviewImage",
       "pos": [
-        2200,
-        420
+        2080,
+        480
       ],
       "size": [
         360,
@@ -1665,7 +1820,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 21,
+      "order": 20,
       "mode": 0,
       "inputs": [
         {
@@ -1709,7 +1864,7 @@
       ],
       "flags": {},
       "order": 5,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "model_name",
@@ -1771,7 +1926,7 @@
       ],
       "flags": {},
       "order": 6,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "model_name",
@@ -1837,8 +1992,8 @@
         1380
       ],
       "flags": {},
-      "order": 22,
-      "mode": 0,
+      "order": 21,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "image",
@@ -2260,7 +2415,7 @@
         768,
         true,
         1024,
-        853573855738149,
+        1000469440680703,
         "randomize",
         8,
         1,
@@ -2280,7 +2435,7 @@
         0.7,
         "False",
         10,
-        "vespera, close-up portrait, crisp detailed luminous hazel-green eyes, symmetrical round pupils, sharp natural eye catchlights, fine individual eyelashes, natural photorealistic skin texture",
+        "",
         1,
         false,
         20,
@@ -2291,7 +2446,7 @@
         "guide_size": 768,
         "guide_size_for": true,
         "max_size": 1024,
-        "seed": 853573855738149,
+        "seed": 1000469440680703,
         "control_after_generate": "randomize",
         "steps": 8,
         "cfg": 1,
@@ -2311,7 +2466,7 @@
         "sam_mask_hint_threshold": 0.7,
         "sam_mask_hint_use_negative": "False",
         "drop_size": 10,
-        "wildcard": "vespera, close-up portrait, crisp detailed luminous hazel-green eyes, symmetrical round pupils, sharp natural eye catchlights, fine individual eyelashes, natural photorealistic skin texture",
+        "wildcard": "",
         "cycle": 1,
         "inpaint_model": false,
         "noise_mask_feather": 20,
@@ -2323,8 +2478,8 @@
       "id": 24,
       "type": "UpscaleModelLoader",
       "pos": [
-        2990,
-        60
+        3770,
+        50
       ],
       "size": [
         310,
@@ -2334,7 +2489,7 @@
         "collapsed": true
       },
       "order": 7,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "model_name",
@@ -2380,8 +2535,8 @@
       "id": 25,
       "type": "ImageUpscaleWithModel",
       "pos": [
-        2990,
-        60
+        3770,
+        160
       ],
       "size": [
         260,
@@ -2390,8 +2545,8 @@
       "flags": {
         "collapsed": true
       },
-      "order": 23,
-      "mode": 0,
+      "order": 22,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "upscale_model",
@@ -2432,8 +2587,8 @@
       "id": 26,
       "type": "ImageScaleBy",
       "pos": [
-        2990,
-        60
+        3770,
+        260
       ],
       "size": [
         260,
@@ -2442,8 +2597,8 @@
       "flags": {
         "collapsed": true
       },
-      "order": 24,
-      "mode": 0,
+      "order": 23,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "image",
@@ -2508,15 +2663,15 @@
       "id": 14,
       "type": "SaveImage",
       "pos": [
-        3780,
-        10
+        4170,
+        30
       ],
       "size": [
         920,
         690
       ],
       "flags": {},
-      "order": 25,
+      "order": 24,
       "mode": 0,
       "inputs": [
         {
@@ -2544,7 +2699,7 @@
           "links": []
         }
       ],
-      "title": "💾 Save Final 2.5K Wallpaper",
+      "title": "💾 Save Final Image",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.44.0",
@@ -2558,10 +2713,10 @@
         }
       },
       "widgets_values": [
-        "Phase2_3500_Solo/CosplayPro/vespera_3500"
+        "ZIT_Creative_Studio/render"
       ],
       "widgets_values_named": {
-        "filename_prefix": "Phase2_3500_Solo/CosplayPro/vespera_3500"
+        "filename_prefix": "ZIT_Creative_Studio/render"
       },
       "color": "rgba(0,0,0,.8)",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -2613,72 +2768,48 @@
         }
       },
       "widgets_values": [
-        178591956592560,
+        934578792632671,
         "randomize"
       ],
       "widgets_values_named": {
-        "value": 178591956592560,
+        "value": 934578792632671,
         "control_after_generate": "randomize"
       }
     },
     {
       "id": 28,
-      "type": "ZITOutputPathNode",
+      "type": "Fast Groups Bypasser (rgthree)",
       "pos": [
-        -290,
-        -180
+        2060,
+        -210
       ],
       "size": [
-        420,
-        140
+        380,
+        130
       ],
       "flags": {},
-      "order": 9,
+      "order": 0,
       "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "output_path",
-          "name": "output_path",
-          "type": "STRING",
-          "widget": {
-            "name": "output_path"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "output_dir",
-          "name": "output_dir",
-          "type": "STRING",
-          "links": []
-        },
-        {
-          "localized_name": "output_subfolder",
-          "name": "output_subfolder",
-          "type": "STRING",
-          "links": [
-            40
-          ]
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "links": null
         }
       ],
-      "title": "📁 0. Master Output Render Path",
+      "title": "⚡ Feature Toggles (FaceDetailer / Upscaler)",
       "properties": {
-        "cnr_id": "comfyui-dataset-workstation",
-        "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
-        "Node name for S&R": "ZITOutputPathNode",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
+        "matchColors": "",
+        "matchTitle": "Toggleable",
+        "showNav": true,
+        "showAllGraphs": true,
+        "sort": "position",
+        "customSortAlphabet": "",
+        "toggleRestriction": "default"
       },
-      "widgets_values": [
-        "Phase2_3500_Solo/CosplayPro"
-      ],
-      "widgets_values_named": {
-        "output_path": "Phase2_3500_Solo/CosplayPro"
-      }
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     }
   ],
   "links": [
@@ -2697,14 +2828,6 @@
       3,
       1,
       "MATRIX_SLOT_PAYLOAD"
-    ],
-    [
-      3,
-      3,
-      0,
-      4,
-      0,
-      "STRING"
     ],
     [
       6,
@@ -2955,22 +3078,6 @@
       "STRING"
     ],
     [
-      4,
-      1,
-      1,
-      4,
-      5,
-      "STRING"
-    ],
-    [
-      5,
-      15,
-      3,
-      4,
-      1,
-      "STRING"
-    ],
-    [
       38,
       27,
       0,
@@ -2987,11 +3094,27 @@
       "INT"
     ],
     [
-      40,
-      28,
-      1,
       3,
-      2,
+      3,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      15,
+      3,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      4,
+      1,
+      1,
+      4,
+      5,
       "STRING"
     ]
   ],
@@ -3000,10 +3123,10 @@
       "id": 1,
       "title": "1. Auto-Prompt Engine & Smart Override",
       "bounding": [
-        -320,
-        -40,
-        1340,
-        1020
+        680,
+        -20,
+        900,
+        1350
       ],
       "color": "#3f2e56",
       "flags": {}
@@ -3012,10 +3135,10 @@
       "id": 2,
       "title": "2. Core Models, Hyper LoRA (v4 3K) & Stackable LoRAs",
       "bounding": [
-        1050,
-        -40,
-        960,
-        1020
+        2020,
+        810,
+        910,
+        1190
       ],
       "color": "#2a3b5c",
       "flags": {}
@@ -3034,7 +3157,7 @@
     },
     {
       "id": 4,
-      "title": "4. FaceDetailer (Eye-Clean Identity Lock)",
+      "title": "4. FaceDetailer (Toggleable)",
       "bounding": [
         2970,
         -30,
@@ -3046,11 +3169,23 @@
     },
     {
       "id": 5,
-      "title": "5. 4x NMKD-Siax -> 2.5K Wallpaper (2688x1536)",
+      "title": "5. Upscaler (Toggleable)",
       "bounding": [
-        3760,
-        -40,
-        940,
+        3750,
+        -30,
+        360,
+        420
+      ],
+      "color": "#2d5a3c",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "6. Save Final Output",
+      "bounding": [
+        4150,
+        -30,
+        950,
         780
       ],
       "color": "#2d5a3c",
@@ -3060,10 +3195,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.665500000000005,
+      "scale": 0.6655000000000192,
       "offset": [
-        311.42693616995217,
-        605.0448200489419
+        825.1928839720069,
+        462.43302927585995
       ]
     },
     "frontendVersion": "1.39.14",

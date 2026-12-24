@@ -91,19 +91,19 @@ The extension `Vespera.TierLoRAStackRouterUI` attaches an interactive DOM (Docum
 ## 5. Curated Flagship Workflows (`workflows/`) & Canvas Sanctity
 
 ### Phase 1 From-Scratch Recipe
-For a brand-new character with no existing LoRA, load `workflows/04_Dataset_Generator_Phase1.json` (pre-set to `Phase 1: Full Biometric Injection`, `Full 65-Pose Master Matrix`, incrementing seed `0`, and character-agnostic `data/tier_lora_recipes_phase1_template.json`), curate/balance via `python run_studio.py`, then stage and caption before training.
+For a brand-new character with no existing LoRA, load `workflows/03_Dataset_Generator_ZIT.json` (pre-set to `Phase 1: Full Biometric Injection`, `Full 65-Pose Master Matrix`, incrementing seed `0`, and character-agnostic `data/tier_lora_recipes_phase1_template.json`), curate/balance via `python run_studio.py`, then stage and caption before training.
 
-### All 8 Public GUI Workflows (`workflows/`)
+### All 8 Public GUI Workflows (`workflows/` & `example_workflows/`)
 | Workflow File | Format | Node Count | Active Core / Suite Nodes | Purpose |
 | :--- | :--- | :---: | :--- | :--- |
-| `workflows/01_Solo_Minimal.json` | GUI | 14 | `ZITOutputPathNode` (+ `LoraLoader`, `FaceDetailer`) | Streamlined Phase 2 `3500`-step solo inference + FaceDetailer canvas (`vespera_zit_phase2_h100_cont.safetensors`). |
-| `workflows/02_Solo_HyperStudio.json` | GUI | 18 | `ZITOutputPathNode`, `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITHyperLoRALoader`, `ZITBiometricCullingGateNode` | Phase 2 `3500`-step solo dataset generation & biometric culling canvas (`data/phase2_3500_solo_recipe.json`). |
-| `workflows/03_Solo_CosplayPro.json` | GUI | 26 | `ZITOutputPathNode`, `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITPromptOverrideSwitchNode`, `ZITHyperLoRALoader` | Phase 2 `3500`-step solo Cosplay Studio with upscale & FaceDetailer (`data/phase2_3500_cosplay_recipe.json`). |
-| `workflows/04_Dataset_Generator_Phase1.json` | GUI | 18 | `ZITOutputPathNode`, `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITHyperLoRALoader`, `ZITBiometricCullingGateNode` | Primary Phase 1 dataset generation & culling canvas. |
-| `workflows/05_Dataset_Template_Blank.json` | GUI | 15 | `ZITHyperLoRALoader`, `PoseActionNode`, `PromptWorkstation`, `ZITManualPromptBypassNode` | Portable Phase 1 template canvas. |
-| `workflows/06_CosplayPro_Upscale_FaceDetailer.json` | GUI | 25 | `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITPromptOverrideSwitchNode`, `ZITHyperLoRALoader` | 9-universe Cosplay Studio with upscale & FaceDetailer (`data/cosplay_lora_recipes.json`). |
-| `workflows/07_Master_Phase_Canvas.json` | GUI | 16 | `RefactoredPoseActionNode`, `OllamaCoherentPromptNode`, `RefactoredPromptWorkstation`, `ExecutionWatchdogNode` | Master legacy-compatible phase canvas with Ollama coherence and execution watchdog. |
-| `workflows/08_LoRA_StressTest_Lab.json` | GUI | 24 | `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITPromptOverrideSwitchNode`, `ZITHyperLoRALoader` | Interactive Auto-vs-Custom prompt LoRA benchmark & stress-testing lab with upscale & FaceDetailer. |
+| `workflows/01_Minimal_Quickstart.json` | GUI | 16 | `ZITOutputPathNode`, `Fast Groups Bypasser (rgthree)` (+ `LoraLoader`, `FaceDetailer`) | Streamlined ZIT starter canvas (`896×1152`) with 1-click FaceDetailer toggle (OFF by default). |
+| `workflows/02_Creative_Studio_ZIT.json` | GUI | 26 | `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITPromptOverrideSwitchNode`, `ZITHyperLoRALoader`, `Fast Groups Bypasser (rgthree)` | Unified ZIT Creative Studio (PromptGen + Vault Roulette + Cosplay/Matrix) with 1-click toggles for FaceDetailer & Upscaler. |
+| `workflows/03_Dataset_Generator_ZIT.json` | GUI | 18 | `ZITOutputPathNode`, `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITHyperLoRALoader`, `ZITBiometricCullingGateNode` | Primary ZIT Phase 1/2 dataset generation & biometric culling canvas. |
+| `workflows/04_Dataset_Template_Blank.json` | GUI | 15 | `ZITHyperLoRALoader`, `PoseActionNode`, `PromptWorkstation`, `ZITManualPromptBypassNode` | Portable Phase 1 template canvas. |
+| `workflows/05_LoRA_StressTest_Lab.json` | GUI | 25 | `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITPromptOverrideSwitchNode`, `ZITHyperLoRALoader`, `Fast Groups Bypasser (rgthree)` | Interactive Auto-vs-Custom prompt LoRA stress-testing lab with 1-click toggles for FaceDetailer & Upscaler. |
+| `workflows/06_Dataset_Generator_Flux.json` | GUI | 19 | `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITHyperLoRALoader`, `ZITBiometricCullingGateNode` | Native Flux.1 Dev dataset generation & biometric culling canvas. |
+| `workflows/07_Dataset_Generator_SDXL_Illustrious.json` | GUI | 16 | `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITHyperLoRALoader`, `ZITBiometricCullingGateNode` | Native SDXL / Pony / Illustrious dataset generation & biometric culling canvas. |
+| `workflows/08_Dataset_Generator_Chroma.json` | GUI | 19 | `ZITCharacterProfileNode`, `ZITMatrixSequencerNode`, `ZITPromptCaptionCompilerNode`, `ZITHyperLoRALoader`, `ZITBiometricCullingGateNode` | Native Chroma dataset generation & biometric culling canvas. |
 
 ### Headless API Templates (`data/`)
 - `data/phase1_api_prompt_template.json` and `data/phase1_api_prompt_template_facedetailer.json` (non-GUI API format): Used exclusively by headless ComfyUI `/prompt` dispatchers (such as `dataset_450_webui.py`).

@@ -1,7 +1,7 @@
 {
   "id": "vespera-lora-stresstest-lab-v4",
   "revision": 0,
-  "last_node_id": 26,
+  "last_node_id": 27,
   "last_link_id": 36,
   "nodes": [
     {
@@ -1685,7 +1685,7 @@
       ],
       "flags": {},
       "order": 6,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "model_name",
@@ -1747,7 +1747,7 @@
       ],
       "flags": {},
       "order": 7,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "model_name",
@@ -1814,7 +1814,7 @@
       ],
       "flags": {},
       "order": 20,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "image",
@@ -2308,7 +2308,7 @@
       ],
       "flags": {},
       "order": 8,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "model_name",
@@ -2363,7 +2363,7 @@
       ],
       "flags": {},
       "order": 21,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "upscale_model",
@@ -2413,7 +2413,7 @@
       ],
       "flags": {},
       "order": 22,
-      "mode": 0,
+      "mode": 4,
       "inputs": [
         {
           "localized_name": "image",
@@ -2478,7 +2478,7 @@
       "id": 14,
       "type": "SaveImage",
       "pos": [
-        4100,
+        4150,
         40
       ],
       "size": [
@@ -2535,6 +2535,41 @@
       },
       "color": "rgba(0,0,0,.8)",
       "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 27,
+      "type": "Fast Groups Bypasser (rgthree)",
+      "pos": [
+        2050,
+        -210
+      ],
+      "size": [
+        380,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "⚡ Feature Toggles (FaceDetailer / Upscaler)",
+      "properties": {
+        "matchColors": "",
+        "matchTitle": "Toggleable",
+        "showNav": true,
+        "showAllGraphs": true,
+        "sort": "position",
+        "customSortAlphabet": "",
+        "toggleRestriction": "default"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     }
   ],
   "links": [
@@ -2866,7 +2901,7 @@
     },
     {
       "id": 4,
-      "title": "4. FaceDetailer (Eye-Clean Identity Lock)",
+      "title": "4. FaceDetailer (Toggleable)",
       "bounding": [
         2950,
         -40,
@@ -2878,12 +2913,24 @@
     },
     {
       "id": 5,
-      "title": "5. 4x NMKD-Siax -> 2.5K Wallpaper (2688x1536)",
+      "title": "5. Upscaler (Toggleable)",
       "bounding": [
         3760,
         -40,
-        940,
-        780
+        350,
+        420
+      ],
+      "color": "#2d5a3c",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "6. Save Final Output",
+      "bounding": [
+        4130,
+        -40,
+        620,
+        740
       ],
       "color": "#2d5a3c",
       "flags": {}

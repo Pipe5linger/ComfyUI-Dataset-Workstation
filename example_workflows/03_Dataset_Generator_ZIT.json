@@ -2,21 +2,22 @@
   "id": "e5294d88-f2b2-4b34-a09d-11e3043324a3",
   "revision": 0,
   "last_node_id": 103,
-  "last_link_id": 1007,
+  "last_link_id": 1006,
   "nodes": [
     {
       "id": 1,
       "type": "UNETLoader",
       "pos": [
-        -740,
-        110
+        -360,
+        130
       ],
       "size": [
         230,
         40
       ],
       "flags": {
-        "collapsed": true
+        "collapsed": true,
+        "pinned": true
       },
       "order": 0,
       "mode": 0,
@@ -76,15 +77,16 @@
       "id": 2,
       "type": "CLIPLoader",
       "pos": [
-        -740,
-        180
+        -130,
+        130
       ],
       "size": [
         230,
         40
       ],
       "flags": {
-        "collapsed": true
+        "collapsed": true,
+        "pinned": true
       },
       "order": 1,
       "mode": 0,
@@ -156,15 +158,16 @@
       "id": 3,
       "type": "VAELoader",
       "pos": [
-        -740,
-        390
+        560,
+        130
       ],
       "size": [
         230,
         40
       ],
       "flags": {
-        "collapsed": true
+        "collapsed": true,
+        "pinned": true
       },
       "order": 2,
       "mode": 0,
@@ -254,12 +257,12 @@
         }
       },
       "widgets_values": [
-        517598798000174,
-        "randomize"
+        0,
+        "increment"
       ],
       "widgets_values_named": {
-        "value": 517598798000174,
-        "control_after_generate": "randomize"
+        "value": 0,
+        "control_after_generate": "increment"
       },
       "color": "#006691",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -462,25 +465,25 @@
       },
       "widgets_values": [
         "T1",
-        "Auto (From Tag)",
-        "Bypass Sets (Use Raw Tier Recipe)",
+        "Bypass (Raw Model)",
+        "Locked Active Set",
         0,
+        0.0,
         1,
-        0,
         "Auto Normalization (2.0 max)",
-        "data/phase2_3500_solo_recipe.json",
-        "{\"_description\":\"Vespera ZIT Phase 2 3500 Gold Master Solo Stack (Zero Secondary LoRAs)\",\"separate_tier_stacks\":false,\"unified_source_tier\":\"T1\",\"master_identity\":{\"lora\":\"vespera_zit_phase2_h100_cont.safetensors\",\"default_strength_model\":1,\"default_strength_clip\":1,\"enabled\":true,\"role\":\"Phase 2 3500 Gold Master Solo\"},\"tiers\":{\"T1\":{\"name\":\"Tier 1 Solo\",\"description\":\"Pure solo Phase 2 3500 LoRA without secondary modifiers.\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_b\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_c\":{\"name\":\"Solo 3500\",\"loras\":[]}},\"loras\":[]},\"T2\":{\"name\":\"Tier 2 Solo\",\"description\":\"Pure solo Phase 2 3500 LoRA without secondary modifiers.\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_b\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_c\":{\"name\":\"Solo 3500\",\"loras\":[]}},\"loras\":[]},\"T3\":{\"name\":\"Tier 3 Solo\",\"description\":\"Pure solo Phase 2 3500 LoRA without secondary modifiers.\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_b\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_c\":{\"name\":\"Solo 3500\",\"loras\":[]}},\"loras\":[]},\"T4\":{\"name\":\"Tier 4 Solo\",\"description\":\"Pure solo Phase 2 3500 LoRA without secondary modifiers.\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_b\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_c\":{\"name\":\"Solo 3500\",\"loras\":[]}},\"loras\":[]},\"T5\":{\"name\":\"Tier 5 Solo\",\"description\":\"Pure solo Phase 2 3500 LoRA without secondary modifiers.\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_b\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_c\":{\"name\":\"Solo 3500\",\"loras\":[]}},\"loras\":[]}},\"global_stack\":[]}"
+        "data/tier_lora_recipes_phase1_template.json",
+        ""
       ],
       "widgets_values_named": {
         "active_tier_tag": "T1",
         "tier_override": "Auto (From Tag)",
-        "set_exploration_mode": "Bypass Sets (Use Raw Tier Recipe)",
+        "set_exploration_mode": "Locked Active Set",
         "weight_jitter_bracket": 0,
-        "master_identity_weight": 1,
-        "tier_stack_multiplier": 0,
+        "master_identity_weight": 0.0,
+        "tier_stack_multiplier": 1,
         "anti_burn_limiter": "Auto Normalization (2.0 max)",
-        "custom_recipe_path": "data/phase2_3500_solo_recipe.json",
-        "live_recipe_json": "{\"_description\":\"Vespera ZIT Phase 2 3500 Gold Master Solo Stack (Zero Secondary LoRAs)\",\"separate_tier_stacks\":false,\"unified_source_tier\":\"T1\",\"master_identity\":{\"lora\":\"vespera_zit_phase2_h100_cont.safetensors\",\"default_strength_model\":1,\"default_strength_clip\":1,\"enabled\":true,\"role\":\"Phase 2 3500 Gold Master Solo\"},\"tiers\":{\"T1\":{\"name\":\"Tier 1 Solo\",\"description\":\"Pure solo Phase 2 3500 LoRA without secondary modifiers.\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_b\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_c\":{\"name\":\"Solo 3500\",\"loras\":[]}},\"loras\":[]},\"T2\":{\"name\":\"Tier 2 Solo\",\"description\":\"Pure solo Phase 2 3500 LoRA without secondary modifiers.\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_b\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_c\":{\"name\":\"Solo 3500\",\"loras\":[]}},\"loras\":[]},\"T3\":{\"name\":\"Tier 3 Solo\",\"description\":\"Pure solo Phase 2 3500 LoRA without secondary modifiers.\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_b\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_c\":{\"name\":\"Solo 3500\",\"loras\":[]}},\"loras\":[]},\"T4\":{\"name\":\"Tier 4 Solo\",\"description\":\"Pure solo Phase 2 3500 LoRA without secondary modifiers.\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_b\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_c\":{\"name\":\"Solo 3500\",\"loras\":[]}},\"loras\":[]},\"T5\":{\"name\":\"Tier 5 Solo\",\"description\":\"Pure solo Phase 2 3500 LoRA without secondary modifiers.\",\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_b\":{\"name\":\"Solo 3500\",\"loras\":[]},\"set_c\":{\"name\":\"Solo 3500\",\"loras\":[]}},\"loras\":[]}},\"global_stack\":[]}"
+        "custom_recipe_path": "data/tier_lora_recipes_phase1_template.json",
+        "live_recipe_json": "{\"_description\":\"Phase 1 Subject_A Foundation Synthesis Recipes (Calibrated for baseline anatomical sliders, photorealistic dermal skin textures, and 50-pose Tier sweeps)\",\"master_identity\":{\"lora\":\"\",\"default_strength_model\":0.0,\"default_strength_clip\":0.0,\"enabled\":false,\"role\":\"Phase 1 Foundation Synthesis: Identity LoRA disabled. The 50-pose sweep generates the base identity images.\"},\"tiers\":{\"T1\":{\"name\":\"Tier 1: Identity Anchors & Macro Facial Portraits\",\"description\":\"Macro and close-up portraits: High facial fidelity, authentic iris clarity, delicate epidermal pores without plastic CGI smoothing.\",\"loras\":[{\"lora\":\"Detailer_EyeDetail_Z_Turbo.safetensors\",\"strength_model\":0.12,\"strength_clip\":0.12,\"enabled\":true,\"role\":\"gentle iris clarity and natural sclera moisture\"},{\"lora\":\"Skin_skin texture Photorealistic style v4.5.safetensors\",\"strength_model\":0.28,\"strength_clip\":0.14,\"enabled\":true,\"role\":\"fine epidermal micro-pores and realistic dermis\"},{\"lora\":\"Skin_AntiPlastic_AnalogTexture_v1.safetensors\",\"strength_model\":0.4,\"strength_clip\":0.2,\"enabled\":true,\"role\":\"biological subsurface scattering and analog acutance\"},{\"lora\":\"Body_PAWG.safetensors\",\"strength_model\":0.5,\"strength_clip\":0.25,\"enabled\":true,\"role\":\"subtle shoulder and clavicle contouring\"}]},\"T2\":{\"name\":\"Tier 2: Raw Anatomy, Torso & Proportions\",\"description\":\"Mid-shots and cowboy framing: Voluptuous hourglass silhouette, natural waist-to-hip ratio, and soft skin roll-off.\",\"loras\":[{\"lora\":\"Body_PAWG.safetensors\",\"strength_model\":0.92,\"strength_clip\":0.46,\"enabled\":true,\"role\":\"voluptuous feminine hourglass waist-hip curves\"},{\"lora\":\"ZIB_SkinnyVoluptousSlider_v5.1.safetensors\",\"strength_model\":0.85,\"strength_clip\":0.85,\"enabled\":true,\"role\":\"calibrated waist cinching and bust-hip volume\"},{\"lora\":\"Z-Hip-Slider.safetensors\",\"strength_model\":0.7,\"strength_clip\":0.7,\"enabled\":true,\"role\":\"curved hip contour and natural pelvic line\"},{\"lora\":\"Skin_AntiPlastic_AnalogTexture_v1.safetensors\",\"strength_model\":0.35,\"strength_clip\":0.18,\"enabled\":true,\"role\":\"subsurface scattering and skin elasticity\"},{\"lora\":\"Skin_skin texture Photorealistic style v4.5.safetensors\",\"strength_model\":0.25,\"strength_clip\":0.12,\"enabled\":true,\"role\":\"natural torso skin texture without plastic smoothing\"}]},\"T3\":{\"name\":\"Tier 3: Wardrobe Agnosticism & Editorial Styling\",\"description\":\"Varied outfits, jackets, and textiles: Clean drape, fabric acutance, avoiding clothing burn-in into identity.\",\"loras\":[{\"lora\":\"Body_PAWG.safetensors\",\"strength_model\":0.85,\"strength_clip\":0.42,\"enabled\":true,\"role\":\"natural silhouette under tailored clothing\"},{\"lora\":\"Skin_skin texture Photorealistic style v4.5.safetensors\",\"strength_model\":0.25,\"strength_clip\":0.12,\"enabled\":true,\"role\":\"visible skin texture on exposed arms and neck\"},{\"lora\":\"Skin_AntiPlastic_AnalogTexture_v1.safetensors\",\"strength_model\":0.3,\"strength_clip\":0.15,\"enabled\":true,\"role\":\"textile weave fidelity and analog dynamic range\"},{\"lora\":\"Lighting_zit_realistic_twisted_light.safetensors\",\"strength_model\":0.22,\"strength_clip\":0.11,\"enabled\":true,\"role\":\"clean editorial studio lighting roll-off\"}]},\"T4\":{\"name\":\"Tier 4: 3D Spatial Awareness & Dynamic Movement\",\"description\":\"Full-length head-to-toe: Balanced limb anatomy, footwear definition, spatial perspective depth.\",\"loras\":[{\"lora\":\"Body_PAWG.safetensors\",\"strength_model\":0.88,\"strength_clip\":0.44,\"enabled\":true,\"role\":\"full-body posture, leg tone and silhouette balance\"},{\"lora\":\"Skin_AntiPlastic_AnalogTexture_v1.safetensors\",\"strength_model\":0.3,\"strength_clip\":0.15,\"enabled\":true,\"role\":\"full-length depth and anti-plastic shading\"},{\"lora\":\"Lighting_zit_realistic_twisted_light.safetensors\",\"strength_model\":0.25,\"strength_clip\":0.12,\"enabled\":true,\"role\":\"environmental light integration and floor shadows\"},{\"lora\":\"Skin_skin texture Photorealistic style v4.5.safetensors\",\"strength_model\":0.25,\"strength_clip\":0.12,\"enabled\":true,\"role\":\"resolving distant skin highlights cleanly\"}]},\"T5\":{\"name\":\"Tier 5: Explicit After-Hours, Haute Bondage & Uninhibited Poses\",\"description\":\"Explicit after-hours tier: anatomy fidelity, harness/restraint wardrobe, low-key cinematic rigs, intact identity and natural dermal texture.\",\"loras\":[{\"lora\":\"Body_PAWG.safetensors\",\"strength_model\":0.92,\"strength_clip\":0.46,\"enabled\":true,\"role\":\"voluptuous feminine hourglass waist-hip curves\"},{\"lora\":\"ZIB_SkinnyVoluptousSlider_v5.1.safetensors\",\"strength_model\":0.85,\"strength_clip\":0.85,\"enabled\":true,\"role\":\"calibrated waist cinching and bust-hip volume\"},{\"lora\":\"XXX_Mystic-XXX-ZIT-V7.safetensors\",\"strength_model\":0.22,\"strength_clip\":0.11,\"enabled\":true,\"role\":\"explicit-tier intimate modifier\"}],\"active_set\":\"set_a\",\"sets\":{\"set_a\":{\"name\":\"After-Hours Primary\",\"loras\":[{\"lora\":\"Body_PAWG.safetensors\",\"strength_model\":0.92,\"strength_clip\":0.46,\"enabled\":true,\"role\":\"voluptuous feminine hourglass waist-hip curves\"},{\"lora\":\"ZIB_SkinnyVoluptousSlider_v5.1.safetensors\",\"strength_model\":0.85,\"strength_clip\":0.85,\"enabled\":true,\"role\":\"calibrated waist cinching and bust-hip volume\"},{\"lora\":\"XXX_Mystic-XXX-ZIT-V7.safetensors\",\"strength_model\":0.22,\"strength_clip\":0.11,\"enabled\":true,\"role\":\"explicit-tier intimate modifier\"}]},\"set_b\":{\"name\":\"Chiaroscuro Intimate\",\"loras\":[{\"lora\":\"Body_PAWG.safetensors\",\"strength_model\":0.92,\"strength_clip\":0.46,\"enabled\":true,\"role\":\"voluptuous feminine hourglass waist-hip curves\"},{\"lora\":\"ZIB_SkinnyVoluptousSlider_v5.1.safetensors\",\"strength_model\":0.85,\"strength_clip\":0.85,\"enabled\":true,\"role\":\"calibrated waist cinching and bust-hip volume\"},{\"lora\":\"XXX_NSFW_master_ZIT_000008766.safetensors\",\"strength_model\":0.22,\"strength_clip\":0.11,\"enabled\":true,\"role\":\"explicit-tier intimate modifier\"}]},\"set_c\":{\"name\":\"Haute Bondage Editorial\",\"loras\":[{\"lora\":\"Body_PAWG.safetensors\",\"strength_model\":0.92,\"strength_clip\":0.46,\"enabled\":true,\"role\":\"voluptuous feminine hourglass waist-hip curves\"},{\"lora\":\"ZIB_SkinnyVoluptousSlider_v5.1.safetensors\",\"strength_model\":0.85,\"strength_clip\":0.85,\"enabled\":true,\"role\":\"calibrated waist cinching and bust-hip volume\"},{\"lora\":\"XXX_NSFW_master_ZIT_000017532.safetensors\",\"strength_model\":0.22,\"strength_clip\":0.11,\"enabled\":true,\"role\":\"explicit-tier intimate modifier\"}]}}}}}"
       },
       "color": "#1f1f48",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -631,22 +634,22 @@
         }
       },
       "widgets_values": [
-        517598798000174,
-        "🎭 Cosplay: Star Wars (OT Canon & Legends)",
+        0,
+        "👑 Full 65-Pose Master Matrix (1 Round: T1->T5)",
         "⚡ Deterministic JSON Vaults (0 VRAM, 100% Reproducible)",
         0,
-        3,
-        "deepseek-r1-abliterated:qwen8b",
+        1,
+        "hermes3:8b",
         "http://127.0.0.1:11434",
         "All Spice Levels (Mixed)"
       ],
       "widgets_values_named": {
-        "master_seed": 517598798000174,
-        "sweep_mode": "🎭 Cosplay: Star Wars (OT Canon & Legends)",
+        "master_seed": 0,
+        "sweep_mode": "👑 Full 65-Pose Master Matrix (1 Round: T1->T5)",
         "generation_engine": "⚡ Deterministic JSON Vaults (0 VRAM, 100% Reproducible)",
         "direct_slot_index": 0,
-        "starting_round": 3,
-        "ollama_model": "deepseek-r1-abliterated:qwen8b",
+        "starting_round": 1,
+        "ollama_model": "hermes3:8b",
         "ollama_url": "http://127.0.0.1:11434",
         "cosplay_spice_level": "All Spice Levels (Mixed)"
       },
@@ -657,15 +660,16 @@
       "id": 6,
       "type": "ZITPromptCaptionCompilerNode",
       "pos": [
-        -770,
-        1750
+        1800,
+        130
       ],
       "size": [
         360,
-        260
+        140
       ],
       "flags": {
-        "collapsed": false
+        "collapsed": true,
+        "pinned": true
       },
       "order": 8,
       "mode": 0,
@@ -795,15 +799,16 @@
       "id": 7,
       "type": "CLIPTextEncode",
       "pos": [
-        -740,
-        540
+        1020,
+        130
       ],
       "size": [
         230,
         40
       ],
       "flags": {
-        "collapsed": true
+        "collapsed": true,
+        "pinned": true
       },
       "order": 11,
       "mode": 0,
@@ -860,15 +865,16 @@
       "id": 8,
       "type": "CLIPTextEncode",
       "pos": [
-        -740,
-        320
+        330,
+        130
       ],
       "size": [
         230,
         40
       ],
       "flags": {
-        "collapsed": true
+        "collapsed": true,
+        "pinned": true
       },
       "order": 12,
       "mode": 0,
@@ -925,15 +931,16 @@
       "id": 9,
       "type": "EmptySD3LatentImage",
       "pos": [
-        -740,
-        250
+        100,
+        130
       ],
       "size": [
         230,
         40
       ],
       "flags": {
-        "collapsed": true
+        "collapsed": true,
+        "pinned": true
       },
       "order": 4,
       "mode": 0,
@@ -1121,8 +1128,8 @@
         }
       },
       "widgets_values": [
-        517598798000174,
-        "fixed",
+        0,
+        "increment",
         8,
         1,
         "euler",
@@ -1130,8 +1137,8 @@
         1
       ],
       "widgets_values_named": {
-        "seed": 517598798000174,
-        "control_after_generate": "fixed",
+        "seed": 0,
+        "control_after_generate": "increment",
         "steps": 8,
         "cfg": 1,
         "sampler_name": "euler",
@@ -1145,15 +1152,16 @@
       "id": 11,
       "type": "VAEDecode",
       "pos": [
-        -740,
-        460
+        790,
+        130
       ],
       "size": [
         230,
         50
       ],
       "flags": {
-        "collapsed": true
+        "collapsed": true,
+        "pinned": true
       },
       "order": 15,
       "mode": 0,
@@ -1250,10 +1258,10 @@
         }
       },
       "widgets_values": [
-        "Phase2_3500_Solo/HyperStudio/vespera_3500"
+        "ZIT_Phase1_Studio/zit_p1"
       ],
       "widgets_values_named": {
-        "filename_prefix": "Phase2_3500_Solo/HyperStudio/vespera_3500"
+        "filename_prefix": "ZIT_Phase1_Studio/zit_p1"
       },
       "color": "rgba(0,0,0,.8)",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -1262,15 +1270,16 @@
       "id": 13,
       "type": "ShowText|pysssss",
       "pos": [
-        -740,
-        765.9250824289738
+        2420,
+        130
       ],
       "size": [
-        225,
-        125.92497663574898
+        250,
+        400
       ],
       "flags": {
-        "collapsed": true
+        "collapsed": true,
+        "pinned": true
       },
       "order": 13,
       "mode": 0,
@@ -1303,10 +1312,10 @@
         }
       },
       "widgets_values": [
-        "### ⚡ ZIT Hyper LoRA Loader Report\n**Active Tier**: `Tier 5 Solo` [T5]\n**Stack Mode**: `Unified (All Tiers → T1)`\n**Active Set**: `[DEFAULT: Primary Recipe]` (Mode: `Bypass Sets (Use Raw Tier Recipe)`)\n**Master Identity**: `1.00` | **Tier Multiplier**: `0.00` (Cumulative model weight: 1.00 within limit 2.00)\n\n- **vespera_zit_phase2_h100_cont.safetensors** [Master Identity Anchor] -> Model: `1.00`, CLIP: `1.00` | *Triggers: None*\n\n**Harvested Trigger Words**: *None required*"
+        "### ⚡ ZIT Hyper LoRA Loader: [Bypass (Raw Model)]\nFirst-run newcomer mode active. Select a recipe or enable a tier stack when ready."
       ],
       "widgets_values_named": {
-        "text_0": "### ⚡ ZIT Hyper LoRA Loader Report\n**Active Tier**: `Tier 5 Solo` [T5]\n**Stack Mode**: `Unified (All Tiers → T1)`\n**Active Set**: `[DEFAULT: Primary Recipe]` (Mode: `Bypass Sets (Use Raw Tier Recipe)`)\n**Master Identity**: `1.00` | **Tier Multiplier**: `0.00` (Cumulative model weight: 1.00 within limit 2.00)\n\n- **vespera_zit_phase2_h100_cont.safetensors** [Master Identity Anchor] -> Model: `1.00`, CLIP: `1.00` | *Triggers: None*\n\n**Harvested Trigger Words**: *None required*"
+        "text_0": "### ⚡ ZIT Hyper LoRA Loader Report\n**Active Tier**: `Tier 2: Raw Anatomy, Torso & Proportions` [T2]\n**Active Set**: `[SET_A: Unified Global Master Stack]` (Mode: `Locked Active Set`)\n**Master Identity**: `1.00` | **Tier Multiplier**: `1.00` (Cumulative model weight: 1.55 within limit 2.00)\n\n- **Body-Skinny_Voluptuous_Slider.safetensors** [added in unified stack editor] -> Model: `0.75`, CLIP: `0.35` | *Triggers: None*\n- **Body-Age_Slider.safetensors** [added in unified stack editor] -> Model: `0.28`, CLIP: `0.14` | *Triggers: None*\n- **Realism-Rebel_Authentic.safetensors** [added in unified stack editor] -> Model: `0.26`, CLIP: `0.12` | *Triggers: None*\n- **Skin-Pore_Texture_Photoreal.safetensors** [added in unified stack editor] -> Model: `0.26`, CLIP: `0.12` | *Triggers: None*\n\n**Harvested Trigger Words**: *None required*"
       },
       "color": "rgba(0,0,0,.8)",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -1315,12 +1324,12 @@
       "id": 20,
       "type": "ZITCharacterProfileNode",
       "pos": [
-        -770,
-        960
+        1250,
+        130
       ],
       "size": [
-        330,
-        280
+        270,
+        200
       ],
       "flags": {
         "collapsed": false
@@ -1374,8 +1383,7 @@
           "type": "CHARACTER_PROFILE",
           "slot_index": 0,
           "links": [
-            101,
-            1007
+            101
           ]
         },
         {
@@ -1406,13 +1414,13 @@
       },
       "widgets_values": [
         "Vespera",
-        "Strict Benchmark: Trigger Only",
+        "Phase 1: Full Biometric Injection (Foundation)",
         "",
         ""
       ],
       "widgets_values_named": {
         "character_preset": "Vespera",
-        "phase_mode": "Strict Benchmark: Trigger Only",
+        "phase_mode": "Phase 1: Full Biometric Injection (Foundation)",
         "custom_json_path": "",
         "custom_biometric_override": ""
       },
@@ -1423,15 +1431,15 @@
       "id": 23,
       "type": "ZITBiometricCullingGateNode",
       "pos": [
-        -770,
-        1320
+        1520,
+        130
       ],
       "size": [
-        320,
-        360
+        290,
+        140
       ],
       "flags": {
-        "collapsed": false
+        "collapsed": true
       },
       "order": 17,
       "mode": 0,
@@ -1527,12 +1535,6 @@
             "name": "min_biometric_sim"
           },
           "link": null
-        },
-        {
-          "localized_name": "character_profile",
-          "name": "character_profile",
-          "type": "CHARACTER_PROFILE",
-          "link": 1007
         }
       ],
       "outputs": [
@@ -1590,7 +1592,7 @@
         }
       },
       "widgets_values": [
-        false,
+        true,
         85,
         1.45,
         "",
@@ -1599,7 +1601,7 @@
         0.65
       ],
       "widgets_values_named": {
-        "enable_culling_gate": false,
+        "enable_culling_gate": true,
         "min_dermal_pore_score": 85,
         "max_rg_ratio_guard": 1.45,
         "custom_output_dir": "",
@@ -1614,12 +1616,12 @@
       "id": 101,
       "type": "ShowText|pysssss",
       "pos": [
-        -740,
-        610
+        2170,
+        130
       ],
       "size": [
-        230,
-        125.92508242897381
+        500,
+        490
       ],
       "flags": {
         "collapsed": true
@@ -1654,10 +1656,10 @@
         }
       },
       "widgets_values": [
-        "photograph of vespera, three-quarter editorial widescreen 16:9 shot, leaning coolly against a gleaming lit wall panel, right hand holding a compact matte-silver sci-fi sidearm (no revolver cylinder) at waist level, left hand braced against the wall behind her, with wicked confident rebel smirk, natural wind-tousled mid-back-length 3B jet-black ringlets with subtle violet-indigo highlights catching the ambient light, refined understated Parisian evening look, whisper-soft espresso smudge along upper lashline only, natural dusty berry-rose satin lips, zero heavy eyeliner or blush, half-unbuttoned crisp black high-command officer dress jacket over black Chantilly lace lingerie, silver code cylinders, officer belt, bare legs, in rigidly canonical 1977 gleaming orbital fortress corridor with glossy black floors and rows of glowing vertical white light-slit wall panels stretching into geometric perspective, under high-contrast practical corridor panel light and glossy black floor reflections, 1977 Panavision 35mm film photograph, 8k raw photograph, natural dermal texture, authentic pores"
+        "photograph of character, head-and-shoulders studio editorial portrait, ivory ribbed mock-neck cashmere sweater, neutral warm gray seamless backdrop, softbox key light with crisp eye catchlights, 85mm natural film grain"
       ],
       "widgets_values_named": {
-        "text_0": "photograph of vespera, three-quarter editorial widescreen 16:9 shot, leaning coolly against a gleaming lit wall panel, right hand holding a compact matte-silver sci-fi sidearm (no revolver cylinder) at waist level, left hand braced against the wall behind her, with wicked confident rebel smirk, natural wind-tousled mid-back-length 3B jet-black ringlets with subtle violet-indigo highlights catching the ambient light, refined understated Parisian evening look, whisper-soft espresso smudge along upper lashline only, natural dusty berry-rose satin lips, zero heavy eyeliner or blush, half-unbuttoned crisp black high-command officer dress jacket over black Chantilly lace lingerie, silver code cylinders, officer belt, bare legs, in rigidly canonical 1977 gleaming orbital fortress corridor with glossy black floors and rows of glowing vertical white light-slit wall panels stretching into geometric perspective, under high-contrast practical corridor panel light and glossy black floor reflections, 1977 Panavision 35mm film photograph, 8k raw photograph, natural dermal texture, authentic pores"
+        "text_0": "photograph of vespera, medium-full shot, Lying horizontally on left side across silk sheets, head resting softly on folded left arm, right hand resting lightly along the plush outer hip curve, deep waist indentation creating dramatic feminine hourglass contours, thick plush thighs and natural curves relaxed. Round variation 23: natural side-lying silhouette, narrow waist indentation, sculpted hip flare, with confident, sovereign direct gaze with subtle natural asymmetrical micro-smirk and relaxed facial composure, mid-back-length airy jet-black 3B springy spiral ringlets with sparse subtle deep violet-indigo strands framing face, bare natural eyelids, untreated dark lashes, zero eyeliner, zero eyeshadow, bare uncolored dusty rose-nude satin lips, no lipstick, raw un-retouched dry satin-matte skin finish, zero foundation, zero bronzer, zero blush, zero highlighter, minimalist strappy black silk lingerie set with clean geometric lines, in inside private architectural boudoir interior with warm oiled oak floorboards and raw concrete feature wall, under soft directional window light with delicate 3:1 fill ratio, warm specular highlights tracing the waist curve and pelvic flare, authentic biological micro-pores, honest unretouched documentary lens rendering with natural filmic rolloff, crisp skin micro-pores, and zero plastic smoothing, 8k raw photograph, natural dermal texture, authentic pores"
       },
       "color": "rgba(0,0,0,.8)",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -1721,10 +1723,10 @@
         }
       },
       "widgets_values": [
-        "Phase2_3500_Solo/HyperStudio_Test_Sweeps"
+        "ZIT_Phase1_Workspace"
       ],
       "widgets_values_named": {
-        "output_path": "Phase2_3500_Solo/HyperStudio_Test_Sweeps"
+        "output_path": "ZIT_Phase1_Workspace"
       },
       "color": "#1f1f48",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -1954,14 +1956,6 @@
       10,
       4,
       "INT"
-    ],
-    [
-      1007,
-      20,
-      0,
-      23,
-      11,
-      "CHARACTER_PROFILE"
     ]
   ],
   "groups": [
@@ -1982,10 +1976,10 @@
   "extra": {
     "ue_links": [],
     "ds": {
-      "scale": 0.4589206213847531,
+      "scale": 0.610823347063104,
       "offset": [
-        1932.0662559401558,
-        320.2897499268404
+        363.1817570813731,
+        -602.8238155352611
       ]
     },
     "links_added_by_ue": [],

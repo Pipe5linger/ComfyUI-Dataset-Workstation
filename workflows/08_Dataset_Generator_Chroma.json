@@ -1,51 +1,174 @@
 {
-  "id": "c0sdx110-da7a-45e7-9010-sdx100000010",
+  "id": "c4r0ma11-da7a-45e7-9011-c4r0ma000011",
   "revision": 0,
-  "last_node_id": 103,
-  "last_link_id": 1006,
+  "last_node_id": 104,
+  "last_link_id": 1007,
   "nodes": [
     {
       "id": 1,
-      "type": "CheckpointLoaderSimple",
+      "type": "UnetLoaderGGUF",
       "pos": [
-        -350,
-        110
+        -360,
+        130
       ],
       "size": [
-        340,
-        100
+        230,
+        40
       ],
-      "flags": {},
+      "flags": {
+        "collapsed": true,
+        "pinned": true
+      },
       "order": 0,
       "mode": 0,
       "inputs": [
         {
-          "name": "ckpt_name",
+          "localized_name": "unet_name",
+          "name": "unet_name",
           "type": "COMBO",
           "widget": {
-            "name": "ckpt_name"
+            "name": "unet_name"
           },
           "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "MODEL",
           "name": "MODEL",
           "type": "MODEL",
+          "slot_index": 0,
           "links": [
             1
           ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-gguf",
+        "ver": "0.31.0",
+        "Node name for S&R": "UnetLoaderGGUF",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Chroma1-HD-Q6_K.gguf"
+      ],
+      "widgets_values_named": {
+        "unet_name": "Chroma1-HD-Q6_K.gguf"
+      },
+      "color": "rgba(0,0,0,.8)",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -130,
+        130
+      ],
+      "size": [
+        260,
+        110
+      ],
+      "flags": {
+        "collapsed": true,
+        "pinned": true
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
         },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
         {
           "name": "CLIP",
           "type": "CLIP",
           "links": [
             2
           ]
-        },
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "t5xxl_fp8_e4m3fn.safetensors",
+        "chroma",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "t5xxl_fp8_e4m3fn.safetensors",
+        "type": "chroma",
+        "device": "default"
+      },
+      "color": "rgba(0,0,0,.8)",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        560,
+        130
+      ],
+      "size": [
+        230,
+        40
+      ],
+      "flags": {
+        "collapsed": true,
+        "pinned": true
+      },
+      "order": 2,
+      "mode": 0,
+      "inputs": [
         {
+          "localized_name": "vae_name",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
           "name": "VAE",
           "type": "VAE",
+          "slot_index": 0,
           "links": [
             3
           ]
@@ -53,11 +176,22 @@
       ],
       "properties": {
         "cnr_id": "comfy-core",
-        "Node name for S&R": "CheckpointLoaderSimple"
+        "ver": "0.31.0",
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
       },
       "widgets_values": [
-        "sd_xl_base_1.0.safetensors"
-      ]
+        "ae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "ae.safetensors"
+      },
+      "color": "rgba(0,0,0,.8)",
+      "bgcolor": "rgba(24,24,27,.9)"
     },
     {
       "id": 90,
@@ -776,7 +910,7 @@
     },
     {
       "id": 9,
-      "type": "EmptyLatentImage",
+      "type": "EmptySD3LatentImage",
       "pos": [
         100,
         130
@@ -834,7 +968,7 @@
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.31.0",
-        "Node name for S&R": "EmptyLatentImage",
+        "Node name for S&R": "EmptySD3LatentImage",
         "ue_properties": {
           "widget_ue_connectable": {},
           "version": "7.8",
@@ -882,7 +1016,7 @@
           "localized_name": "positive",
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 9
+          "link": 1007
         },
         {
           "localized_name": "negative",
@@ -977,20 +1111,20 @@
       "widgets_values": [
         0,
         "increment",
-        28,
-        6.0,
-        "dpmpp_2m",
-        "karras",
+        30,
+        4.0,
+        "euler",
+        "simple",
         1.0
       ],
       "widgets_values_named": {
         "seed": 0,
         "control_after_generate": "increment",
-        "steps": 8,
-        "cfg": 1,
+        "steps": 30,
+        "cfg": 4.0,
         "sampler_name": "euler",
-        "scheduler": "FlowMatchEulerDiscreteScheduler",
-        "denoise": 1
+        "scheduler": "simple",
+        "denoise": 1.0
       },
       "color": "rgba(0,0,0,.8)",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -1570,13 +1704,60 @@
         }
       },
       "widgets_values": [
-        "SDXL_Phase1_Workspace"
+        "Flux_Phase1_Workspace"
       ],
       "widgets_values_named": {
         "output_path": "ZIT_Phase1_Workspace"
       },
       "color": "#1f1f48",
       "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 104,
+      "type": "FluxGuidance",
+      "pos": [
+        1250,
+        420
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "name": "guidance",
+          "type": "FLOAT",
+          "widget": {
+            "name": "guidance"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            1007
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "FluxGuidance"
+      },
+      "widgets_values": [
+        3.5
+      ],
+      "title": "FluxGuidance (BYPASSED for Chroma native CFG)"
     }
   ],
   "links": [
@@ -1590,16 +1771,16 @@
     ],
     [
       2,
-      1,
-      1,
+      2,
+      0,
       4,
       1,
       "CLIP"
     ],
     [
       3,
-      1,
-      2,
+      3,
+      0,
       11,
       1,
       "VAE"
@@ -1648,8 +1829,8 @@
       9,
       7,
       0,
-      10,
-      1,
+      104,
+      0,
       "CONDITIONING"
     ],
     [
@@ -1803,6 +1984,14 @@
       10,
       4,
       "INT"
+    ],
+    [
+      1007,
+      104,
+      0,
+      10,
+      1,
+      "CONDITIONING"
     ]
   ],
   "groups": [

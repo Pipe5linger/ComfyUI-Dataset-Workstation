@@ -233,7 +233,7 @@
           ]
         }
       ],
-      "title": "\ud83c\udfb2 Master Seed (Canvas Sync)",
+      "title": "🎲 Master Seed (Canvas Sync)",
       "properties": {
         "Run widget replace on values": false,
         "Node name for S&R": "PrimitiveNode",
@@ -390,7 +390,7 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
+        "cnr_id": "comfyui-dataset-workstation",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
         "Node name for S&R": "ZITHyperLoRALoader",
         "ue_properties": {
@@ -409,12 +409,12 @@
         1.0,
         1.0,
         "Auto Normalization (1.5 max)",
-        "D:\\AI\\Projects\\ComfyUI\\custom_nodes\\ComfyUI-Vespera-ZIT\\data\\tier_lora_recipes_amy_phase1.json",
-        "{\"_description\": \"Phase 1 Amy Foundation Synthesis Recipes (Calibrated for baseline anatomical sliders, photorealistic dermal skin textures, and 50-pose Tier sweeps)\", \"master_identity\": {\"lora\": \"\", \"default_strength_model\": 0.0, \"default_strength_clip\": 0.0, \"enabled\": false, \"role\": \"Phase 1 Foundation Synthesis: Identity LoRA disabled. The 50-pose sweep generates the base identity images.\"}, \"tiers\": {\"T1\": {\"name\": \"Tier 1: Identity Anchors & Macro Facial Portraits\", \"description\": \"Macro and close-up portraits: High facial fidelity, authentic iris clarity, delicate epidermal pores without plastic CGI smoothing.\", \"loras\": [{\"lora\": \"Detailer_EyeDetail_Z_Turbo.safetensors\", \"strength_model\": 0.12, \"strength_clip\": 0.12, \"enabled\": true, \"role\": \"gentle iris clarity and natural sclera moisture\"}, {\"lora\": \"Skin_skin texture Photorealistic style v4.5.safetensors\", \"strength_model\": 0.28, \"strength_clip\": 0.14, \"enabled\": true, \"role\": \"fine epidermal micro-pores and realistic dermis\"}, {\"lora\": \"Skin_AntiPlastic_AnalogTexture_v1.safetensors\", \"strength_model\": 0.4, \"strength_clip\": 0.2, \"enabled\": true, \"role\": \"biological subsurface scattering and analog acutance\"}, {\"lora\": \"Body_PAWG.safetensors\", \"strength_model\": 0.5, \"strength_clip\": 0.25, \"enabled\": true, \"role\": \"subtle shoulder and clavicle contouring\"}]}, \"T2\": {\"name\": \"Tier 2: Raw Anatomy, Torso & Proportions\", \"description\": \"Mid-shots and cowboy framing: Voluptuous hourglass silhouette, natural waist-to-hip ratio, and soft skin roll-off.\", \"loras\": [{\"lora\": \"Body_PAWG.safetensors\", \"strength_model\": 0.92, \"strength_clip\": 0.46, \"enabled\": true, \"role\": \"voluptuous feminine hourglass waist-hip curves\"}, {\"lora\": \"ZIB_SkinnyVoluptousSlider_v5.1.safetensors\", \"strength_model\": 0.85, \"strength_clip\": 0.85, \"enabled\": true, \"role\": \"calibrated waist cinching and bust-hip volume\"}, {\"lora\": \"Z-Hip-Slider.safetensors\", \"strength_model\": 0.7, \"strength_clip\": 0.7, \"enabled\": true, \"role\": \"curved hip contour and natural pelvic line\"}, {\"lora\": \"Skin_AntiPlastic_AnalogTexture_v1.safetensors\", \"strength_model\": 0.35, \"strength_clip\": 0.18, \"enabled\": true, \"role\": \"subsurface scattering and skin elasticity\"}, {\"lora\": \"Skin_skin texture Photorealistic style v4.5.safetensors\", \"strength_model\": 0.25, \"strength_clip\": 0.12, \"enabled\": true, \"role\": \"natural torso skin texture without plastic smoothing\"}]}, \"T3\": {\"name\": \"Tier 3: Wardrobe Agnosticism & Editorial Styling\", \"description\": \"Varied outfits, jackets, and textiles: Clean drape, fabric acutance, avoiding clothing burn-in into identity.\", \"loras\": [{\"lora\": \"Body_PAWG.safetensors\", \"strength_model\": 0.85, \"strength_clip\": 0.42, \"enabled\": true, \"role\": \"natural silhouette under tailored clothing\"}, {\"lora\": \"Skin_skin texture Photorealistic style v4.5.safetensors\", \"strength_model\": 0.25, \"strength_clip\": 0.12, \"enabled\": true, \"role\": \"visible skin texture on exposed arms and neck\"}, {\"lora\": \"Skin_AntiPlastic_AnalogTexture_v1.safetensors\", \"strength_model\": 0.3, \"strength_clip\": 0.15, \"enabled\": true, \"role\": \"textile weave fidelity and analog dynamic range\"}, {\"lora\": \"Lighting_zit_realistic_twisted_light.safetensors\", \"strength_model\": 0.22, \"strength_clip\": 0.11, \"enabled\": true, \"role\": \"clean editorial studio lighting roll-off\"}]}, \"T4\": {\"name\": \"Tier 4: 3D Spatial Awareness & Dynamic Movement\", \"description\": \"Full-length head-to-toe: Balanced limb anatomy, footwear definition, spatial perspective depth.\", \"loras\": [{\"lora\": \"Body_PAWG.safetensors\", \"strength_model\": 0.88, \"strength_clip\": 0.44, \"enabled\": true, \"role\": \"full-body posture, leg tone and silhouette balance\"}, {\"lora\": \"Skin_AntiPlastic_AnalogTexture_v1.safetensors\", \"strength_model\": 0.3, \"strength_clip\": 0.15, \"enabled\": true, \"role\": \"full-length depth and anti-plastic shading\"}, {\"lora\": \"Lighting_zit_realistic_twisted_light.safetensors\", \"strength_model\": 0.25, \"strength_clip\": 0.12, \"enabled\": true, \"role\": \"environmental light integration and floor shadows\"}, {\"lora\": \"Skin_skin texture Photorealistic style v4.5.safetensors\", \"strength_model\": 0.25, \"strength_clip\": 0.12, \"enabled\": true, \"role\": \"resolving distant skin highlights cleanly\"}]}}}"
+        "data/tier_lora_recipes_phase1_template.json",
+        "{\"_description\": \"Phase 1 Subject_A Foundation Synthesis Recipes (Calibrated for baseline anatomical sliders, photorealistic dermal skin textures, and 50-pose Tier sweeps)\", \"master_identity\": {\"lora\": \"\", \"default_strength_model\": 0.0, \"default_strength_clip\": 0.0, \"enabled\": false, \"role\": \"Phase 1 Foundation Synthesis: Identity LoRA disabled. The 50-pose sweep generates the base identity images.\"}, \"tiers\": {\"T1\": {\"name\": \"Tier 1: Identity Anchors & Macro Facial Portraits\", \"description\": \"Macro and close-up portraits: High facial fidelity, authentic iris clarity, delicate epidermal pores without plastic CGI smoothing.\", \"loras\": [{\"lora\": \"Detailer_EyeDetail_Z_Turbo.safetensors\", \"strength_model\": 0.12, \"strength_clip\": 0.12, \"enabled\": true, \"role\": \"gentle iris clarity and natural sclera moisture\"}, {\"lora\": \"Skin_skin texture Photorealistic style v4.5.safetensors\", \"strength_model\": 0.28, \"strength_clip\": 0.14, \"enabled\": true, \"role\": \"fine epidermal micro-pores and realistic dermis\"}, {\"lora\": \"Skin_AntiPlastic_AnalogTexture_v1.safetensors\", \"strength_model\": 0.4, \"strength_clip\": 0.2, \"enabled\": true, \"role\": \"biological subsurface scattering and analog acutance\"}, {\"lora\": \"Body_PAWG.safetensors\", \"strength_model\": 0.5, \"strength_clip\": 0.25, \"enabled\": true, \"role\": \"subtle shoulder and clavicle contouring\"}]}, \"T2\": {\"name\": \"Tier 2: Raw Anatomy, Torso & Proportions\", \"description\": \"Mid-shots and cowboy framing: Voluptuous hourglass silhouette, natural waist-to-hip ratio, and soft skin roll-off.\", \"loras\": [{\"lora\": \"Body_PAWG.safetensors\", \"strength_model\": 0.92, \"strength_clip\": 0.46, \"enabled\": true, \"role\": \"voluptuous feminine hourglass waist-hip curves\"}, {\"lora\": \"ZIB_SkinnyVoluptousSlider_v5.1.safetensors\", \"strength_model\": 0.85, \"strength_clip\": 0.85, \"enabled\": true, \"role\": \"calibrated waist cinching and bust-hip volume\"}, {\"lora\": \"Z-Hip-Slider.safetensors\", \"strength_model\": 0.7, \"strength_clip\": 0.7, \"enabled\": true, \"role\": \"curved hip contour and natural pelvic line\"}, {\"lora\": \"Skin_AntiPlastic_AnalogTexture_v1.safetensors\", \"strength_model\": 0.35, \"strength_clip\": 0.18, \"enabled\": true, \"role\": \"subsurface scattering and skin elasticity\"}, {\"lora\": \"Skin_skin texture Photorealistic style v4.5.safetensors\", \"strength_model\": 0.25, \"strength_clip\": 0.12, \"enabled\": true, \"role\": \"natural torso skin texture without plastic smoothing\"}]}, \"T3\": {\"name\": \"Tier 3: Wardrobe Agnosticism & Editorial Styling\", \"description\": \"Varied outfits, jackets, and textiles: Clean drape, fabric acutance, avoiding clothing burn-in into identity.\", \"loras\": [{\"lora\": \"Body_PAWG.safetensors\", \"strength_model\": 0.85, \"strength_clip\": 0.42, \"enabled\": true, \"role\": \"natural silhouette under tailored clothing\"}, {\"lora\": \"Skin_skin texture Photorealistic style v4.5.safetensors\", \"strength_model\": 0.25, \"strength_clip\": 0.12, \"enabled\": true, \"role\": \"visible skin texture on exposed arms and neck\"}, {\"lora\": \"Skin_AntiPlastic_AnalogTexture_v1.safetensors\", \"strength_model\": 0.3, \"strength_clip\": 0.15, \"enabled\": true, \"role\": \"textile weave fidelity and analog dynamic range\"}, {\"lora\": \"Lighting_zit_realistic_twisted_light.safetensors\", \"strength_model\": 0.22, \"strength_clip\": 0.11, \"enabled\": true, \"role\": \"clean editorial studio lighting roll-off\"}]}, \"T4\": {\"name\": \"Tier 4: 3D Spatial Awareness & Dynamic Movement\", \"description\": \"Full-length head-to-toe: Balanced limb anatomy, footwear definition, spatial perspective depth.\", \"loras\": [{\"lora\": \"Body_PAWG.safetensors\", \"strength_model\": 0.88, \"strength_clip\": 0.44, \"enabled\": true, \"role\": \"full-body posture, leg tone and silhouette balance\"}, {\"lora\": \"Skin_AntiPlastic_AnalogTexture_v1.safetensors\", \"strength_model\": 0.3, \"strength_clip\": 0.15, \"enabled\": true, \"role\": \"full-length depth and anti-plastic shading\"}, {\"lora\": \"Lighting_zit_realistic_twisted_light.safetensors\", \"strength_model\": 0.25, \"strength_clip\": 0.12, \"enabled\": true, \"role\": \"environmental light integration and floor shadows\"}, {\"lora\": \"Skin_skin texture Photorealistic style v4.5.safetensors\", \"strength_model\": 0.25, \"strength_clip\": 0.12, \"enabled\": true, \"role\": \"resolving distant skin highlights cleanly\"}]}}}"
       ],
       "color": "#233",
       "bgcolor": "#355",
-      "title": "\u26a1 ZIT Hyper LoRA Loader (Amy Phase 1 Foundation)"
+      "title": "⚡ ZIT Hyper LoRA Loader (Subject_A Phase 1 Foundation)"
     },
     {
       "id": 5,
@@ -506,7 +506,7 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
+        "cnr_id": "comfyui-dataset-workstation",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
         "Node name for S&R": "PoseActionNode",
         "ue_properties": {
@@ -519,11 +519,11 @@
       },
       "widgets_values": [
         1301,
-        "\ud83d\udd04 Legacy 4-Tier Master Sweep (1 Round: Tier 1 to Tier 4 - 50 Poses)"
+        "🔄 Legacy 4-Tier Master Sweep (1 Round: Tier 1 to Tier 4 - 50 Poses)"
       ],
       "color": "#223",
       "bgcolor": "#335",
-      "title": "\ud83e\udd38 Pose & Action Engine (50 Poses: T1-T4 Sweep)"
+      "title": "🤸 Pose & Action Engine (50 Poses: T1-T4 Sweep)"
     },
     {
       "id": 6,
@@ -747,7 +747,7 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
+        "cnr_id": "comfyui-dataset-workstation",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
         "Node name for S&R": "PromptWorkstation",
         "ue_properties": {
@@ -760,18 +760,18 @@
       },
       "widgets_values": [
         1301,
-        "photorealistic 8k portrait of Amy, stunning woman in her mid-30s, luminous warm-neutral porcelain skin with authentic micro-pores and golden subcutaneous warmth, dewy peach-rose flush high on sculpted cheekbones, soft heart-oval face with full sensual cheeks and elegant jawline contour, high smooth forehead, cute refined button nose with delicate bridge and soft-tapered tip, deep-set almond-shaped hazel eyes with amber-gold striations, dark limbal rings, positive feline canthal tilt, heavy-lidded seductive gaze, arched dark sable brows, sharply defined philtral columns and carved curved cupid's bow, full plush naturally contoured lips with subtle natural moisture, knowing sensual smirk revealing ivory teeth, wet-look glossy jet-black 3B/3C spiral corkscrew curls with vibrant electric-indigo and violet reflex framing cheekbones and bare shoulders, athletic voluptuous hourglass figure with toned feminine curves",
-        "\ud83c\udfb2 Dynamic Rotation",
-        "\ud83c\udfb2 Dynamic Rotation",
-        "\ud83c\udfb2 Dynamic Rotation",
-        "\ud83c\udfb2 Dynamic Rotation",
-        "\u2728 Pose Engine Matched",
+        "photorealistic 8k portrait of Subject_A, stunning woman in her mid-30s, luminous warm-neutral porcelain skin with authentic micro-pores and golden subcutaneous warmth, dewy peach-rose flush high on sculpted cheekbones, soft heart-oval face with full sensual cheeks and elegant jawline contour, high smooth forehead, cute refined button nose with delicate bridge and soft-tapered tip, deep-set almond-shaped hazel eyes with amber-gold striations, dark limbal rings, positive feline canthal tilt, heavy-lidded seductive gaze, arched dark sable brows, sharply defined philtral columns and carved curved cupid's bow, full plush naturally contoured lips with subtle natural moisture, knowing sensual smirk revealing ivory teeth, wet-look glossy jet-black 3B/3C spiral corkscrew curls with vibrant electric-indigo and violet reflex framing cheekbones and bare shoulders, athletic voluptuous hourglass figure with toned feminine curves",
+        "🎲 Dynamic Rotation",
+        "🎲 Dynamic Rotation",
+        "🎲 Dynamic Rotation",
+        "🎲 Dynamic Rotation",
+        "✨ Pose Engine Matched",
         "captured on 35mm full-frame cinema sensor with 50mm f/1.4 prime lens, crisp edge-to-edge optical acutance, authentic human dermal micro-texture with zero specular clipping, balanced ambient fill with soft directional key lighting, authentic tonal gradation, clean shadow roll-off, zero plastic CGI smoothing",
         "beach, sand, ocean, sea, coastline, seashore, waves, shoreline, palm trees, tropical, resort, pool, outdoor water, orange skin, bronzer, oversaturated skin, sunburn, spray tan, artificial red tint, jaundiced yellow skin, terracotta skin, chubby face, round face, fat face, puffy cheeks, double chin, bloated face, fleshy neck, soft round jawline, overfilled lips, duck lips, lip filler, swollen lips, water droplets on skin, sweat beads, specular beads, skin glitter, white dots on skin, stretch marks, thigh striations, white lines on skin, facial hair, beard, stubble, jawline fuzz, peach fuzz, vellus hair, excessive coarse pores, pitted acne scars, diseased skin, hair dust, dandruff, white specks in hair, gold flecks in hair, hair pins, floating dust particles, dappled light spots on skin, blotchy skin shadows, oily skin, greasy sheen, hip crease, double hip line, phantom thong, leotard, bodysuit, booty shorts, cutout clothing, butt cutout, exposed buttocks, torn pants, missing trousers, multiple people, duplicate person, deformed anatomy, poorly rendered, cartoon, 3d render, illustration, anime, low quality, blurry, text, watermark"
       ],
       "color": "#223",
       "bgcolor": "#335",
-      "title": "\ud83d\udc51 Prompt Workstation (Amy Forensic Face / Vespera Body)"
+      "title": "👑 Prompt Workstation (Subject_A Forensic Face / Vespera Body)"
     },
     {
       "id": 7,
@@ -1215,11 +1215,11 @@
         }
       },
       "widgets_values": [
-        "Amy_Phase1_Studio/amy_p1"
+        "ZIT_Phase1_Studio/zit_p1"
       ],
       "color": "#223",
       "bgcolor": "#335",
-      "title": "\ud83d\udcbe Save Standard Render (Amy Phase 1)"
+      "title": "💾 Save Standard Render (Subject_A Phase 1)"
     },
     {
       "id": 13,
@@ -1257,7 +1257,7 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
+        "cnr_id": "comfyui-custom-scripts",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
         "Node name for S&R": "ShowText|pysssss",
         "ue_properties": {
@@ -1267,7 +1267,7 @@
         }
       },
       "widgets_values": [
-        "### \u26a1 ZIT Hyper LoRA Loader Report\n**Active Tier**: `Tier 1: Identity Anchors & High-End Editorial Portraits` [T1]\n**Master Identity**: `1.05` | **Tier Multiplier**: `0.95` (\u26a0\ufe0f Anti-Burn scaled total from 2.61 to 1.50)\n\n- **Vespera_ZIT_Phase_2_.safetensors** [Master Identity Anchor] -> Model: `0.60`, CLIP: `0.60` | *Triggers: None*\n- **Detailer_EyeDetail_Z_Turbo.safetensors** [gentle iris clarity without over-driving skin pore coarseness] -> Model: `0.05`, CLIP: `0.05` | *Triggers: None*\n- **Body_PAWG.safetensors** [custom tier modifier] -> Model: `0.48`, CLIP: `0.24` | *Triggers: p0wgstyle*\n- **Skin_skin texture Photorealistic style v4.5.safetensors** [gentle natural dermal micro-pores and fine skin fidelity] -> Model: `0.14`, CLIP: `0.07` | *Triggers: None*\n- **Skin_AntiPlastic_AnalogTexture_v1.safetensors** [biological subsurface scattering, material physics & natural melanin tone] -> Model: `0.22`, CLIP: `0.11` | *Triggers: None*\n\n**Harvested Trigger Words**: `p0wgstyle`"
+        "### ⚡ ZIT Hyper LoRA Loader Report\n**Active Tier**: `Tier 1: Identity Anchors & High-End Editorial Portraits` [T1]\n**Master Identity**: `1.05` | **Tier Multiplier**: `0.95` (⚠️ Anti-Burn scaled total from 2.61 to 1.50)\n\n- **Vespera_ZIT_Phase_2_.safetensors** [Master Identity Anchor] -> Model: `0.60`, CLIP: `0.60` | *Triggers: None*\n- **Detailer_EyeDetail_Z_Turbo.safetensors** [gentle iris clarity without over-driving skin pore coarseness] -> Model: `0.05`, CLIP: `0.05` | *Triggers: None*\n- **Body_PAWG.safetensors** [custom tier modifier] -> Model: `0.48`, CLIP: `0.24` | *Triggers: p0wgstyle*\n- **Skin_skin texture Photorealistic style v4.5.safetensors** [gentle natural dermal micro-pores and fine skin fidelity] -> Model: `0.14`, CLIP: `0.07` | *Triggers: None*\n- **Skin_AntiPlastic_AnalogTexture_v1.safetensors** [biological subsurface scattering, material physics & natural melanin tone] -> Model: `0.22`, CLIP: `0.11` | *Triggers: None*\n\n**Harvested Trigger Words**: `p0wgstyle`"
       ],
       "color": "#233",
       "bgcolor": "#355"
@@ -1351,9 +1351,9 @@
           ]
         }
       ],
-      "title": "\u270d\ufe0f Manual Positive Prompt & Bypass Switch (Amy)",
+      "title": "✍️ Manual Positive Prompt & Bypass Switch (Subject_A)",
       "properties": {
-        "cnr_id": "comfyui-workflow-encrypt",
+        "cnr_id": "comfyui-dataset-workstation",
         "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
         "Node name for S&R": "ZITManualPromptBypassNode",
         "ue_properties": {
@@ -1363,9 +1363,9 @@
         }
       },
       "widgets_values": [
-        "\u26a1 Automated Generator (PromptWorkstation)",
-        "photorealistic 8k portrait of Amy, stunning woman in her mid-30s with soft heart-oval face, deep-set hazel almond eyes, cute button nose, and natural glossy satin lips, athletic hourglass curves, in a minimalist editorial studio with soft directional key lighting, natural dermal texture, subsurface scattering, authentic skin fidelity",
-        "Amy_Phase1_Studio/Manual/amy_manual"
+        "⚡ Automated Generator (PromptWorkstation)",
+        "photorealistic 8k portrait of Subject_A, stunning woman in her mid-30s with soft heart-oval face, deep-set hazel almond eyes, cute button nose, and natural glossy satin lips, athletic hourglass curves, in a minimalist editorial studio with soft directional key lighting, natural dermal texture, subsurface scattering, authentic skin fidelity",
+        "ZIT_Phase1_Studio/Manual/zit_manual"
       ],
       "color": "#322",
       "bgcolor": "#533"

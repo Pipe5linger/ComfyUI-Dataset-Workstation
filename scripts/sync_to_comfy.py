@@ -133,11 +133,13 @@ def main():
         node_files_count = copy_tree_safe(SRC_ROOT, DST_CUSTOM_NODES)
         print(f"[+] Synced {node_files_count} files into ComfyUI custom nodes.")
 
-    # Mirror workflows with canvas layout protection
+    # Mirror public flagship workflows into ComfyUI/user/default/workflows/public_templates/
+    # so personal top-level ComfyUI workflows are never cluttered by template syncs.
     src_wf = SRC_ROOT / "workflows"
     if src_wf.exists():
-        print("[*] Synchronizing workflow JSONs (Canvas Protection Active)...")
-        fwd, rev = sync_workflows_protected(src_wf, DST_WORKFLOWS)
+        dst_public_wf = DST_WORKFLOWS / "public_templates"
+        print(f"[*] Synchronizing public workflow JSONs -> {dst_public_wf} (Canvas Protection Active)...")
+        fwd, rev = sync_workflows_protected(src_wf, dst_public_wf)
         print(f"[+] Workflows processed: {fwd} forward synced, {rev} reverse-synced (canvas layouts preserved).")
 
         example_dir = SRC_ROOT / "example_workflows"
