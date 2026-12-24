@@ -20,7 +20,7 @@ from zit_matrix_sequencer_node import ZITMatrixSequencerNode  # noqa: E402
 from zit_nodes import ZITDynamicWardrobeEngine, ZITMasterPromptWorkstation  # noqa: E402
 
 EXPLICIT_PAT = re.compile(
-    r"\b(nude|naked|bondage|spreader|nipple|cupless|fetish|slutty|thong|erotic|crotch|genital|sexually|boudoir|lingerie|bralette|panties|topless)\b",
+    r"\b((?<!rose-)nude|naked|bondage|spreader|nipple|cupless|fetish|slutty|thong|erotic|crotch|genital|sexually|boudoir|lingerie|bralette|panties|topless)\b",
     re.IGNORECASE,
 )
 

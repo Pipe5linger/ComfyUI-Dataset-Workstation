@@ -40,6 +40,8 @@ class ZITMatrixSequencerNode:
         50, 53, 56, 59, 62,
     ]
     COSPLAY_ALL_MODE = "🎭 Cosplay Studio: All 9 Universes Sweep"
+    PROMPT_GENERATOR_MODE = "🎲 Prompt Generator"
+    VAULT_ROULETTE_MODE = "🎰 Vault Roulette (Coherent Mashup)"
     COSPLAY_UNIVERSE_MODES = {
         "🎭 Cosplay: Star Wars (OT Canon & Legends)": "star_wars",
         "🎭 Cosplay: Parisian Noir & Hosiery Boudoir": "parisian_noir",
@@ -72,6 +74,8 @@ class ZITMatrixSequencerNode:
         "🎲 Single Slot Direct Index",
         COSPLAY_ALL_MODE,
         *COSPLAY_UNIVERSE_MODES.keys(),
+        PROMPT_GENERATOR_MODE,
+        VAULT_ROULETTE_MODE,
     ]
 
     GENERATION_ENGINES = [
@@ -462,6 +466,413 @@ class ZITMatrixSequencerNode:
         )
         return (payload, tier_tag, idx, telemetry)
 
+    def _sequence_prompt_generator_slot(
+        self,
+        master_seed: int,
+        starting_round: int,
+    ) -> Tuple[dict, str, int, str]:
+        """Clean pass-through payload when ZIT Prompt Generator (Node 4) owns prompt synthesis."""
+        try:
+            seed_int = int(master_seed)
+        except (TypeError, ValueError):
+            seed_int = 0
+        slot_idx = abs(seed_int) % 10000
+        round_number = max(1, int(starting_round or 1))
+        tier_tag = "T2"
+        pose_name = f"PromptGen_{slot_idx:04d}"
+
+        payload = {
+            "slot_id": slot_idx,
+            "slot_in_tier": slot_idx + 1,
+            "round_number": round_number,
+            "tier": tier_tag,
+            "framing": "",
+            "pose": "",
+            "expression": "",
+            "is_bare_face": False,
+            "skip_wardrobe_guard": True,
+            "prompt_generator_mode": True,
+            "wardrobe": "",
+            "footwear": "",
+            "scene": "",
+            "lighting": "",
+            "optics": "",
+            "seed": seed_int,
+            "pose_name": pose_name,
+            "pose_index": slot_idx,
+            "archetype_block": round_number - 1,
+            "physics": "",
+            "universe": "prompt_generator",
+            "spice": "prompt_generator",
+            "eye_makeup": "",
+            "lipstick": "",
+            "nail_polish": "",
+            "cosmetics_override": "",
+            "face_cosmetics_override": "",
+        }
+
+        telemetry = (
+            f"🎲 PROMPT GENERATOR PASS-THROUGH | {pose_name}_R{round_number:02d} | "
+            f"Tier: {tier_tag} | Seed: {seed_int} (Zero Vault Bleed)"
+        )
+        return (payload, tier_tag, slot_idx, telemetry)
+
+    _ROULETTE_PROP_LOCK_RE = re.compile(
+        r"\b(bathtub|soaking\s+tub|copper\s+tub|shower|steering\s+wheel|car\s+seat|dashboard|"
+        r"motorcycle|saddle|horseback|swimming\s+pool|underwater|bedpost|canopy\s+bed|mattress|"
+        r"coffin|throne|opera\s+box|star\s+destroyer|cockpit|cantina|bunker|trench|altar|"
+        r"chains?\s+suspended|shibari\s+rig|suspension\s+frame|bridge\s+viewport)\b",
+        re.IGNORECASE,
+    )
+
+    @staticmethod
+    def _roulette_pick(items: list, channel: str, seed_int: int, round_number: int):
+        if not items:
+            return None
+        digest = hashlib.sha256(
+            f"roulette:{channel}:{seed_int}:{round_number}".encode("utf-8")
+        ).digest()
+        return items[int.from_bytes(digest[:4], "big") % len(items)]
+
+    def _build_roulette_pools(self) -> dict:
+        cache_key = "__roulette_pools_v1__"
+        if cache_key in self._VAULT_CACHE:
+            return self._VAULT_CACHE[cache_key]
+
+        scenes_couture = []
+        scenes_boudoir = []
+        scenes_all = []
+
+        # 1. Scene Vault (already coupled scene + lighting)
+        sv = self._load_json_vault("scene_vault.json")
+        if isinstance(sv, dict):
+            for cat, entries in sv.items():
+                if str(cat).startswith("_") or not isinstance(entries, list):
+                    continue
+                cat_low = str(cat).lower()
+                is_intimate = any(k in cat_low for k in ("intimate", "boudoir", "bedroom", "luxury", "noir", "night"))
+                for item in entries:
+                    if not isinstance(item, str) or not item.strip():
+                        continue
+                    rec = {
+                        "scene": item.strip(),
+                        "lighting": "",
+                        "optics": "35mm editorial lens, natural depth of field, authentic film grain",
+                        "source": "scene_vault",
+                    }
+                    scenes_all.append(rec)
+                    if is_intimate:
+                        scenes_boudoir.append(rec)
+                    else:
+                        scenes_couture.append(rec)
+
+        # 2. Cosplay & Bondage Vaults (coupled env + lighting + optics, plus poses & wardrobes)
+        poses_pool = []
+        wardrobe_couture = []
+        wardrobe_boudoir = []
+        wardrobe_implied = []
+
+        cosplay_vault = self._load_json_vault("cosplay_themes_vault.json")
+        bondage_vault = self._load_json_vault("bondage_lingerie_vault.json")
+        combined_themed = []
+        for src_name, vault_obj in (
+            ("cosplay_themes", cosplay_vault),
+            ("bondage_lingerie", bondage_vault),
+        ):
+            if not isinstance(vault_obj, dict):
+                continue
+            for univ, items in vault_obj.items():
+                if str(univ).startswith("_") or not isinstance(items, list):
+                    continue
+                for entry in items:
+                    if isinstance(entry, dict):
+                        combined_themed.append((src_name, entry))
+
+        for src_name, entry in combined_themed:
+            spice = str(entry.get("spice", "couture")).lower()
+            env_t = str(entry.get("env", "")).strip()
+            light_t = str(entry.get("lighting", "")).strip()
+            optics_t = str(entry.get("optics", "")).strip()
+            if env_t:
+                rec = {
+                    "scene": env_t,
+                    "lighting": light_t,
+                    "optics": optics_t,
+                    "source": src_name,
+                }
+                scenes_all.append(rec)
+                if "implied" in spice or "boudoir" in spice or src_name == "bondage_lingerie":
+                    scenes_boudoir.append(rec)
+                else:
+                    scenes_couture.append(rec)
+
+            pose_t = str(entry.get("pose", "")).strip()
+            framing_t = str(entry.get("framing", "")).strip()
+            if pose_t and not self._ROULETTE_PROP_LOCK_RE.search(pose_t):
+                poses_pool.append({
+                    "pose": pose_t,
+                    "framing": framing_t or "three-quarter portrait",
+                    "optics": optics_t,
+                    "source": src_name,
+                })
+
+            attire_t = str(entry.get("attire", "")).strip()
+            if attire_t:
+                w_rec = {"wardrobe": attire_t, "footwear": str(entry.get("footwear", "")).strip(), "source": src_name}
+                if "implied" in spice:
+                    wardrobe_implied.append(w_rec)
+                elif "boudoir" in spice or src_name == "bondage_lingerie":
+                    wardrobe_boudoir.append(w_rec)
+                else:
+                    wardrobe_couture.append(w_rec)
+
+        # 3. Master Matrix Poses (T2-T5 prop-safe poses + coupled T3/T4/T5 environments)
+        matrix_vault = self._load_json_vault("zit_matrix_poses_2275.json")
+        if isinstance(matrix_vault, dict):
+            for tier_key in ("tier2", "tier3", "tier4", "tier5"):
+                arr = matrix_vault.get(tier_key, [])
+                if not isinstance(arr, list):
+                    continue
+                for entry in arr:
+                    if not isinstance(entry, dict):
+                        continue
+                    pose_raw = str(entry.get("pose", "")).strip()
+                    pose_clean = re.sub(r"\s*Round variation\s+\d+\s*:.*$", "", pose_raw, flags=re.IGNORECASE).strip()
+                    if pose_clean and not self._ROULETTE_PROP_LOCK_RE.search(pose_clean):
+                        poses_pool.append({
+                            "pose": pose_clean,
+                            "framing": str(entry.get("framing", "")).strip() or "three-quarter portrait",
+                            "optics": str(entry.get("optics", "")).strip(),
+                            "source": f"matrix_{tier_key}",
+                        })
+                    env_t = re.sub(r"^\s*situated\s+", "", str(entry.get("env", "")).strip(), flags=re.IGNORECASE).strip()
+                    light_t = str(entry.get("lighting", "")).strip()
+                    if env_t and tier_key in ("tier3", "tier4", "tier5"):
+                        rec = {
+                            "scene": env_t,
+                            "lighting": light_t,
+                            "optics": str(entry.get("optics", "")).strip(),
+                            "source": f"matrix_{tier_key}",
+                        }
+                        scenes_all.append(rec)
+                        if tier_key == "tier5":
+                            scenes_boudoir.append(rec)
+                        else:
+                            scenes_couture.append(rec)
+
+        # 4. Wardrobe Vaults (wardrobe_vault.json + t5_wardrobe_vault_500.json + optional adult boudoir)
+        wv = self._load_json_vault("wardrobe_vault.json")
+        if isinstance(wv, dict):
+            for cat, items in wv.items():
+                if str(cat).startswith("_") or not isinstance(items, list):
+                    continue
+                cat_low = str(cat).lower()
+                is_b = any(k in cat_low for k in ("boudoir", "lingerie", "intimate", "swim"))
+                for item in items:
+                    if isinstance(item, str) and item.strip():
+                        w_rec = {"wardrobe": item.strip(), "footwear": "", "source": "wardrobe_vault"}
+                        if is_b:
+                            wardrobe_boudoir.append(w_rec)
+                        else:
+                            wardrobe_couture.append(w_rec)
+
+        t5_wv = self._load_json_vault("t5_wardrobe_vault_500.json")
+        if isinstance(t5_wv, dict) and isinstance(t5_wv.get("ensembles"), list):
+            for item in t5_wv["ensembles"]:
+                if isinstance(item, str) and item.strip():
+                    w_rec = {"wardrobe": item.strip(), "footwear": "", "source": "t5_wardrobe_500"}
+                    wardrobe_boudoir.append(w_rec)
+                    if any(k in item.lower() for k in ("sheer", "open-cup", "transparent", "micro", "minimal", "unbuttoned")):
+                        wardrobe_implied.append(w_rec)
+
+        if is_adult_pack_enabled():
+            b_extra = load_adult_pack_json("wardrobe_boudoir.json", {})
+            if isinstance(b_extra, dict):
+                for items in b_extra.values():
+                    if isinstance(items, list):
+                        for item in items:
+                            if isinstance(item, str) and item.strip():
+                                wardrobe_boudoir.append({"wardrobe": item.strip(), "footwear": "", "source": "adult_boudoir"})
+
+        pools = {
+            "scenes_all": scenes_all,
+            "scenes_couture": scenes_couture or scenes_all,
+            "scenes_boudoir": scenes_boudoir or scenes_all,
+            "poses": poses_pool,
+            "wardrobe_couture": wardrobe_couture,
+            "wardrobe_boudoir": wardrobe_boudoir or wardrobe_couture,
+            "wardrobe_implied": wardrobe_implied or wardrobe_boudoir or wardrobe_couture,
+            "wardrobe_all": wardrobe_couture + wardrobe_boudoir + wardrobe_implied,
+        }
+        self._VAULT_CACHE[cache_key] = pools
+        return pools
+
+    def _sequence_vault_roulette_slot(
+        self,
+        master_seed: int,
+        generation_engine: str,
+        starting_round: int,
+        ollama_model: str,
+        ollama_url: str,
+        cosplay_spice_level: str,
+    ) -> Tuple[dict, str, int, str]:
+        """Coherent multi-vault combinatorial roulette (0 VRAM deterministic, optional Hybrid Ollama)."""
+        try:
+            seed_int = int(master_seed)
+        except (TypeError, ValueError):
+            seed_int = 0
+        slot_idx = abs(seed_int) % 10000
+        round_number = max(1, int(starting_round or 1))
+        spice_str = (cosplay_spice_level or "All Spice Levels (Mixed)").strip()
+
+        pools = self._build_roulette_pools()
+
+        if "Couture" in spice_str:
+            scene_pool = pools["scenes_couture"]
+            wardrobe_pool = pools["wardrobe_couture"]
+            tier_tag = "T3"
+            skip_guard = False
+            spice_tag = "couture"
+        elif "Boudoir" in spice_str:
+            scene_pool = pools["scenes_boudoir"]
+            wardrobe_pool = pools["wardrobe_boudoir"]
+            tier_tag = "T2"
+            skip_guard = True
+            spice_tag = "boudoir"
+        elif "Implied" in spice_str:
+            scene_pool = pools["scenes_boudoir"]
+            wardrobe_pool = pools["wardrobe_implied"]
+            tier_tag = "T2"
+            skip_guard = True
+            spice_tag = "implied_nude"
+        else:
+            scene_pool = pools["scenes_all"]
+            wardrobe_pool = pools["wardrobe_all"]
+            tier_tag = "T2"
+            skip_guard = True
+            spice_tag = "mixed"
+
+        scene_rec = self._roulette_pick(scene_pool, "scene", seed_int, round_number) or {
+            "scene": "candlelit Parisian apartment interior",
+            "lighting": "warm directional tungsten rim light",
+            "optics": "50mm f/1.8 natural shallow depth of field",
+            "source": "fallback",
+        }
+        pose_rec = self._roulette_pick(pools["poses"], "pose", seed_int, round_number) or {
+            "pose": "standing in a relaxed confident hourglass stance",
+            "framing": "three-quarter portrait",
+            "optics": "",
+            "source": "fallback",
+        }
+        wardrobe_rec = self._roulette_pick(wardrobe_pool, "wardrobe", seed_int, round_number) or {
+            "wardrobe": "tailored black silk dress",
+            "footwear": "",
+            "source": "fallback",
+        }
+
+        scene_text = scene_rec["scene"]
+        lighting_text = scene_rec["lighting"]
+        optics_text = scene_rec["optics"] or pose_rec["optics"] or "50mm f/1.8 candid cinematic lens"
+        pose_text = pose_rec["pose"]
+        framing_text = pose_rec["framing"] or "three-quarter portrait"
+
+        # Strip redundant leading "wearing " so compiler prose doesn't emit "Wearing Wearing..."
+        wardrobe_text = re.sub(r"^\s*wearing\s+(?:a\s+|an\s+)?", "", wardrobe_rec["wardrobe"], flags=re.IGNORECASE).strip()
+        footwear_text = wardrobe_rec.get("footwear", "")
+
+        expression_text = self._roulette_pick(list(self.EXPRESSION_GAZE_POOL), "expr", seed_int, round_number) or self.EXPRESSION_GAZE_POOL[0]
+
+        # 25% bare-face natural variety, 75% curated cosmetics from cosplay_cosmetics_vault
+        cos_roll = self._roulette_pick([0, 1, 2, 3], "cos_mode", seed_int, round_number)
+        if cos_roll == 0:
+            is_bare_face = True
+            eye_makeup = lipstick = nail_polish = ""
+            cosmetics_parts = []
+            face_cosmetics_parts = []
+        else:
+            is_bare_face = False
+            eye_makeup, lipstick, nail_polish = self._pick_cosplay_cosmetics(
+                seed_int, slot_idx, round_number, "vault_roulette"
+            )
+            cosmetics_parts = [x for x in (eye_makeup, lipstick, nail_polish) if x]
+            face_cosmetics_parts = [x for x in (eye_makeup, lipstick) if x]
+
+        ollama_status_log = "Deterministic Roulette (0 VRAM)"
+        if "Hybrid Ollama" in (generation_engine or ""):
+            target_model = (ollama_model or "").strip()
+            if not target_model or "http" in target_model or "127.0.0.1" in target_model:
+                target_model = "hermes3:8b"
+            clean_url = (ollama_url or "").strip()
+            if not clean_url or not clean_url.startswith("http"):
+                clean_url = "http://127.0.0.1:11434"
+            try:
+                req_payload = {
+                    "model": target_model,
+                    "system": (
+                        "You are an atmospheric cinematography director. Blend the given setting and wardrobe "
+                        "into 2 concise, grounded sentences describing coherent light, texture, and mood with no preamble."
+                    ),
+                    "prompt": f"Setting: {scene_text}. Wardrobe: {wardrobe_text}. Pose: {pose_text}.",
+                    "stream": False,
+                    "options": {"num_predict": 180, "temperature": 0.5},
+                }
+                req = urllib.request.Request(
+                    f"{clean_url.rstrip('/')}/api/generate",
+                    data=json.dumps(req_payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=45.0) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    raw_synth = data.get("response", "").strip()
+                    if "</think>" in raw_synth:
+                        synth_resp = raw_synth.split("</think>")[-1].strip()
+                    else:
+                        synth_resp = re.sub(r"<think>.*?</think>", "", raw_synth, flags=re.DOTALL).strip()
+                    if synth_resp:
+                        scene_text = f"{scene_text}. {synth_resp}"
+                        ollama_status_log = f"🧠 Ollama Roulette ({target_model}) ✅"
+            except Exception as e:
+                ollama_status_log = f"⚠️ Ollama Fallback ({e})"
+            finally:
+                self._purge_ollama_vram(clean_url, target_model)
+
+        pose_name = f"Roulette_{slot_idx:04d}"
+        payload = {
+            "slot_id": slot_idx,
+            "slot_in_tier": slot_idx + 1,
+            "round_number": round_number,
+            "tier": tier_tag,
+            "framing": framing_text,
+            "pose": pose_text,
+            "expression": expression_text,
+            "is_bare_face": is_bare_face,
+            "skip_wardrobe_guard": skip_guard,
+            "wardrobe": wardrobe_text,
+            "footwear": footwear_text,
+            "scene": scene_text,
+            "lighting": lighting_text,
+            "optics": optics_text,
+            "seed": seed_int,
+            "pose_name": pose_name,
+            "pose_index": slot_idx,
+            "archetype_block": round_number - 1,
+            "physics": "",
+            "universe": "vault_roulette",
+            "spice": spice_tag,
+            "eye_makeup": eye_makeup,
+            "lipstick": lipstick,
+            "nail_polish": nail_polish,
+            "cosmetics_override": ", ".join(cosmetics_parts),
+            "face_cosmetics_override": ", ".join(face_cosmetics_parts),
+        }
+
+        telemetry = (
+            f"🎰 VAULT ROULETTE [{spice_tag}] | {pose_name}_R{round_number:02d} | "
+            f"Scene: {scene_rec['source']} | Pose: {pose_rec['source']} | Wardrobe: {wardrobe_rec['source']} | "
+            f"Engine: {ollama_status_log} | Seed: {seed_int}"
+        )
+        return (payload, tier_tag, slot_idx, telemetry)
+
     def sequence_slot(
         self,
         master_seed: int,
@@ -475,6 +886,22 @@ class ZITMatrixSequencerNode:
         custom_cosplay_vault_path: str = "",
         **kwargs
     ):
+        if sweep_mode == self.PROMPT_GENERATOR_MODE or "Prompt Generator" in (sweep_mode or ""):
+            return self._sequence_prompt_generator_slot(
+                master_seed=master_seed,
+                starting_round=starting_round,
+            )
+
+        if sweep_mode == self.VAULT_ROULETTE_MODE or "Vault Roulette" in (sweep_mode or ""):
+            return self._sequence_vault_roulette_slot(
+                master_seed=master_seed,
+                generation_engine=generation_engine,
+                starting_round=starting_round,
+                ollama_model=ollama_model,
+                ollama_url=ollama_url,
+                cosplay_spice_level=cosplay_spice_level,
+            )
+
         if sweep_mode == self.COSPLAY_ALL_MODE or sweep_mode in self.COSPLAY_UNIVERSE_MODES:
             return self._sequence_cosplay_slot(
                 master_seed=master_seed,

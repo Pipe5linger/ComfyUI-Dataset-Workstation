@@ -23,7 +23,10 @@ try:
 except ImportError:
     from zit_paths import get_comfy_output_dir
 
-from zit_path_safety import confine_to_root, safe_base_name
+try:
+    from .zit_path_safety import confine_to_root, safe_base_name
+except ImportError:
+    from zit_path_safety import confine_to_root, safe_base_name
 
 try:
     from .zit_data import (

@@ -34,7 +34,10 @@ try:
     from .zit_paths import get_comfy_output_dir
 except ImportError:
     from zit_paths import get_comfy_output_dir
-from zit_path_safety import confine_to_root
+try:
+    from .zit_path_safety import confine_to_root
+except ImportError:
+    from zit_path_safety import confine_to_root
 
 try:
     import cv2

@@ -18,7 +18,10 @@ from PIL import Image
 
 from zit_paths import get_comfy_output_dir
 
-from zit_path_safety import safe_base_name
+try:
+    from .zit_path_safety import safe_base_name
+except ImportError:
+    from zit_path_safety import safe_base_name
 
 app = FastAPI(title="Realism Sweep Ranker")
 

@@ -1,0 +1,2885 @@
+{
+  "_description": "ZIT Prompt Generator Starter Brief Vault. Each entry is a short starting brief fed to node 4 (ZITPromptOverrideSwitchNode) when prompt_source is '🎲 ZIT Prompt Generator (Ollama Studio)'. The node consumes entries sequentially (auto-advance) so you can queue many runs without typing each prompt. Add/edit entries freely; set enabled=false to skip an entry.",
+  "entries": [
+    {
+      "id": "starter_001",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "android woman in a neon-drenched cyberpunk 2099 Parisian penthouse, rain-streaked skyscraper windows, cinematic editorial photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_002",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "female android standing in a rain-slicked neon alley at midnight, holographic signage reflections, moody noir portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_003",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "cyberpunk woman seated on a chrome console in a high-tech loft, cobalt hologram glow, cinematic widescreen shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_004",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a black velvet corset gown on a rain-wet Montmartre staircase at twilight, warm lantern glow, cinematic portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_005",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a tailored black trench coat on a foggy Seine bridge at midnight, golden streetlamp rim light, film noir photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_006",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a Victorian lace corset dress in a candlelit Haussmannian salon, deep chiaroscuro shadows, editorial portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_007",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a structured black velvet evening gown on a seamless grey studio backdrop, crisp dual rim strobes, Vogue editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_008",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a liquid-gold metallic sheath gown in a minimalist concrete gallery, warm directional spotlights, high-fashion photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_009",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a backless emerald satin column gown on a marble staircase, soft window daylight, luxury editorial portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_010",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in black silk lingerie on a linen-draped four-poster bed, soft diffused morning sunlight through sheer curtains, fine-art boudoir",
+      "enabled": true
+    },
+    {
+      "id": "starter_011",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a sheer lace robe beside a marble fireplace, warm flickering firelight, intimate low-key boudoir photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_012",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a black satin slip in a luxurious Art Deco hotel suite, warm amber bedside sconces, cinematic boudoir portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_013",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a flowing white linen sundress on a private Parisian rooftop terrace at golden hour, warm backlight, lifestyle photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_014",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a straw hat and light summer dress on a white sand beach at sunset, gentle ocean breeze, editorial travel photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_015",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a tailored cream blazer on a cobblestone Saint-Germain street in early morning light, candid street-style photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_016",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in sculpted black leather armor with silver filigree in a ruined gothic cathedral, shafts of dusty light, dark fantasy portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_017",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a high-collared obsidian battle corset holding a single glowing plasma blade in a misty stone courtyard, dramatic rim light",
+      "enabled": true
+    },
+    {
+      "id": "starter_018",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a fitted black tactical bodysuit on a rain-soaked rooftop at night, neon city skyline behind her, cinematic action portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_019",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a black satin gown and opera gloves in a smoky 1940s jazz lounge, warm tungsten key light, classic film noir photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_020",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a red velvet evening dress on a vintage Parisian balcony at dusk, glowing city lights below, romantic cinematic portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_021",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a tailored pinstripe suit in a dimly lit vintage library, warm emerald desk lamp glow, moody editorial portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_022",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a black mesh bodysuit in an underground techno club, pulsing red laser haze, high-energy nightlife photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_023",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a leather mini dress in a neon-lit speakeasy bar, amber whiskey bottle glow, intimate cinematic portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_024",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a chrome-tipped black bodysuit on a rooftop infinity pool edge at night, underwater fiber-optic glow, luxury nocturnal photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_025",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "android woman in a matte carbon-fiber bodysuit standing on a rain-lashed skybridge above neon megatowers, cyan billboard glow, wide-angle cinematic photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_026",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "female android wearing an iridescent trench coat inside a crowded night market, steam rising from street vents, magenta neon rim light, candid street portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_027",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "cyberpunk woman in a sleek silver-plated utility vest leaning against a holographic kiosk, wet asphalt reflections, moody anamorphic frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_028",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "android woman in a high-collared charcoal synth-leather jacket walking through a misty transit tunnel, overhead sodium and teal LED strips, editorial full-body shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_029",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "female android seated on a minimalist concrete bench in a rooftop botanical dome at night, bioluminescent flora glow, atmospheric sci-fi portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_030",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "cyberpunk woman wearing segmented matte-black tactical plates in an abandoned server vault, flickering amber rack lights, low-key dramatic photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_031",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "android woman in a translucent vinyl raincoat overlooking a foggy harbor terminal at midnight, distant cargo crane beacons, cinematic medium shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_032",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "female android in an asymmetric crimson tech-wear tunic standing beside a maglev platform, motion-blurred train lights, sharp editorial portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_033",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "cyberpunk woman in a dark quilted flight suit inside a cramped orbital shuttle bay, cool tungsten instrument glow, gritty sci-fi photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_034",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "android woman wearing a sculpted white ceramic exoskeleton collar in a sterile alabaster lab, crisp overhead diffused panels, clinical high-fashion portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_035",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "female android in a distressed metallic bomber jacket pausing under an elevated monorail track, sodium vapor mist, moody urban noir shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_036",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "cyberpunk woman in a fitted graphite jumpsuit standing before floor-to-ceiling rain-streaked glass, distant city skyline haze, contemplative silhouette",
+      "enabled": true
+    },
+    {
+      "id": "starter_037",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "android woman wearing a braided copper-wire harness over a black turtleneck in a subterranean data archive, cobalt laser grid light, dramatic close-up",
+      "enabled": true
+    },
+    {
+      "id": "starter_038",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "female android in a structured neoprene cape walking across a wet helipad at dusk, violet storm clouds and beacon strobes, sweeping wide shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_039",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "cyberpunk woman in a matte olive cargo jumpsuit repairing a drone on a cluttered workshop bench, warm soldering sparks, candid environmental portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_040",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "android woman wearing a sleek obsidian visor-collar and ribbed knit dress in a neon-lit elevator, brushed steel reflections, tight editorial frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_041",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "female android in a tailored charcoal wool coat with glowing fiber-optic seams on a foggy Parisian canal bridge at night, soft cyan water reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_042",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "cyberpunk woman in a cropped leather moto jacket straddling an electric street bike in an underground garage, harsh fluorescent tubes, gritty action portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_043",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "android woman in a pleated gunmetal skirt and structured blazer standing in a glass skywalk, golden-violet twilight city glow, architectural fashion shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_044",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "female android wearing a minimalist silver-mesh tunic inside a dimly lit synth-bar, refracted amber bottle lights, atmospheric noir portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_045",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "cyberpunk woman in a heavy weatherproof parka standing on a snowy brutalist balcony overlooking a neon-lit megalopolis, crisp cold rim light",
+      "enabled": true
+    },
+    {
+      "id": "starter_046",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "android woman in a sleek cobalt-blue bodysuit resting against a curved holographic display wall, soft cyan bounce light, futuristic editorial portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_047",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "female android wearing a layered black linen and carbon-weave cloak in a quiet cyberpunk shrine, warm lantern embers amidst rain, poetic wide shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_048",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "cyberpunk woman in a belted charcoal trench coat stepping out of a vintage hover-cab onto wet cobblestones, warm headlight beams in mist",
+      "enabled": true
+    },
+    {
+      "id": "starter_049",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "android woman in a tailored metallic-grey jumpsuit standing inside a sunlit sterile greenhouse spire, filtered glasshouse daylight, clean sci-fi editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_050",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "female android wearing a matte-black armored corset over cargo trousers in a shadowy alley, single overhead streetlight cone, stark chiaroscuro portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_051",
+      "category": "Cyberpunk 2099 & Android Noir",
+      "prompt": "cyberpunk woman in a glossy burgundy vinyl coat standing on a crowded neon crosswalk, umbrella silhouettes and bokeh taillights, dynamic street photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_052",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a deep burgundy velvet cloak walking along a rain-slicked cobble lane near Notre-Dame at dusk, warm iron-lantern glow, moody cinematic portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_053",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a high-necked black lace blouse and tailored wool skirt seated at a marble bistro table after midnight, single candle flame, film noir close-up",
+      "enabled": true
+    },
+    {
+      "id": "starter_054",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a floor-length charcoal wool cape standing beneath a stone archway in the Marais, misty autumn rain, soft gaslight rim",
+      "enabled": true
+    },
+    {
+      "id": "starter_055",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in an embroidered black brocade bodice resting a hand on a wrought-iron balcony railing, overcast Parisian rooftops behind her, brooding editorial portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_056",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a structured midnight-blue velvet dress descending a dimly lit spiral stone staircase, cool moonlight from a narrow lancet window",
+      "enabled": true
+    },
+    {
+      "id": "starter_057",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a long black cashmere coat and leather gloves pausing beside a rainy bookstall along the Seine, amber streetlamp reflections on wet stone",
+      "enabled": true
+    },
+    {
+      "id": "starter_058",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a pleated plum silk gown standing inside a dusty antique conservatory at twilight, fading twilight-blue sky through glass panes, romantic gothic portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_059",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a fitted black wool riding jacket and tailored trousers walking through a foggy Pere Lachaise avenue, bare autumn branches, quiet monochrome mood",
+      "enabled": true
+    },
+    {
+      "id": "starter_060",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a tiered black tulle skirt and velvet corset seated on a velvet settee in a shadowed salon, warm hearth embers, rich chiaroscuro photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_061",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a dramatic hooded black linen cloak standing on an empty stone quay at dawn, silver river mist, poetic wide-angle frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_062",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a dark emerald damask gown leaning against a carved oak doorframe in an old Haussmann apartment, slanted late-afternoon window light",
+      "enabled": true
+    },
+    {
+      "id": "starter_063",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a tailored black capelet and high-waisted trousers standing under a cast-iron metro entrance at night, warm vintage globe lamps, classic noir shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_064",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a ruffled ivory-and-black Victorian blouse inside a candlelit library alcove, leather-bound shelves in soft focus, atmospheric portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_065",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a sleek black silk slip dress and oversized wool coat on a wet Place des Vosges arcade at midnight, echoing colonnade shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_066",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a structured oxblood leather trench coat standing beside a vintage iron fountain in falling drizzle, moody overcast twilight",
+      "enabled": true
+    },
+    {
+      "id": "starter_067",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a black Chantilly lace shawl draped over a matte satin gown in a dim opera box, distant stage glow, intimate cinematic portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_068",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a high-collared charcoal frock coat walking across a deserted cobblestone courtyard after rain, puddles reflecting warm shuttered windows",
+      "enabled": true
+    },
+    {
+      "id": "starter_069",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a dark plum velvet blazer and silk camisole seated on a gilded wooden chair in an abandoned ballroom, dusty sunbeams through tall windows",
+      "enabled": true
+    },
+    {
+      "id": "starter_070",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a minimalist black turtleneck and flowing wool maxi skirt standing on a misty hilltop overlooking Paris at dusk, cool blue-hour light",
+      "enabled": true
+    },
+    {
+      "id": "starter_071",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a tailored pinstripe vest and crisp white shirt in a smoky backstreet cafe at night, warm tungsten pendant light, candid noir photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_072",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a floor-sweeping black organza gown pausing beside a stone gargoyle balustrade, storm-laden twilight sky, dramatic low-angle portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_073",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a belted black leather coat holding a closed umbrella on a deserted bridge at 2 a.m., diffused fog and distant barge lights",
+      "enabled": true
+    },
+    {
+      "id": "starter_074",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a deep garnet silk dress standing in front of tall velvet drapes in a shadowed drawing room, single directional warm key light",
+      "enabled": true
+    },
+    {
+      "id": "starter_075",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a dark charcoal tweed cape and leather boots walking down a narrow Montmartre passage, wet cobbles and warm bakery window glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_076",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in an antique-inspired black silk corset and flowing skirt seated beside a rain-streaked parlor window, cool grey daylight, melancholic portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_077",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a sleek black velvet jumpsuit leaning against a fluted stone column at night, crisp sodium streetlamp rim light, architectural noir frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_078",
+      "category": "Parisian Noir & Gothic Romance",
+      "prompt": "woman in a heavy black wool greatcoat standing in a quiet rainy courtyard beneath warm iron sconces, timeless Parisian film frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_079",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in an architectural ivory pleated gown standing on a stark white cyclorama, crisp butterfly studio lighting, minimalist luxury editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_080",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a sculpted cobalt-blue taffeta dress with dramatic winged shoulders in a concrete brutalist atrium, sharp directional daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_081",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in an oversized charcoal wool power suit posed mid-stride against a textured plaster studio wall, soft diffused octa-box light, high-fashion portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_082",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a metallic silver pleated column dress seated on a transparent acrylic cube, cool studio rim strobes, sleek modern editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_083",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a crimson silk crepe cape gown billowing slightly on a charcoal seamless backdrop, dramatic side-key strobe, dynamic couture photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_084",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a tailored matte-black tuxedo with satin lapels standing under a single overhead spotlight in a dark studio, stark monochrome editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_085",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in an asymmetric champagne silk-charmeuse dress leaning against a raw travertine plinth, warm tungsten studio wash, refined luxury portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_086",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a structured emerald jacquard jacket and wide-leg trousers on a minimalist gallery staircase, clean skylight illumination, architectural fashion shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_087",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a flowing terracotta chiffon gown captured in gentle motion against a warm sand-toned backdrop, soft beauty dish lighting",
+      "enabled": true
+    },
+    {
+      "id": "starter_088",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a sleek obsidian leather trench dress standing in a stark white industrial loft, tall north-facing window light, crisp editorial frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_089",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in an avant-garde origami-folded ivory cotton top and black tailored trousers posed on a slate studio floor, geometric shadow play",
+      "enabled": true
+    },
+    {
+      "id": "starter_090",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a shimmering bronze sequin halter gown seated on a low velvet bench against a deep plum backdrop, warm rim light, glamorous studio portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_091",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a crisp white poplin shirt dress belted at the waist in a sunlit minimalist showroom, clean architectural lines, effortless editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_092",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a deep forest-green velvet blazer dress standing beside a tall frosted glass partition, cool diffused studio light, sharp three-quarter portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_093",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a dramatic black feather-trimmed evening coat perched on a minimalist chrome stool, high-contrast studio strobes, bold fashion photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_094",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a draped lavender silk jersey gown standing on a polished concrete floor, soft pastel bounce fill, serene high-fashion portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_095",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a tailored camel cashmere coat draped over bare shoulders with cream trousers, warm golden studio reflector light, timeless luxury campaign",
+      "enabled": true
+    },
+    {
+      "id": "starter_096",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a geometric cut-out black crepe gown posed beside a fluted plaster column, soft directional window light, sculptural editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_097",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a structured burgundy leather corset and matching wide trousers against a matte grey backdrop, crisp dual-strip rim lighting",
+      "enabled": true
+    },
+    {
+      "id": "starter_098",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a fluid pearl-grey satin slip gown seated on a travertine step, soft overhead diffused silk, understated couture portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_099",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in an oversized ivory silk trench coat with rolled sleeves in a minimalist white loft, natural morning window shadows, clean editorial lookbook",
+      "enabled": true
+    },
+    {
+      "id": "starter_100",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a matte-black velvet off-shoulder gown standing before a dark slate wall, warm subtle hair light, classic luxury portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_101",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a tailored silver-grey sharkskin suit with sharp shoulders seated on a modernist leather chair, cool industrial skylight, editorial power portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_102",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a tiered black organza midi dress moving gracefully across a sunlit studio floor, crisp motion crispness and soft floor reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_103",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a sculpted gold-brocade jacket and black silk trousers against a deep charcoal seamless backdrop, warm directional key light",
+      "enabled": true
+    },
+    {
+      "id": "starter_104",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a minimalist cream knit column dress standing inside a raw concrete gallery, soft natural sidelight, serene modern fashion photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_105",
+      "category": "Haute Couture & Editorial Studio",
+      "prompt": "woman in a dramatic ruby-red satin evening coat with wide lapels posed in profile against a dark studio backdrop, crisp rim highlight",
+      "enabled": true
+    },
+    {
+      "id": "starter_106",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in an ivory silk camisole and matching shorts seated on a sunlit wooden window bench, soft morning curtains diffusing warm light, fine-art portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_107",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a delicate black lace bralette and high-waisted satin briefs reclining on a charcoal velvet chaise, warm low-key lamp glow, intimate boudoir",
+      "enabled": true
+    },
+    {
+      "id": "starter_108",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in an oversized crisp white cotton button-down shirt standing beside tall French doors at dawn, cool blue-hour light turning warm, natural fine-art shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_109",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a draped champagne silk robe seated on the edge of a unmade linen bed, soft golden afternoon sunbeams across the floor",
+      "enabled": true
+    },
+    {
+      "id": "starter_110",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a matte-black ribbed cotton bodysuit resting against a warm plaster wall, soft directional window light casting gentle shadows, minimalist boudoir",
+      "enabled": true
+    },
+    {
+      "id": "starter_111",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a deep burgundy velvet slip dress kneeling on a plush Persian rug beside a warm hearth, flickering firelight, moody romantic portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_112",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a soft cashmere wrap cardigan and silk shorts curled in an armchair with morning tea, gentle overcast window light, candid intimate photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_113",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a tailored black satin pajama set standing in a dimly lit marble bathroom, warm vanity sconce reflections, atmospheric fine-art frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_114",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a delicate ivory embroidered corset seated before an antique gilt mirror, soft diffused daylight, classical fine-art boudoir",
+      "enabled": true
+    },
+    {
+      "id": "starter_115",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a flowing charcoal silk kimono robe standing near a rain-streaked loft window, cool grey ambient light, serene contemplative portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_116",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a minimalist nude-taupe silk slip seated on white cotton sheets, bright airy morning sunlight, clean editorial boudoir",
+      "enabled": true
+    },
+    {
+      "id": "starter_117",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a black velvet bodysuit reclining on a tufted leather sofa in a shadowed study, warm brass reading lamp glow, sultry low-key portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_118",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in an off-shoulder cream knit sweater and cotton briefs perched on a wooden stool in a sunlit loft, soft natural lens flare",
+      "enabled": true
+    },
+    {
+      "id": "starter_119",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a forest-green satin camisole and robe standing beside a tall arched window at dusk, cool twilight sky and warm interior lamp",
+      "enabled": true
+    },
+    {
+      "id": "starter_120",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a simple black cotton bralette and relaxed linen trousers seated cross-legged on a woven rug, warm golden-hour window beams",
+      "enabled": true
+    },
+    {
+      "id": "starter_121",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a pearl-white silk bias-cut slip leaning against a carved wooden headboard, soft diffused bedroom daylight, timeless fine-art portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_122",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a sheer-sleeved black chiffon negligee standing in a candlelit stone alcove, warm flickering shadows, dramatic chiaroscuro boudoir",
+      "enabled": true
+    },
+    {
+      "id": "starter_123",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a dusty-rose silk robe loosely tied at the waist on a sunlit Parisian balcony, soft morning haze, romantic editorial portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_124",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a structured black satin bustier and tailored lounge trousers seated on a velvet ottoman, warm amber ambient light, refined boudoir",
+      "enabled": true
+    },
+    {
+      "id": "starter_125",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a lightweight heather-grey jersey slip reclining on crisp white pillows, soft overcast skylight, natural unretouched fine-art study",
+      "enabled": true
+    },
+    {
+      "id": "starter_126",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a deep navy silk dressing gown pausing beside a frosted glass shower door, cool steam-softened morning light, intimate cinematic frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_127",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a vintage-inspired cream lace teddy seated on a woven cane chair, warm late-afternoon sunbeams through shutters, classic fine-art photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_128",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a sleek black halter bodysuit standing in a darkened studio with a single warm vertical light slit, sculptural shadow play",
+      "enabled": true
+    },
+    {
+      "id": "starter_129",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a soft blush satin camisole leaning on a marble windowsill overlooking quiet rooftops at dawn, pastel morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_130",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a black silk wrap skirt and matching bralette seated on a dark hardwood floor, soft warm rim light from a floor lamp",
+      "enabled": true
+    },
+    {
+      "id": "starter_131",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a crisp white linen robe stepping onto a sunlit terracotta terrace, warm Mediterranean morning glow, airy fine-art portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_132",
+      "category": "Intimate Boudoir & Fine Art",
+      "prompt": "woman in a dark plum lace bodysuit reclining on dark silk bedding, moody low-key tungsten accent light, rich intimate photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_133",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a relaxed striped linen shirt and tailored khaki shorts strolling through a sunlit lavender market in Provence, warm morning light, candid travel shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_134",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a terracotta midi sundress walking along a cobblestone alley in Montmartre, dappled plane-tree sunlight, effortless lifestyle photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_135",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a crisp white cotton tank and high-waisted denim jeans seated at an outdoor cafe table with espresso, bright morning sun, candid street portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_136",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a flowing olive-green wrap dress standing on a stone terrace overlooking Tuscan hills at golden hour, warm sun flare, editorial travel portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_137",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a lightweight beige trench coat and loafers walking past flower stalls along a Parisian boulevard, crisp autumn afternoon light",
+      "enabled": true
+    },
+    {
+      "id": "starter_138",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a breezy sky-blue poplin dress holding a woven market basket on a sunlit village square, warm midday shade, natural lifestyle photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_139",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a cream ribbed knit top and wide-leg linen trousers leaning on a limestone bridge railing at sunset, soft golden river reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_140",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a coral linen jumpsuit walking along a palm-lined promenade in Nice, bright Mediterranean afternoon sun, vibrant travel editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_141",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in an oversized chambray shirt and white cotton skirt standing beside a vintage bicycle on a quiet country lane, warm late-afternoon glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_142",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a tailored sand-colored linen suit seated on sunlit stone steps outside a museum, crisp architectural shadows, chic travel portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_143",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a floral silk wrap skirt and white tee browsing an open-air antique bookshop in sunny weather, warm dappled awning shade",
+      "enabled": true
+    },
+    {
+      "id": "starter_144",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a mustard-yellow cotton sundress standing in a sunlit vineyard row at golden hour, rich warm backlight, joyful lifestyle photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_145",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a relaxed grey sweatshirt and tailored trousers sipping coffee on a sunny wooden ferry deck, sparkling sea breeze, candid travel shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_146",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a crisp white eyelet blouse and denim shorts walking along a sunlit boardwalk beside dunes, bright coastal daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_147",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a sage-green linen shirt dress standing beneath stone arches in a sunlit Italian piazza, warm bounced sandstone light",
+      "enabled": true
+    },
+    {
+      "id": "starter_148",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a lightweight navy cardigan and pleated midi skirt pausing on a sunlit tram platform in Lisbon, golden morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_149",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a breezy ivory caftan walking across a warm limestone courtyard filled with potted citrus trees, bright Mediterranean sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_150",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a fitted black ribbed tank and flowing patterned maxi skirt watching sailboats from a stone pier at sunset, warm amber horizon",
+      "enabled": true
+    },
+    {
+      "id": "starter_151",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a tailored camel utility jacket and white jeans exploring a sunlit botanical conservatory, lush greenery and bright glasshouse light",
+      "enabled": true
+    },
+    {
+      "id": "starter_152",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a soft peach linen blouse and cream shorts seated on a sunlit park bench beneath blooming trees, gentle spring daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_153",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a classic trench vest and striped tee walking across a sunlit pedestrian plaza with warm café awnings, candid European street style",
+      "enabled": true
+    },
+    {
+      "id": "starter_154",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a flowing cobalt-blue sundress standing on a cliffside overlook above turquoise coves, crisp afternoon sunlight, sweeping travel portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_155",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a relaxed cream cashmere sweater and denim jeans leaning against a weathered wooden boat dock at golden hour, warm water shimmer",
+      "enabled": true
+    },
+    {
+      "id": "starter_156",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a crisp white linen vest and matching trousers strolling through a sunlit art district, clean architectural shadows, modern travel editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_157",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a warm rust-colored cotton dress walking along a quiet cobblestone lane bordered by ivy-covered walls, soft late-afternoon sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_158",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in a lightweight khaki shirt dress pausing beside a stone fountain in a sunlit square, sparkling water droplets in bright daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_159",
+      "category": "Sunlit Lifestyle & Travel",
+      "prompt": "woman in an airy off-shoulder white cotton top and linen trousers enjoying sunset light on a rooftop garden terrace, warm golden glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_160",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in blackened steel pauldrons and a quilted dark leather gambeson standing in a misty pine forest at dawn, cold silver light, dark fantasy portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_161",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in an obsidian-scaled corset and flowing tattered charcoal cloak on a windswept basalt cliff, stormy overcast sky, dramatic fantasy shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_162",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in ornate bronze-filigree chest armor and crimson velvet sleeves inside a ruined stone abbey, shafts of dusty afternoon light",
+      "enabled": true
+    },
+    {
+      "id": "starter_163",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a matte-black ranger cloak with leather bracers crouching on a moss-covered boulder beside a forest waterfall, cool mist and dappled light",
+      "enabled": true
+    },
+    {
+      "id": "starter_164",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in silver-etched dark steel plate armor holding a single longsword in a snowy mountain pass, pale winter sun, epic fantasy portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_165",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a deep emerald velvet sorceress gown with brass shoulder clasps standing inside an ancient library of stone arches, warm torchlight",
+      "enabled": true
+    },
+    {
+      "id": "starter_166",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a weathered dark brown leather Brigandine and hood walking through an ash-strewn battlefield at twilight, glowing embers in fog",
+      "enabled": true
+    },
+    {
+      "id": "starter_167",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a high-collared midnight-blue battle tunic with silver trim standing on a castle battlement at dusk, cool blue-hour sky and torch glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_168",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in sculpted bone-white ceramic armor plates over a charcoal undersuit in an ice cavern, refracted cyan glacial light, striking fantasy portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_169",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a black feathered mantle and leather corset standing amidst tall standing stones in swirling moorland fog, overcast moody light",
+      "enabled": true
+    },
+    {
+      "id": "starter_170",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in copper-riveted steampunk leather gear and tailored wool coat inside a brass clockwork tower, warm amber lantern light, rich editorial cosplay",
+      "enabled": true
+    },
+    {
+      "id": "starter_171",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a dark crimson hooded cloak and chainmail coif pausing beneath a gnarled ancient oak at twilight, faint mist along the forest floor",
+      "enabled": true
+    },
+    {
+      "id": "starter_172",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in sleek matte-obsidian assassin leathers perched on a rain-wet cathedral gargoyle at night, distant lightning flash illuminating stone",
+      "enabled": true
+    },
+    {
+      "id": "starter_173",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a gold-trimmed ivory paladin tabard over brushed steel mail in a sunlit marble colonnade, warm golden beams, noble fantasy portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_174",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a rugged wolf-fur trimmed leather tunic standing beside a crackling campfire in a snowy clearing at night, warm firelight on snow",
+      "enabled": true
+    },
+    {
+      "id": "starter_175",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a dark violet velvet gown with intricate silver beadwork in a moonlit ruined conservatory, cool silver rim light, gothic fantasy shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_176",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a segmented gunmetal cyber-knight cuirass holding a single glowing energy spear in a volcanic canyon, warm magma underlight",
+      "enabled": true
+    },
+    {
+      "id": "starter_177",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a weathered olive canvas cloak and leather harness walking through a foggy swamp boardwalk, dim overcast daylight, atmospheric portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_178",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a structured black lacquer samurai-inspired vest and hakama trousers in a misty bamboo grove, soft diffused morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_179",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in an antique brass-plated corset and flowing charcoal skirt standing on a wooden galleon deck at dusk, rolling sea mist and lantern glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_180",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a dark slate-grey monastic robe with a heavy leather belt holding a single iron lantern in a stone crypt, warm directional flame light",
+      "enabled": true
+    },
+    {
+      "id": "starter_181",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a burgundy-and-black quilted duelist doublet standing in a dusty stone arena, harsh afternoon sunbeams cutting through haze",
+      "enabled": true
+    },
+    {
+      "id": "starter_182",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a frost-etched silver mail tunic standing before a frozen waterfall, crisp winter daylight, high-detail fantasy portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_183",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a sleek dark-green elven-inspired leather coat with leaf-embossed bracers in a sunlit mossy redwood grove, emerald canopy light",
+      "enabled": true
+    },
+    {
+      "id": "starter_184",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a matte-black winged-collar coat and steel greaves standing on an obsidian bridge over a misty chasm, cool violet twilight",
+      "enabled": true
+    },
+    {
+      "id": "starter_185",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a distressed charcoal tactical cloak and reinforced boots inside an abandoned industrial foundry, warm molten sparks and steel shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_186",
+      "category": "Dark Fantasy & Armored Cosplay",
+      "prompt": "woman in a regal black-and-gold embroidered battle gown standing beside a carved stone throne in a shadowed hall, dramatic high window beams",
+      "enabled": true
+    },
+    {
+      "id": "starter_187",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a bias-cut champagne satin evening gown leaning against a grand piano in a dimly lit 1930s supper club, warm tungsten spotlight, classic glamour shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_188",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a tailored charcoal wool skirt suit and pillbox hat standing on a foggy 1950s train platform at night, steam and warm lantern light, film noir portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_189",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a sleek black halter-neck cocktail dress seated in a leather booth at a retro cocktail lounge, soft amber neon sign glow, moody noir frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_190",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a cream silk blouse and high-waisted wide trousers standing beside venetian blinds in a sunlit 1940s detective office, crisp shadow stripes",
+      "enabled": true
+    },
+    {
+      "id": "starter_191",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a floor-length emerald velvet gown with elbow-length satin gloves descending a grand theater staircase, warm chandelier glow, vintage glamour",
+      "enabled": true
+    },
+    {
+      "id": "starter_192",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a belted camel trench coat standing under a glowing theater marquee on a wet 1940s street at night, shimmering asphalt reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_193",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a structured black tweed suit and pearl collar seated at a vintage mahogany desk, warm brass banker lamp, sharp monochrome noir portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_194",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a ruby-red crepe evening dress standing on a misty ocean liner promenade deck at night, warm porthole lights, romantic vintage cinema frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_195",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a crisp white silk wrap dress perched on a chrome barstool in a quiet 1950s diner after midnight, cool neon tube and warm tungsten mix",
+      "enabled": true
+    },
+    {
+      "id": "starter_196",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a silver-beaded flapper-inspired fringe dress standing inside an Art Deco elevator lobby, warm brass sconce reflections, timeless glamour portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_197",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a dark navy wool overcoat with upturned collar walking past a rain-streaked phone booth at midnight, classic high-contrast film noir lighting",
+      "enabled": true
+    },
+    {
+      "id": "starter_198",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a tailored ivory dinner jacket and black silk trousers leaning against a vintage convertible under streetlamps at night, crisp chrome highlights",
+      "enabled": true
+    },
+    {
+      "id": "starter_199",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a black lace cocktail dress seated beside a rain-dotted cafe window at dusk, warm interior candlelight contrasting cool blue street",
+      "enabled": true
+    },
+    {
+      "id": "starter_200",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a pleated burgundy midi skirt and fitted cashmere sweater standing in a vintage vinyl record shop, warm overhead pendant bulbs, retro editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_201",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a dramatic black satin cape over a fitted evening sheath on a dimly lit opera balcony, warm stage footlights below, classic cinema portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_202",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a grey flannel menswear-inspired suit standing in a smoky billiard hall, low-hung green shade lamp casting sharp pools of light",
+      "enabled": true
+    },
+    {
+      "id": "starter_203",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a soft gold lamé evening gown seated on a tufted velvet sofa in a vintage Hollywood dressing room, warm bulb-framed vanity mirror",
+      "enabled": true
+    },
+    {
+      "id": "starter_204",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a sleek black turtleneck and cigarette pants leaning against a brick alley wall under a single streetlamp at night, stark noir shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_205",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a tailored houndstooth coat and leather gloves stepping out of a vintage Parisian taxi in misty evening light, warm headlight haze",
+      "enabled": true
+    },
+    {
+      "id": "starter_206",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a deep sapphire silk dress standing beside a grand arched window in a 1930s penthouse at twilight, glowing city skyline behind her",
+      "enabled": true
+    },
+    {
+      "id": "starter_207",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a crisp white halter sundress on a vintage wooden Riva boat at golden hour, warm water sparkle and retro Riviera charm",
+      "enabled": true
+    },
+    {
+      "id": "starter_208",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a black velvet cocktail suit seated at a candlelit corner table in an old-world brasserie, soft amber reflections on crystal glassware",
+      "enabled": true
+    },
+    {
+      "id": "starter_209",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a fitted charcoal pencil dress standing in a dimly lit radio broadcast booth, warm red recording sign and tungsten key light",
+      "enabled": true
+    },
+    {
+      "id": "starter_210",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a flowing ivory chiffon gown standing on a moonlit marble terrace beside classical balustrades, soft silver night light, vintage romance",
+      "enabled": true
+    },
+    {
+      "id": "starter_211",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a belted leather trench coat pausing beside a foggy harbor warehouse at 2 a.m., distant lighthouse beam cutting through mist",
+      "enabled": true
+    },
+    {
+      "id": "starter_212",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a rich plum satin evening gown with draped sleeves leaning against a mirrored Art Deco pillar, warm golden ambient glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_213",
+      "category": "Vintage Glamour & Film Noir",
+      "prompt": "woman in a tailored black wool dress and retro headscarf driving a classic convertible along a sunlit coastal highway, crisp afternoon glare",
+      "enabled": true
+    },
+    {
+      "id": "starter_214",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a reflective silver crop top and black cargo pants standing inside a laser-lit warehouse rave, pulsing cyan and magenta beams, energetic nightlife shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_215",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a sleek black cutout midi dress leaning against a neon-pink tiled wall in an underground club corridor, crisp moody rim light",
+      "enabled": true
+    },
+    {
+      "id": "starter_216",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in an oversized graphic bomber jacket and leather shorts walking down a rain-wet neon alley in Shinjuku-inspired district at night, vivid signage bokeh",
+      "enabled": true
+    },
+    {
+      "id": "starter_217",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a glossy black vinyl mini skirt and mesh-sleeved top seated on a velvet banquette in a dim VIP lounge, warm violet LED underglow",
+      "enabled": true
+    },
+    {
+      "id": "starter_218",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a tailored neon-trimmed black tracksuit standing beside a retro arcade cabinet row at night, colorful CRT screen glow on her face",
+      "enabled": true
+    },
+    {
+      "id": "starter_219",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a metallic bronze halter top and dark denim jeans dancing amidst hazy amber spotlights in an intimate live music venue",
+      "enabled": true
+    },
+    {
+      "id": "starter_220",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a sheer-panelled black velvet bodysuit standing behind a frosted glass DJ booth, cool blue strobe haze, sharp editorial nightlife portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_221",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a cropped crimson leather jacket and high-waisted black trousers pausing under a buzzing neon marquee after midnight, wet pavement glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_222",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a liquid-silver slip dress standing on a crowded rooftop club terrace at night, warm string lights and city skyscrapers behind her",
+      "enabled": true
+    },
+    {
+      "id": "starter_223",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a matte-black utility corset and wide parachute pants in a concrete underground subway tunnel, flickering fluorescent and cyan LED light",
+      "enabled": true
+    },
+    {
+      "id": "starter_224",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a dark emerald satin mini dress seated at a glowing onyx bar counter, warm amber backlit bottles, sleek nocturnal portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_225",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a fitted charcoal zip-up bodysuit leaning against a chain-link fence beside an illuminated basketball court at night, harsh sodium floodlights",
+      "enabled": true
+    },
+    {
+      "id": "starter_226",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in an iridescent holographic windbreaker and black leggings standing in a misty parking garage at night, cool teal overhead tubes",
+      "enabled": true
+    },
+    {
+      "id": "starter_227",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a velvet burgundy halter dress inside a dimly lit subterranean jazz-funk cellar, warm stage wash and brass reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_228",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a sleek black leather trench coat walking past glowing storefront windows at 1 a.m., vibrant magenta and cyan street reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_229",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a sequined midnight-blue mini dress standing inside a mirrored club elevator, warm gold LED strip reflections, bold nightlife editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_230",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a distressed black denim jacket over a satin bralette leaning against a graffiti-covered steel door under a red neon sign",
+      "enabled": true
+    },
+    {
+      "id": "starter_231",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a structured black neoprene top and metallic pleated skirt on a dark nightclub catwalk, crisp white spotlight beam through haze",
+      "enabled": true
+    },
+    {
+      "id": "starter_232",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a glossy oxblood vinyl trench coat pausing beside a steaming street food cart at night, warm tungsten steam and neon reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_233",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a minimalist black ribbed tank and leather trousers standing on a neon-lit pedestrian bridge at midnight, blurred traffic light trails below",
+      "enabled": true
+    },
+    {
+      "id": "starter_234",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a copper-toned metallic knit dress seated on a low concrete step in an underground art gallery after-party, warm magenta wash",
+      "enabled": true
+    },
+    {
+      "id": "starter_235",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a fitted black sleeveless turtleneck and vinyl trousers standing beside a vintage jukebox in a dive bar, warm multicolor neon glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_236",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in an asymmetric black jersey dress leaning against a wet brick wall in a back-alley club entrance, cool blue security light and warm doorway spill",
+      "enabled": true
+    },
+    {
+      "id": "starter_237",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a sleek charcoal jumpsuit with reflective piping standing inside a glass-walled rooftop lounge at night, panoramic city bokeh",
+      "enabled": true
+    },
+    {
+      "id": "starter_238",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a dark plum velvet crop top and high-waisted leather pants standing in a foggy laser corridor, dramatic violet silhouette rim light",
+      "enabled": true
+    },
+    {
+      "id": "starter_239",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a tailored black satin blazer over bare skin and matching shorts seated at a neon-edged cocktail table, crisp nocturnal portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_240",
+      "category": "Neon Nightlife & Underground",
+      "prompt": "woman in a silver-threaded knit mini dress walking across a rain-soaked intersection at midnight, vivid red and green traffic light reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_241",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a matte-black seamless sports bra and high-waisted leggings stretching on a sunlit hardwood yoga studio floor, warm morning window beams",
+      "enabled": true
+    },
+    {
+      "id": "starter_242",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a sage-green ribbed athletic tank and matching biker shorts jogging along a tree-lined river path at dawn, cool crisp morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_243",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a charcoal compression zip-top and running tights pausing on concrete stadium steps at sunrise, warm golden rim light, dynamic fitness portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_244",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a crisp white tennis dress holding a single racket on a clay court in late-afternoon sun, warm crisp shadows, athletic editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_245",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a cobalt-blue cropped hoodie and sweatpants resting beside a heavy punching bag in a gritty boxing gym, dramatic overhead ring light",
+      "enabled": true
+    },
+    {
+      "id": "starter_246",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a burgundy seamless Pilates set seated on a wooden reformer in a bright minimalist studio, soft diffused skylight, clean wellness photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_247",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a black waterproof running windbreaker and thermal tights pausing on a misty coastal trail at sunrise, cool ocean air and soft golden horizon",
+      "enabled": true
+    },
+    {
+      "id": "starter_248",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in an ivory ribbed athletic bodysuit warming up beside a ballet barre in a sunlit loft, warm oak reflections, graceful fitness portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_249",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a slate-grey training tank and loose track pants sitting on a gym bench between sets, dramatic side-lit industrial warehouse light",
+      "enabled": true
+    },
+    {
+      "id": "starter_250",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a coral athletic crop top and high-waisted shorts walking off a sunlit beach volleyball court at golden hour, warm sun flare",
+      "enabled": true
+    },
+    {
+      "id": "starter_251",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a fitted navy rowing unisuit resting beside wooden sculls on a quiet boathouse dock at dawn, soft silver water mist",
+      "enabled": true
+    },
+    {
+      "id": "starter_252",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a matte-olive sports bra and cargo joggers standing inside a modern concrete CrossFit bay, crisp overhead skylight, strong athletic portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_253",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a cream fleece pullover and dark leggings walking through a crisp autumn park after a morning run, soft golden leaf light",
+      "enabled": true
+    },
+    {
+      "id": "starter_254",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a sleek black cycling jersey and bib shorts leaning against a road bike on a sunlit mountain overlook, clear afternoon daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_255",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a dusty-rose wrap-front dance top and flared leggings seated on a sunlit studio floor, gentle window light, serene movement portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_256",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a white perforated athletic tank and charcoal track shorts standing on a rooftop running track at dusk, warm city sunset glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_257",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a dark plum long-sleeve compression top and leggings resting against a climbing wall in an indoor bouldering gym, cool diffused ceiling light",
+      "enabled": true
+    },
+    {
+      "id": "starter_258",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a minimalist black one-piece athletic swimsuit standing on a sunlit outdoor pool deck, crisp water reflections and bright summer sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_259",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a heather-grey cropped sweatshirt and running shorts tying her shoelace on a quiet suburban sidewalk at sunrise, warm morning glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_260",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a terracotta seamless yoga set holding a balanced warrior pose on a wooden cliffside deck overlooking calm ocean at golden hour",
+      "enabled": true
+    },
+    {
+      "id": "starter_261",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a sleek black martial-arts inspired training gi top and dark trousers standing in a minimalist tatami dojo, soft paper-screen daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_262",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a bright white visor and breathable golf polo with pleated skort on a sunlit fairway in early morning light, crisp green landscape",
+      "enabled": true
+    },
+    {
+      "id": "starter_263",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a deep teal sports bra and patterned training leggings resting against a concrete pillar after sprints, dramatic late-afternoon sidelight",
+      "enabled": true
+    },
+    {
+      "id": "starter_264",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in an oversized charcoal gym hoodie and biker shorts walking up outdoor concrete steps at twilight, cool blue-hour ambient light",
+      "enabled": true
+    },
+    {
+      "id": "starter_265",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a matte-sand ribbed athletic set seated on a cork yoga mat in a sunlit conservatory filled with ferns, warm dappled sunlight",
+      "enabled": true
+    },
+    {
+      "id": "starter_266",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a black thermal base layer and ski-pant bibs pausing on a snowy alpine lodge deck in bright winter sunshine, crisp mountain glare",
+      "enabled": true
+    },
+    {
+      "id": "starter_267",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a sleek silver-grey windbreaker vest over a white tee walking along a lakeside boardwalk at sunrise, soft pastel sky reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_268",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a tailored navy equestrian polo and riding breeches standing beside a wooden stable fence in soft morning light, classic athletic portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_269",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a fitted crimson boxing wrap-top and black satin shorts standing inside a shadowed ring, single overhead spotlight cutting through haze",
+      "enabled": true
+    },
+    {
+      "id": "starter_270",
+      "category": "Athletic Fitness & Sportswear",
+      "prompt": "woman in a breathable ivory linen-blend lounge set stretching on a sunlit terrace overlooking green hills, warm morning glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_271",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in an oversized charcoal trench coat and chunky leather boots walking across a brutalist concrete plaza, crisp overcast daylight, modern street editorial",
+      "enabled": true
+    },
+    {
+      "id": "starter_272",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a cropped black puffer jacket and wide-leg cargo pants leaning against a corrugated steel shutter in a quiet industrial alley, cool ambient light",
+      "enabled": true
+    },
+    {
+      "id": "starter_273",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a cream knit balaclava-collar sweater and tailored wool trousers standing beneath soaring glass-and-steel museum arches, soft natural skylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_274",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in an olive-green utility jumpsuit and leather sneakers seated on raw concrete steps outside a contemporary art center, clean afternoon shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_275",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a structured black leather varsity jacket and pleated mini skirt crossing a wide pedestrian crosswalk in midday sun, sharp architectural lines",
+      "enabled": true
+    },
+    {
+      "id": "starter_276",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a dusty-slate oversized blazer and relaxed denim jeans standing before a travertine skyscraper facade, warm late-afternoon sunbeams",
+      "enabled": true
+    },
+    {
+      "id": "starter_277",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a fitted white ribbed tank and baggy charcoal parachute pants leaning against a tiled subway station pillar, cool fluorescent overhead light",
+      "enabled": true
+    },
+    {
+      "id": "starter_278",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a camel wool bomber jacket and cream corduroy trousers walking past minimalist concrete storefronts in crisp autumn daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_279",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a sleek black turtleneck and asymmetric pleated midi skirt standing on a cantilevered steel footbridge, moody overcast sky",
+      "enabled": true
+    },
+    {
+      "id": "starter_280",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in an oversized dark-wash denim jacket and matching wide jeans perched on a concrete skatepark ledge at golden hour, warm low sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_281",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a matte-black technical shell parka and tapered cargo trousers standing under an elevated concrete highway overpass, stark directional shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_282",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a burgundy leather moto jacket and dark grey tailored shorts walking along a sunlit granite promenade, crisp urban reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_283",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a minimalist beige trench vest and black wide-leg trousers standing inside a sunlit glass atrium, geometric floor shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_284",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a cropped heather-grey hoodie and tailored pinstripe trousers leaning against a weathered brick warehouse wall, soft late-afternoon light",
+      "enabled": true
+    },
+    {
+      "id": "starter_285",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a glossy dark green nylon windbreaker and black track pants standing on a rooftop helipad overlooking downtown towers at dusk",
+      "enabled": true
+    },
+    {
+      "id": "starter_286",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a structured charcoal wool coat over a white tee and denim jeans pausing beside a minimalist concrete sculpture, soft overcast light",
+      "enabled": true
+    },
+    {
+      "id": "starter_287",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a terracotta corduroy overshirt and cream carpenter pants walking through a sunlit urban courtyard with birch trees, warm autumn glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_288",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a fitted black zip-up knit top and silver-toned metallic cargo trousers standing before a mirrored skyscraper entrance, crisp reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_289",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in an oversized sand-colored hoodie and tailored black blazer seated on a steel bench at a modern tram stop, clean twilight ambient light",
+      "enabled": true
+    },
+    {
+      "id": "starter_290",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a distressed black leather trench and combat boots walking down an empty concrete parking ramp in dramatic late-afternoon sidelight",
+      "enabled": true
+    },
+    {
+      "id": "starter_291",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a crisp white poplin button-down and wide charcoal pleated trousers leaning against a brushed aluminum railing, bright midday shade",
+      "enabled": true
+    },
+    {
+      "id": "starter_292",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a sage-green quilted liner jacket and dark denim jeans standing beside a concrete canal lock in misty morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_293",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a sleek black ribbed midi dress and oversized denim jacket walking past tall glass gallery windows at dusk, warm interior gallery glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_294",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a tailored rust-brown wool coat and cream turtleneck standing on a modernist spiral concrete staircase, soft natural skylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_295",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a charcoal utility vest over a long-sleeve white tee and black cargo shorts pausing on a sunlit steel-grate walkway",
+      "enabled": true
+    },
+    {
+      "id": "starter_296",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a minimalist ivory puffer vest and grey sweatpants walking with coffee past limestone brownstones in crisp morning sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_297",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a dark plum oversized sweatshirt and leather mini skirt leaning against a concrete retaining wall under golden-hour shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_298",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a structured black twill chore jacket and ecru straight-leg jeans standing inside a sunlit industrial loft stairwell, clean architectural lines",
+      "enabled": true
+    },
+    {
+      "id": "starter_299",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a cobalt-blue knit beanie and charcoal wool overcoat standing on an empty elevated train platform in cool winter daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_300",
+      "category": "Urban Streetwear & Architectural",
+      "prompt": "woman in a tailored olive trench coat and white sneakers striding across a wet granite plaza after a brief afternoon shower, crisp sky reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_301",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a flowing ivory crochet cover-up over a black bikini walking along wet shoreline sand at golden hour, warm sunbeams on gentle waves",
+      "enabled": true
+    },
+    {
+      "id": "starter_302",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a terracotta linen two-piece set seated on a whitewashed stone terrace overlooking the Aegean sea at sunset, warm amber horizon",
+      "enabled": true
+    },
+    {
+      "id": "starter_303",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a sleek olive-green one-piece swimsuit leaning against a weathered wooden sailboat rail in soft late-afternoon sunlight",
+      "enabled": true
+    },
+    {
+      "id": "starter_304",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a breezy champagne silk sarong and knotted white linen shirt standing on a sunlit wooden pier, shimmering turquoise water behind her",
+      "enabled": true
+    },
+    {
+      "id": "starter_305",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a strapless black linen sundress perched on a sun-warmed limestone cliffside bench at dusk, pastel pink and gold sky",
+      "enabled": true
+    },
+    {
+      "id": "starter_306",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a crisp white cotton kaftan walking barefoot beside a tranquil infinity pool at sunset, warm lantern reflections on still water",
+      "enabled": true
+    },
+    {
+      "id": "starter_307",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a coral ribbed bikini top and relaxed cream linen trousers lounging on a woven sunbed under a thatched cabana, dappled afternoon sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_308",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a sage-green backless halter dress standing on a coastal stone staircase framed by bougainvillea in bright golden-hour light",
+      "enabled": true
+    },
+    {
+      "id": "starter_309",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in an oversized striped resort shirt and denim cutoffs leaning on a vintage wooden beach cruiser at sunset, warm coastal haze",
+      "enabled": true
+    },
+    {
+      "id": "starter_310",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a butter-yellow silk slip dress walking along a quiet Mediterranean harbor quay at twilight, warm café lights reflecting on calm water",
+      "enabled": true
+    },
+    {
+      "id": "starter_311",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a minimalist brown two-piece swimsuit resting on smooth coastal boulders at golden hour, warm ocean spray and glowing horizon",
+      "enabled": true
+    },
+    {
+      "id": "starter_312",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a flowing white gauze maxi dress spinning gently on an empty sandy cove at sunrise, soft peach morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_313",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a tailored navy-and-white resort romper seated on a yacht teak deck in crisp afternoon sunshine, deep blue sea backdrop",
+      "enabled": true
+    },
+    {
+      "id": "starter_314",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a burnt-orange linen wrap skirt and white bandeau top standing beneath arched stucco porticoes overlooking the sea at sunset",
+      "enabled": true
+    },
+    {
+      "id": "starter_315",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a delicate cream lace beach tunic walking through tall coastal dune grass in warm late-afternoon sun, soft golden rim light",
+      "enabled": true
+    },
+    {
+      "id": "starter_316",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a sleek black high-cut swimsuit leaning against a sunlit whitewashed pool wall, crisp geometric shadow play at midday",
+      "enabled": true
+    },
+    {
+      "id": "starter_317",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in an airy sky-blue linen jumpsuit lounging in a hammock between palm trees at golden hour, warm filtered frond shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_318",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a pearl-grey silk camisole and flowing wide trousers enjoying a coastal breeze on a cliffside balcony at dusk",
+      "enabled": true
+    },
+    {
+      "id": "starter_319",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a vibrant emerald sarong dress standing ankle-deep in clear shallow tide pools at sunset, warm mirrored sky on water",
+      "enabled": true
+    },
+    {
+      "id": "starter_320",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a crisp white linen blazer over a minimalist bikini top seated at a seaside wooden table at twilight, warm hurricane candle glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_321",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a soft sand-colored knit beach dress walking along a quiet pebble beach in early morning light, serene silver-blue sea",
+      "enabled": true
+    },
+    {
+      "id": "starter_322",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a classic red one-piece swimsuit sitting on the edge of a vintage wooden diving board over turquoise water in bright summer sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_323",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a flowing lavender chiffon resort gown standing on a stone sea-wall as gentle waves break below at sunset, rich golden backlight",
+      "enabled": true
+    },
+    {
+      "id": "starter_324",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a relaxed oatmeal linen shirt and matching shorts reading on a cushioned wicker daybed overlooking calm bay waters at dawn",
+      "enabled": true
+    },
+    {
+      "id": "starter_325",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a chocolate-brown halter bikini and sheer-weave straw hat standing beside a limestone sea cave in bright afternoon sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_326",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a tailored white cotton sundress walking down sunlit stone steps toward a small cove of anchored wooden boats, warm golden glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_327",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a dusty-rose silk wrap dress leaning against a sunlit terracotta parapet overlooking distant islands at golden hour",
+      "enabled": true
+    },
+    {
+      "id": "starter_328",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a minimalist black ribbed tank and flowing white linen skirt walking along a wooden boardwalk at sunset, warm amber sky",
+      "enabled": true
+    },
+    {
+      "id": "starter_329",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a pale mint linen tunic seated on a sunlit limestone ledge above crashing surf, crisp ocean mist and afternoon sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_330",
+      "category": "Coastal Resort & Golden Hour",
+      "prompt": "woman in a golden-ochre satin slip dress standing on a private resort jetty at twilight, warm underwater lights glowing beneath calm water",
+      "enabled": true
+    },
+    {
+      "id": "starter_331",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a sharp charcoal double-breasted wool suit standing beside tall floor-to-ceiling windows in a sunlit corner office, crisp morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_332",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a tailored ivory silk-crepe blazer and matching wide-leg trousers walking through a marble financial district lobby, clean architectural daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_333",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a deep navy pinstripe three-piece suit seated on a cognac leather armchair in an oak-panelled study, warm brass lamp light",
+      "enabled": true
+    },
+    {
+      "id": "starter_334",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a camel cashmere overcoat draped over a black turtleneck and tailored trousers pausing on granite courthouse steps, overcast daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_335",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in an asymmetric slate-grey tailored dress with a slim leather belt standing in a glass-walled boardroom at dusk, cool blue-hour skyline",
+      "enabled": true
+    },
+    {
+      "id": "starter_336",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a crisp white poplin shirt and high-waisted black wool trousers leaning against a travertine reception desk, soft diffused lobby skylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_337",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a burgundy velvet tailored blazer and black silk blouse seated at a minimalist walnut conference table, warm directional window light",
+      "enabled": true
+    },
+    {
+      "id": "starter_338",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a structured houndstooth wool skirt suit walking along a colonnade outside a neoclassical bank building, crisp autumn morning sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_339",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a tailored chocolate-brown linen suit standing on a private penthouse balcony overlooking the city at golden hour, warm sidelight",
+      "enabled": true
+    },
+    {
+      "id": "starter_340",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a sleek black tuxedo-cut jumpsuit seated on a modern leather sofa in an executive lounge, warm recessed architectural lighting",
+      "enabled": true
+    },
+    {
+      "id": "starter_341",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a pale grey wool-blend trench coat over a cream silk blouse stepping out of a black town car in downtown morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_342",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a tailored forest-green wool suit standing beside a minimalist bookshelf wall in a private library, warm indirect sconce light",
+      "enabled": true
+    },
+    {
+      "id": "starter_343",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a classic beige belted trench coat and leather briefcase standing under a glass canopy in light rain, cool overcast reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_344",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a crisp sky-blue oxford shirt and tailored navy trousers reviewing notes beside a tall arched window, bright natural daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_345",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a structured black crepe cape-blazer and matching trousers striding across a polished terrazzo atrium floor, dramatic skylight beams",
+      "enabled": true
+    },
+    {
+      "id": "starter_346",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a warm taupe double-breasted suit seated on a high-backed wooden chair in a minimalist studio, soft editorial beauty lighting",
+      "enabled": true
+    },
+    {
+      "id": "starter_347",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a charcoal herringbone vest and pleated wool trousers leaning against a stone balustrade overlooking a city plaza at dusk",
+      "enabled": true
+    },
+    {
+      "id": "starter_348",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a tailored cream silk-linen suit standing inside a sunlit private art gallery, clean white walls and warm oak floor reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_349",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a deep plum wool blazer and charcoal pencil skirt standing beside a brass elevator door in a historic Art Deco building, warm tungsten glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_350",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a fitted black ribbed knit dress under a tailored camel blazer seated at an outdoor financial-district cafe in crisp morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_351",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a sharp white tailored suit with satin lapels standing against a dark slate architectural wall, crisp directional strobe lighting",
+      "enabled": true
+    },
+    {
+      "id": "starter_352",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a slate-blue cashmere sweater and tailored grey flannel trousers standing in a sunlit minimalist penthouse office, soft afternoon shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_353",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a structured black leather blazer and tailored ivory trousers walking down a wide limestone staircase in natural daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_354",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a classic navy pea coat and grey wool trousers pausing on a quiet city street corner at twilight, warm shopfront glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_355",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a tailored olive-drab wool suit seated at a glass-topped desk overlooking misty skyscrapers, cool overcast ambient light",
+      "enabled": true
+    },
+    {
+      "id": "starter_356",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a crisp black-and-white Prince of Wales check suit standing beside a tall fluted column, balanced editorial daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_357",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a rich espresso-brown leather trench coat over tailored cream trousers walking through a sunlit stone arcade, warm morning rays",
+      "enabled": true
+    },
+    {
+      "id": "starter_358",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a tailored silver-grey silk-wool blazer and matching skirt perched on a minimalist leather stool, clean studio daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_359",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a structured midnight-blue wool coat belted at the waist standing outside an embassy-style limestone facade in crisp winter light",
+      "enabled": true
+    },
+    {
+      "id": "starter_360",
+      "category": "Bespoke Tailoring & Executive",
+      "prompt": "woman in a refined ivory silk blouse and high-waisted charcoal pleated trousers leaning near a sunlit boardroom window, effortless executive portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_361",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "android woman in a sleek white-and-slate EVA flight suit standing inside an illuminated orbital airlock, cool cyan console glow, cinematic sci-fi portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_362",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "female android wearing a seamless silver pressure suit floating lightly beside a panoramic observation cupola, distant blue planet curvature below",
+      "enabled": true
+    },
+    {
+      "id": "starter_363",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a structured charcoal command uniform seated at a curved holographic navigation bridge, soft amber telemetry light, crisp sci-fi frame",
+      "enabled": true
+    },
+    {
+      "id": "starter_364",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "android woman in a matte-black biomechanical undersuit standing in a sterile cryo-pod bay, pale mist curling along the floor, cool blue overhead LEDs",
+      "enabled": true
+    },
+    {
+      "id": "starter_365",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a ribbed ivory astro-knit sweater and utility flight trousers leaning against a brushed titanium bulkhead, warm cabin sconce light",
+      "enabled": true
+    },
+    {
+      "id": "starter_366",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "female android in an iridescent thermal-foil cloak standing on a dusty red terraforming ridge at dusk, twin distant moons in a hazy sky",
+      "enabled": true
+    },
+    {
+      "id": "starter_367",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a tailored slate-blue exo-corps jacket walking down a hexagonal zero-g corridor, crisp white recessed light panels, wide-angle sci-fi shot",
+      "enabled": true
+    },
+    {
+      "id": "starter_368",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "android woman wearing a sculpted translucent-ceramic collar and dark jumpsuit inside a hydroponic orbital garden, lush green grow-light haze",
+      "enabled": true
+    },
+    {
+      "id": "starter_369",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a heavy insulated white exploration parka standing before an ice-crusted lunar outpost airlock, harsh stark solar glare against black sky",
+      "enabled": true
+    },
+    {
+      "id": "starter_370",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "female android in a copper-lined radiation vest and dark cargo trousers repairing a fusion relay in a dimly lit engineering deck, warm arc sparks",
+      "enabled": true
+    },
+    {
+      "id": "starter_371",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a minimalist sand-colored desert-planet survival tunic and wrapped scarf standing beside a grounded shuttle ramp, warm twin-sun haze",
+      "enabled": true
+    },
+    {
+      "id": "starter_372",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "android woman in a glossy obsidian stealth-recon suit standing on a rainy orbital ring platform at night, distant starport beacons",
+      "enabled": true
+    },
+    {
+      "id": "starter_373",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a fitted crimson medical-officer jumpsuit inside a clean white sickbay, soft diffused biobed illumination, calm sci-fi portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_374",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "female android wearing a geometric gold-plated diplomatic mantle over a black gown in a soaring crystalline starport hall, cool ambient starlight",
+      "enabled": true
+    },
+    {
+      "id": "starter_375",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a rugged olive planetary-survey flight suit seated on a titanium cargo crate in a dusty hangar bay, warm sunlit dust motes",
+      "enabled": true
+    },
+    {
+      "id": "starter_376",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "android woman in a sleek cobalt-and-silver neural-link harness over a charcoal bodysuit inside a quiet starship observatory, deep starfield backdrop",
+      "enabled": true
+    },
+    {
+      "id": "starter_377",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a weathered khaki-and-steel scavenger coat standing inside the cavernous ribs of a derelict freighter, single dusty sunbeam",
+      "enabled": true
+    },
+    {
+      "id": "starter_378",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "female android in a tailored white-and-gold fleet admiral coat standing on an elevated command catwalk, crisp cool bridge lighting",
+      "enabled": true
+    },
+    {
+      "id": "starter_379",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a lightweight grey thermal-weave jumpsuit resting beside a curved viewport overlooking a glowing nebula cloud, soft violet ambient light",
+      "enabled": true
+    },
+    {
+      "id": "starter_380",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "android woman in a matte-graphite exo-frame vest standing on a wet basalt landing pad under a stormy alien sky, distant engine exhaust glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_381",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a structured silver-foil thermal jacket walking through a misty cryo-storage corridor, crisp blue status strips along the walls",
+      "enabled": true
+    },
+    {
+      "id": "starter_382",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "female android wearing a minimalist pleated charcoal tunic in a serene zero-gravity meditation chamber, warm golden ring light",
+      "enabled": true
+    },
+    {
+      "id": "starter_383",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a dark burgundy pilot flight suit holding a single matte-black flight helmet beside a sleek starfighter wing, cool hangar floodlights",
+      "enabled": true
+    },
+    {
+      "id": "starter_384",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "android woman in a translucent-panelled white containment suit standing inside a glowing amber quarantine chamber, dramatic sci-fi portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_385",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a fitted slate-grey engineering coverall leaning against a humming warp-core manifold, pulsing cyan plasma glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_386",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "female android in an asymmetric black carbon-weave dress standing on a glass sky-terrace of an orbital habitat ring, curved green landscape above",
+      "enabled": true
+    },
+    {
+      "id": "starter_387",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a rugged charcoal atmosphere-suit with open neck collar pausing beside a rocky alien canyon rim at sunset, warm amber dust",
+      "enabled": true
+    },
+    {
+      "id": "starter_388",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "android woman in a sleek pearl-white synthetic skin-suit seated on a minimalist floating bench in a high-tech atrium, soft skylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_389",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "woman in a tailored midnight-blue ambassadorial robe standing before towering starship hangar doors, stark backlit silhouette in mist",
+      "enabled": true
+    },
+    {
+      "id": "starter_390",
+      "category": "Sci-Fi Orbital & Deep Space",
+      "prompt": "female android in a brushed-aluminum chest plate and dark utility trousers standing in a quiet moonlit crater observatory, crisp earthshine light",
+      "enabled": true
+    },
+    {
+      "id": "starter_391",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a flowing white embroidered cotton maxi dress standing beneath climbing bougainvillea on a sunlit stone terrace, warm golden afternoon light",
+      "enabled": true
+    },
+    {
+      "id": "starter_392",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a terracotta linen wrap blouse and wide cream trousers seated on a cushioned stone bench in a quiet olive grove, dappled midday sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_393",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a soft sage-green tiered sundress carrying a woven basket along a whitewashed limestone path, bright Mediterranean morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_394",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in an ivory crochet halter top and flowing rust-colored skirt leaning against a weathered wooden shuttered window, warm golden-hour glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_395",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a relaxed oatmeal linen jumpsuit barefoot on a sunlit terracotta courtyard floor beside potted fig trees, warm afternoon shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_396",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a saffron-yellow cotton wrap dress walking through a sunlit stone archway overlooking terraced vineyards, soft warm breeze",
+      "enabled": true
+    },
+    {
+      "id": "starter_397",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a billowing cream gauze peasant blouse and high-waisted denim shorts seated at a rustic wooden garden table, dappled vine shade",
+      "enabled": true
+    },
+    {
+      "id": "starter_398",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a dusty-rose linen midi dress standing beside an antique stone well in a quiet Andalusian patio, warm afternoon sunbeams",
+      "enabled": true
+    },
+    {
+      "id": "starter_399",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a hand-loomed striped cotton kaftan lounging on patterned floor cushions on a sunlit rooftop terrace, golden sunset haze",
+      "enabled": true
+    },
+    {
+      "id": "starter_400",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a delicate white broderie-anglaise sundress pausing beside blue-painted wooden shutters in bright coastal morning sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_401",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a warm ochre silk slip dress standing under a stone pergola draped with grapevines at golden hour, rich amber sidelight",
+      "enabled": true
+    },
+    {
+      "id": "starter_402",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a relaxed deep-blue linen shirt and cream wide-leg trousers arranging wildflowers on a weathered stone ledge, soft morning window light",
+      "enabled": true
+    },
+    {
+      "id": "starter_403",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a deep emerald cotton wrap skirt and knotted white tee walking along a sun-baked gravel driveway bordered by cypress trees",
+      "enabled": true
+    },
+    {
+      "id": "starter_404",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a softly draped beige linen dress seated on warm stone steps beside clay amphorae, crisp late-afternoon Mediterranean light",
+      "enabled": true
+    },
+    {
+      "id": "starter_405",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a burgundy-and-cream block-print cotton dress standing on a sunlit villa loggia overlooking distant blue hills, warm golden glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_406",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a minimalist off-shoulder white cotton top and flowing taupe linen skirt resting against a sun-warmed plaster wall, soft afternoon shade",
+      "enabled": true
+    },
+    {
+      "id": "starter_407",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a burnt-sienna linen sundress walking barefoot across a sunlit stone pool terrace at dusk, warm lantern lights glowing",
+      "enabled": true
+    },
+    {
+      "id": "starter_408",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a pale lavender cotton midi dress seated in a woven rattan peacock chair inside a sunlit conservatory, gentle morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_409",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a flowing charcoal linen caftan standing on a stone balcony above terracotta village rooftops at sunset, warm amber sky",
+      "enabled": true
+    },
+    {
+      "id": "starter_410",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a crisp white eyelet crop top and tiered cream maxi skirt walking through a sunlit lemon orchard, bright dappled foliage light",
+      "enabled": true
+    },
+    {
+      "id": "starter_411",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a soft apricot silk-linen blouse and tailored cream shorts leaning on a wrought-iron villa balcony at golden hour",
+      "enabled": true
+    },
+    {
+      "id": "starter_412",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a relaxed olive-green cotton jumpsuit seated on a sun-bleached wooden bench beside fragrant rosemary bushes, warm midday light",
+      "enabled": true
+    },
+    {
+      "id": "starter_413",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a vintage-inspired ivory lace shawl over a simple linen slip dress standing in a candlelit stone courtyard at twilight",
+      "enabled": true
+    },
+    {
+      "id": "starter_414",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a warm mustard linen shirt dress pausing beside a rustic wooden villa door framed by jasmine vines in soft morning sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_415",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a breezy sky-blue cotton sundress standing on a weathered stone terrace overlooking a calm lake at golden hour",
+      "enabled": true
+    },
+    {
+      "id": "starter_416",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a terracotta-and-ivory woven poncho over cream trousers seated beside an outdoor stone hearth at dusk, warm firelight glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_417",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a flowing dusty-teal silk maxi dress walking along a sunlit colonnade of rough-hewn limestone pillars, warm afternoon shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_418",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a simple black linen camisole and wide cream trousers lounging on a sunlit stone daybed with linen pillows, soft coastal breeze",
+      "enabled": true
+    },
+    {
+      "id": "starter_419",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a soft blush cotton wrap dress standing beside a bubbling mosaic courtyard fountain in bright morning light",
+      "enabled": true
+    },
+    {
+      "id": "starter_420",
+      "category": "Mediterranean Villa & Boho",
+      "prompt": "woman in a sun-faded denim shirt and flowing white cotton skirt leaning against a weathered stone garden wall at golden hour",
+      "enabled": true
+    },
+    {
+      "id": "starter_421",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a structured black wool turtleneck seated on a dark wooden stool against a charcoal backdrop, single hard side-key light, stark black-and-white portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_422",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a flowing white silk sheet draped like a classical tunic standing in a shadowed studio, dramatic chiaroscuro beam, timeless fine-art monochrome",
+      "enabled": true
+    },
+    {
+      "id": "starter_423",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a tailored black tuxedo jacket over bare skin standing beside a tall rain-streaked window, high-contrast overcast daylight, silver-gelatin aesthetic",
+      "enabled": true
+    },
+    {
+      "id": "starter_424",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a minimalist ribbed black tank top leaning against a rough concrete wall, crisp Venetian blind shadow stripes, classic monochrome study",
+      "enabled": true
+    },
+    {
+      "id": "starter_425",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in an architectural ivory pleated collar dress seated in profile against a deep black background, soft sculpted rim light, fine-art portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_426",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a sleek black satin slip dress reclining on a dark leather chaise, single overhead softbox creating deep shadows, classic noir monochrome",
+      "enabled": true
+    },
+    {
+      "id": "starter_427",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a crisp white oversized menswear shirt standing in an empty sunlit gallery room, long dramatic floor shadows, fine-art black-and-white",
+      "enabled": true
+    },
+    {
+      "id": "starter_428",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a matte-black velvet gown seated on marble steps in a dimly lit neoclassical hall, soft skylight falling across her shoulders",
+      "enabled": true
+    },
+    {
+      "id": "starter_429",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a fitted charcoal cashmere sweater looking toward a tall frosted glass window, delicate tonal gradients, serene monochrome portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_430",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a structured black leather coat standing in a misty stone alley at dawn, stark dark silhouette against bright fog, poetic black-and-white",
+      "enabled": true
+    },
+    {
+      "id": "starter_431",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a draped silver-grey silk gown standing beside a fluted plaster column, soft directional window light, sculptural fine-art study",
+      "enabled": true
+    },
+    {
+      "id": "starter_432",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a simple black cotton bodysuit curled on a dark hardwood floor, single warm shaft of morning sunlight rendered in high-contrast monochrome",
+      "enabled": true
+    },
+    {
+      "id": "starter_433",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a tailored dark wool coat with upturned collar standing on an empty rain-slicked bridge, shimmering highlights in black-and-white",
+      "enabled": true
+    },
+    {
+      "id": "starter_434",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a delicate ivory lace blouse seated beside an antique mirror in a shadowed parlor, soft natural window light, quiet monochrome portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_435",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a sleek black halter dress standing against a seamless white studio wall, crisp minimal outline and sharp shadow, modern fine-art",
+      "enabled": true
+    },
+    {
+      "id": "starter_436",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a heavy knit charcoal cardigan wrapped around bare shoulders seated on a wooden window sill, gentle overcast light, intimate monochrome",
+      "enabled": true
+    },
+    {
+      "id": "starter_437",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a flowing black organza skirt captured mid-turn in a dark studio, crisp rim strobe highlighting fabric edges, dynamic fine-art monochrome",
+      "enabled": true
+    },
+    {
+      "id": "starter_438",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a tailored white linen suit standing inside a brutalist concrete stairwell, stark geometric light and shadow, architectural black-and-white",
+      "enabled": true
+    },
+    {
+      "id": "starter_439",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a minimalist black camisole resting her chin on her hand at a dark café table, soft side window light, candid French New Wave monochrome",
+      "enabled": true
+    },
+    {
+      "id": "starter_440",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a structured dark velvet corset seated on an antique wooden chair in a bare loft, single overhead tungsten bulb in black-and-white",
+      "enabled": true
+    },
+    {
+      "id": "starter_441",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a flowing ivory silk robe standing in a doorway backlit by bright morning mist, ethereal high-key monochrome portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_442",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a fitted black wool dress standing beside a grand arched library window, crisp dust-lit sunbeams in rich black-and-white",
+      "enabled": true
+    },
+    {
+      "id": "starter_443",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a matte-black draped jersey gown reclining on dark stone steps, dramatic chiaroscuro sidelight, sculptural fine-art photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_444",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a crisp white poplin collar shirt and black suspenders seated on a vintage studio stool, sharp contrast key light, classic monochrome",
+      "enabled": true
+    },
+    {
+      "id": "starter_445",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a dark tweed cloak walking along an empty windswept beach under heavy storm clouds, dramatic silver-toned black-and-white",
+      "enabled": true
+    },
+    {
+      "id": "starter_446",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a sleek black satin evening glove and strapless gown posed in three-quarter profile, velvety shadow falloff, timeless studio monochrome",
+      "enabled": true
+    },
+    {
+      "id": "starter_447",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a minimalist grey wool shift dress standing in a sunlit stone cloister, rhythmic pillar shadows, serene fine-art photograph",
+      "enabled": true
+    },
+    {
+      "id": "starter_448",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a tailored black trench coat pausing under a glowing streetlamp in mist, stark noir contrast in classic black-and-white",
+      "enabled": true
+    },
+    {
+      "id": "starter_449",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a soft ivory cashmere wrap seated on a bare studio floor, gentle top-down diffused light, quiet tonal fine-art portrait",
+      "enabled": true
+    },
+    {
+      "id": "starter_450",
+      "category": "Fine-Art Monochrome & Chiaroscuro",
+      "prompt": "woman in a high-collared black silk blouse standing before dark velvet curtains, single narrow Rembrandt light beam, classic chiaroscuro",
+      "enabled": true
+    },
+    {
+      "id": "starter_451",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a matte-black leather racing suit with white piping leaning against a carbon-fiber superbike in a dimly lit pit garage, cool overhead LEDs",
+      "enabled": true
+    },
+    {
+      "id": "starter_452",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a distressed charcoal denim jacket over a ribbed tank standing beside a vintage muscle car in an abandoned warehouse, dusty afternoon sunbeams",
+      "enabled": true
+    },
+    {
+      "id": "starter_453",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a tailored crimson-and-black motorsport bomber jacket walking across a rain-wet asphalt paddock at dusk, warm pit-lane floodlights",
+      "enabled": true
+    },
+    {
+      "id": "starter_454",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a fitted olive-drab mechanic coverall rolled at the waist resting against a steel workbench in a classic restoration shop, warm tungsten drop light",
+      "enabled": true
+    },
+    {
+      "id": "starter_455",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a sleek black leather moto jacket and dark jeans straddling a matte-grey cafe racer at a misty coastal overlook at dawn",
+      "enabled": true
+    },
+    {
+      "id": "starter_456",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a structured silver-grey fireproof racing suit holding a single glossy black helmet beside a trackside barrier, crisp afternoon sunlight",
+      "enabled": true
+    },
+    {
+      "id": "starter_457",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a cropped black leather vest and cargo trousers standing inside a cavernous steel shipyard drydock, cool overcast skylight and wet concrete",
+      "enabled": true
+    },
+    {
+      "id": "starter_458",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a worn cognac-brown leather flight jacket leaning against a classic metallic coupe in a sunlit desert gas station at golden hour",
+      "enabled": true
+    },
+    {
+      "id": "starter_459",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a matte-black armored street-riding jacket and kevlar jeans pausing under concrete highway pilings at twilight, warm sodium vapor glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_460",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a crisp white racing polo and dark utility trousers standing beside an open gull-wing car door in a sunlit modern showroom",
+      "enabled": true
+    },
+    {
+      "id": "starter_461",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a heavy waxed-canvas shop apron over a black tee inside a custom motorcycle fabrication bay, warm welding sparks in background haze",
+      "enabled": true
+    },
+    {
+      "id": "starter_462",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a sleek cobalt-blue and white leather track suit walking down a sunlit pit wall, heat haze and crisp stadium shadows",
+      "enabled": true
+    },
+    {
+      "id": "starter_463",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a fitted black zip-up leather jumpsuit standing beside a matte-black sports coupe in an empty underground concrete garage, harsh fluorescent tubes",
+      "enabled": true
+    },
+    {
+      "id": "starter_464",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a dark charcoal utility jacket and leather boots leaning against rusted corrugated steel in a quiet rail yard at sunset, warm amber sidelight",
+      "enabled": true
+    },
+    {
+      "id": "starter_465",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a tailored black leather trench coat standing beside a vintage chrome bumper under neon garage signage at night, wet pavement reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_466",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a rugged olive-green flight suit with rolled sleeves seated on a stack of racing slicks in a shadowed paddock tent, soft ambient daylight",
+      "enabled": true
+    },
+    {
+      "id": "starter_467",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a crisp black-and-white checkered motorsport windbreaker standing on a wet grand-prix starting grid at twilight, glowing track floodlights",
+      "enabled": true
+    },
+    {
+      "id": "starter_468",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a fitted burgundy leather jacket and black denim seated on the hood of a classic European roadster in crisp autumn mountain light",
+      "enabled": true
+    },
+    {
+      "id": "starter_469",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a matte-grey technical workwear jacket and reinforced trousers standing inside an abandoned turbine hall, dramatic shafts of morning sunlight",
+      "enabled": true
+    },
+    {
+      "id": "starter_470",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a sleek black racing-striped leather moto dress leaning against a chain-link track fence at golden hour, warm sunbeams through dust",
+      "enabled": true
+    },
+    {
+      "id": "starter_471",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a distressed black leather biker jacket and silver-buckled belt standing beside a custom scrambler motorcycle on a gravel desert road at dusk",
+      "enabled": true
+    },
+    {
+      "id": "starter_472",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a tailored charcoal wool coat over a racing-inspired mock-neck top standing beside a polished classic coupe in a rainy city alley at night",
+      "enabled": true
+    },
+    {
+      "id": "starter_473",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a dark navy pit-crew jumpsuit with waist-tied sleeves walking past gleaming aluminum aircraft hangars in crisp morning sun",
+      "enabled": true
+    },
+    {
+      "id": "starter_474",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a glossy black vinyl moto jacket and dark cargo pants pausing beside glowing red brake lights in a foggy tunnel at night",
+      "enabled": true
+    },
+    {
+      "id": "starter_475",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a sun-faded olive utility shirt and leather gloves inspecting a vintage engine block in a sunlit open-door garage, warm natural light",
+      "enabled": true
+    },
+    {
+      "id": "starter_476",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a sleek titanium-grey aerodynamic riding jacket perched on a concrete paddock barrier overlooking a sweeping circuit at sunset",
+      "enabled": true
+    },
+    {
+      "id": "starter_477",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a fitted black ribbed tank and leather chaps-style trousers standing inside a moody brick-and-steel loft garage, warm Edison bulb glow",
+      "enabled": true
+    },
+    {
+      "id": "starter_478",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a structured cream-and-black cafe-racer leather jacket leaning against a classic white coupe on a sunlit coastal cliff road",
+      "enabled": true
+    },
+    {
+      "id": "starter_479",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a heavy charcoal mechanic jacket standing amidst towering steel beams in a dimly lit foundry at dusk, warm amber furnace reflections",
+      "enabled": true
+    },
+    {
+      "id": "starter_480",
+      "category": "Motorsport & Industrial Edge",
+      "prompt": "woman in a minimalist black leather moto suit seated on a low steel dolly in a spotless white-floored motorsport studio, crisp overhead softboxes",
+      "enabled": true
+    }
+  ]
+}

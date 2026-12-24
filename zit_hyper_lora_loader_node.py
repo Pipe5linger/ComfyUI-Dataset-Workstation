@@ -30,7 +30,10 @@ try:
 except Exception:
     _HAS_PROMPT_SERVER = False
 
-from zit_path_safety import confine_to_root, safe_base_name
+try:
+    from .zit_path_safety import confine_to_root, safe_base_name
+except ImportError:
+    from zit_path_safety import confine_to_root, safe_base_name
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 DEFAULT_PHASE = "Phase 1"

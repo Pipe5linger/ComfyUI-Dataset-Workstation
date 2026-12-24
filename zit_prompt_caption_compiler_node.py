@@ -236,6 +236,53 @@ class ZITPromptCaptionCompilerNode:
         tier = slot_payload.get("tier", "T1")
         slot_id = slot_payload.get("slot_id", 0)
         seed = slot_payload.get("seed", 0)
+
+        # Clean pass-through when Node 2 is in "🎲 Prompt Generator" sweep mode:
+        # Emit zero vault/cosplay positive prose so Node 4 (ZIT Prompt Generator)
+        # owns the positive prompt completely, while still supplying a clean negative
+        # prompt, face-detailer prompt, and PromptGen filename prefix.
+        if slot_payload.get("prompt_generator_mode", False):
+            neg_anchor = (character_profile.get("negative_prompt_anchor", "") or "").strip()
+            negative_prompt = ", ".join(
+                p for p in (neg_anchor, (custom_negative_suffix or "").strip()) if p
+            )
+            face_detailer_prompt = (
+                f"hyper-detailed photograph of {trigger}, warm light hazel-green almond eyes with golden-amber inner rings, "
+                f"dark limbal rings, natural upper lashline, full softly arched natural dark espresso eyebrows, "
+                f"warm naturally full cheekbones, slender straight nose with a gently rounded tip, tiny faint 1mm beauty mark beside the upper-left lip corner, "
+                f"pristine eye focus, natural dermal pores"
+            )
+            raw_sub = (output_subfolder or "").strip()
+            sub = ""
+            if raw_sub:
+                cand = Path(raw_sub)
+                if cand.is_absolute():
+                    base_out = Path(folder_paths.get_output_directory()).resolve() if (folder_paths and folder_paths.get_output_directory()) else None
+                    if base_out:
+                        try:
+                            rel = cand.resolve().relative_to(base_out)
+                            sub = "" if str(rel) == "." else rel.as_posix()
+                        except ValueError:
+                            sub = cand.name
+                    else:
+                        sub = cand.name
+                else:
+                    sub = raw_sub.strip("/\\").replace("\\", "/")
+            round_num = slot_payload.get("round_number", 1)
+            name_tag = f"PromptGen_R{round_num:02d}"
+            filename_prefix = f"{sub}/{name_tag}" if sub else name_tag
+            telemetry = (
+                f"🎲 COMPILED PROMPT GENERATOR PASS-THROUGH ({name_tag}) | Trigger: '{trigger}' | "
+                f"Zero Vault Bleed | Negative Length: {len(negative_prompt)} chars"
+            )
+            return (
+                "",
+                negative_prompt,
+                "",
+                face_detailer_prompt,
+                filename_prefix,
+                telemetry,
+            )
         wardrobe_clean, footwear_clean = self._sanitize_macro_wardrobe(
             slot_payload.get("wardrobe", ""),
             slot_payload.get("footwear", ""),
@@ -252,7 +299,7 @@ class ZITPromptCaptionCompilerNode:
             cosmetic_prompt_chunk = f"{bare_cos.get('eyelids', 'bare natural eyelids')}, {bare_cos.get('lips', 'bare uncolored natural satin lips')}, {bare_cos.get('face_finish', 'natural matte skin finish')}"
             cosmetic_caption_chunk = "bare natural face, zero makeup, uncolored lips"
             face_cosmetic_chunk = cosmetic_prompt_chunk
-            hair_chunk = "voluminous natural 3B/3C spiral corkscrew curls framing face"
+            hair_chunk = "mid-back-length airy jet-black 3B springy spiral ringlets with sparse subtle deep violet-indigo strands framing face"
         else:
             cos_override = (slot_payload.get("cosmetics_override") or "").strip()
             face_cos_override = (slot_payload.get("face_cosmetics_override") or "").strip()
@@ -263,7 +310,7 @@ class ZITPromptCaptionCompilerNode:
             else:
                 palettes = character_profile.get("variable_cosmetic_palettes", [])
                 cos_idx = (seed + slot_id) % max(1, len(palettes))
-                cosmetic_prompt_chunk = palettes[cos_idx] if palettes else "chic smoky kohl eyeliner with satin lip"
+                cosmetic_prompt_chunk = palettes[cos_idx] if palettes else "bare natural eyelids with satin lip"
                 cosmetic_caption_chunk = cosmetic_prompt_chunk
                 face_cosmetic_chunk = cosmetic_prompt_chunk
 
@@ -430,8 +477,9 @@ class ZITPromptCaptionCompilerNode:
 
         # 5. Dedicated Face Detailer Dynamic Micro-Prompt
         face_detailer_prompt = (
-            f"hyper-detailed photograph of {trigger}, deep-set almond hazel-green eyes with amber flecks, "
-            f"positive canthal tilt, high cheekbones, button nose, tiny beauty mark near upper-left lip, "
+            f"hyper-detailed photograph of {trigger}, warm light hazel-green almond eyes with golden-amber inner rings, "
+            f"dark limbal rings, natural upper lashline, full softly arched natural dark espresso eyebrows, "
+            f"warm naturally full cheekbones, slender straight nose with a gently rounded tip, tiny faint 1mm beauty mark beside the upper-left lip corner, "
             f"{face_cosmetic_chunk}, pristine eye focus, natural dermal pores"
         )
 
