@@ -86,6 +86,7 @@ data/last_comfy_api_prompt.json
 data/latest_synthesis_dossier.json
 data/latest_vespera_bridge_request.json
 data/dataset_450_synthesis_dossier.json
+data/.prompt_starter_cursor.json
 
 # Local-Only Legacy Explicit Vaults & Generators
 data/t5_wardrobe_vault_500.json
@@ -118,6 +119,7 @@ workflows/Phase1_Biometric_Baseline.json
 workflows/Phase2_Refinement_And_Identity.json
 workflows/Vespera_ZIT_v5_*.json
 workflows/Vespera_ZIT_v6_*.json
+workflows/Vespera_ZIT_Cosplay_Pro_*.json
 workflows/zit_dataset_template.json
 
 # Local-Only Historical Sweeps & Legacy One-Offs
