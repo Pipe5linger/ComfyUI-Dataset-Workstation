@@ -1552,7 +1552,7 @@ def get_workflow_options():
     except Exception:
         sweep_modes = ["🎲 Single Slot Direct Index"]
 
-    # Node #4: ZITHyperLoRALoader
+    # Node #4: ZITHyperLoRALoader (dynamically read from node schema with safe fallback)
     tier_overrides = [
         "Auto (From Tag)",
         "Tier 1: Portraits",
@@ -1562,14 +1562,6 @@ def get_workflow_options():
         "Tier 5: Explicit",
         "Bypass (Raw Model)",
     ]
-    set_exploration_modes = [
-        "Auto-Cycle Sets (Modulo Seed)",
-        "Locked Active Set",
-        "Force Set A (Analog Naturalist)",
-        "Force Set B (Raw Sculptor)",
-        "Force Set C (Editorial Photolab)",
-        "Bypass Sets (Use Raw Tier Recipe)",
-    ]
     anti_burn_limiters = [
         "Auto Normalization (2.0 max)",
         "Auto Normalization (1.8 max)",
@@ -1578,6 +1570,15 @@ def get_workflow_options():
         "High Headroom (2.5 max)",
         "Off",
     ]
+    try:
+        from zit_hyper_lora_loader_node import ZITHyperLoRALoader
+        req_inputs = ZITHyperLoRALoader.INPUT_TYPES().get("required", {})
+        if "tier_override" in req_inputs and isinstance(req_inputs["tier_override"][0], list):
+            tier_overrides = list(req_inputs["tier_override"][0])
+        if "anti_burn_limiter" in req_inputs and isinstance(req_inputs["anti_burn_limiter"][0], list):
+            anti_burn_limiters = list(req_inputs["anti_burn_limiter"][0])
+    except Exception:
+        pass
 
     return {
         "workflows": workflows,
@@ -1590,9 +1591,8 @@ def get_workflow_options():
         },
         "node4": {
             "tier_overrides": tier_overrides,
-            "set_exploration_modes": set_exploration_modes,
             "anti_burn_limiters": anti_burn_limiters,
-            "default_custom_recipe_path": "data/tier_lora_recipes_phase1.json",
+            "default_custom_recipe_path": "",
         },
     }
 
@@ -1623,7 +1623,7 @@ def _extract_node_settings_from_prompt(prompt_graph: dict) -> Dict[str, Any]:
             if inp.get("sweep_mode") and not isinstance(inp["sweep_mode"], list):
                 out["sweep_mode"] = str(inp["sweep_mode"])
         elif ctype == "ZITHyperLoRALoader":
-            for skey in ("tier_override", "set_exploration_mode", "anti_burn_limiter", "custom_recipe_path"):
+            for skey in ("tier_override", "anti_burn_limiter", "custom_recipe_path"):
                 if skey in inp and inp[skey] is not None and not isinstance(inp[skey], list):
                     out[skey] = str(inp[skey])
             for fkey in ("weight_jitter_bracket", "master_identity_weight", "tier_stack_multiplier"):
@@ -1851,26 +1851,26 @@ def _dispatch_slot_jobs_to_comfy(
         ctype = ninfo.get("class_type", "")
         inputs = ninfo.get("inputs", {})
         if ctype == "ZITHyperLoRALoader":
-            if "weight_jitter_bracket" in ov and ov["weight_jitter_bracket"] is not None:
-                inputs["weight_jitter_bracket"] = float(ov["weight_jitter_bracket"])
-            else:
-                inputs["weight_jitter_bracket"] = 0.0
-            if "master_identity_weight" in ov and ov["master_identity_weight"] is not None:
-                inputs["master_identity_weight"] = float(ov["master_identity_weight"])
-            if "tier_stack_multiplier" in ov and ov["tier_stack_multiplier"] is not None:
-                inputs["tier_stack_multiplier"] = float(ov["tier_stack_multiplier"])
+            # Strip deprecated set_exploration_mode from legacy templates/history
+            inputs.pop("set_exploration_mode", None)
+            override_sliders = ov.get("override_lora_sliders")
+            apply_sliders = True if override_sliders is None else bool(override_sliders)
+            if apply_sliders:
+                if ov.get("weight_jitter_bracket") is not None:
+                    inputs["weight_jitter_bracket"] = float(ov["weight_jitter_bracket"])
+                if ov.get("master_identity_weight") is not None:
+                    inputs["master_identity_weight"] = float(ov["master_identity_weight"])
+                if ov.get("tier_stack_multiplier") is not None:
+                    inputs["tier_stack_multiplier"] = float(ov["tier_stack_multiplier"])
             if ov.get("tier_override"):
                 inputs["tier_override"] = str(ov["tier_override"])
-            elif "tier_override" in inputs:
-                inputs["tier_override"] = "Auto (From Tag)"
-            if ov.get("set_exploration_mode"):
-                inputs["set_exploration_mode"] = str(ov["set_exploration_mode"])
-            elif "set_exploration_mode" in inputs:
-                inputs["set_exploration_mode"] = exploration_mode
             if ov.get("anti_burn_limiter"):
                 inputs["anti_burn_limiter"] = str(ov["anti_burn_limiter"])
             if ov.get("custom_recipe_path") is not None and str(ov.get("custom_recipe_path")).strip():
                 inputs["custom_recipe_path"] = str(ov["custom_recipe_path"]).strip()
+                # Clear baked live_recipe_json so custom_recipe_path actually takes effect
+                if "live_recipe_json" in inputs:
+                    inputs["live_recipe_json"] = ""
         elif ctype == "ZITCharacterProfileNode":
             if ov.get("character_preset"):
                 inputs["character_preset"] = str(ov["character_preset"])
@@ -2023,6 +2023,25 @@ def save_global_stack(body: dict = Body(...)):
     }
 
 
+def _build_dispatch_overrides(body: dict, cfg: dict) -> Dict[str, Any]:
+    """Merge explicit request overrides with saved Studio config (blank strings = keep workflow default)."""
+    def _pick(key: str):
+        return body.get(key) if key in body else cfg.get(key)
+
+    return {
+        "character_preset": _pick("character_preset") or "",
+        "phase_mode": _pick("phase_mode") or "",
+        "sweep_mode": _pick("sweep_mode") or "",
+        "tier_override": _pick("tier_override") or "",
+        "override_lora_sliders": bool(_pick("override_lora_sliders")),
+        "weight_jitter_bracket": _pick("weight_jitter_bracket"),
+        "master_identity_weight": _pick("master_identity_weight"),
+        "tier_stack_multiplier": _pick("tier_stack_multiplier"),
+        "anti_burn_limiter": _pick("anti_burn_limiter") or "",
+        "custom_recipe_path": _pick("custom_recipe_path") or "",
+    }
+
+
 @app.post("/api/queue_parity_test")
 def queue_parity_test(body: dict = Body(default={})):
     """Queue representative slots across T1-T5, or half of each tier (T1:7, T2:5, T3:7, T4:5, T5:7 = 31)."""
@@ -2054,12 +2073,13 @@ def queue_parity_test(body: dict = Body(default={})):
             jobs.extend(rep_slots_by_tier[t][:per_tier])
 
     feed = get_renders(tier="ALL", workspace_dir=ws)
+    dispatch_overrides = _build_dispatch_overrides(body, cfg)
     dispatch_result = _dispatch_slot_jobs_to_comfy(
         jobs=jobs,
         renders=feed["renders"],
         ws_path=ws_path,
         workflow_mode=workflow_mode,
-        exploration_mode="Bypass Sets (Use Raw Tier Recipe)",
+        dispatch_overrides=dispatch_overrides,
     )
     queued = dispatch_result["queued"]
     failed = dispatch_result["failed"]
@@ -2141,19 +2161,7 @@ def queue_deficit_comfy(body: dict = Body(default={})):
         }
 
     workflow_mode = str(body.get("workflow_mode") or cfg.get("workflow_mode") or "standard").strip().lower()
-    exploration_mode = str(body.get("set_exploration_mode") or body.get("exploration_mode") or cfg.get("set_exploration_mode") or "Bypass Sets (Use Raw Tier Recipe)")
-    dispatch_overrides = {
-        "character_preset": body.get("character_preset") if body.get("character_preset") is not None else cfg.get("character_preset"),
-        "phase_mode": body.get("phase_mode") if body.get("phase_mode") is not None else cfg.get("phase_mode"),
-        "sweep_mode": body.get("sweep_mode") if body.get("sweep_mode") is not None else cfg.get("sweep_mode"),
-        "tier_override": body.get("tier_override") if body.get("tier_override") is not None else cfg.get("tier_override"),
-        "set_exploration_mode": exploration_mode,
-        "weight_jitter_bracket": body.get("weight_jitter_bracket") if body.get("weight_jitter_bracket") is not None else cfg.get("weight_jitter_bracket"),
-        "master_identity_weight": body.get("master_identity_weight") if body.get("master_identity_weight") is not None else cfg.get("master_identity_weight"),
-        "tier_stack_multiplier": body.get("tier_stack_multiplier") if body.get("tier_stack_multiplier") is not None else cfg.get("tier_stack_multiplier"),
-        "anti_burn_limiter": body.get("anti_burn_limiter") if body.get("anti_burn_limiter") is not None else cfg.get("anti_burn_limiter"),
-        "custom_recipe_path": body.get("custom_recipe_path") if body.get("custom_recipe_path") is not None else cfg.get("custom_recipe_path"),
-    }
+    dispatch_overrides = _build_dispatch_overrides(body, cfg)
     tier_stack_map = body.get("tier_stack_map")
     timeout = float(body.get("timeout", 15.0))
 
@@ -2162,7 +2170,6 @@ def queue_deficit_comfy(body: dict = Body(default={})):
         renders=renders,
         ws_path=ws_path,
         workflow_mode=workflow_mode,
-        exploration_mode=exploration_mode,
         dispatch_overrides=dispatch_overrides,
         tier_stack_map=tier_stack_map,
         timeout=timeout,
@@ -3005,11 +3012,11 @@ def queue_calibration_run(body: dict = Body(...)):
                     if ctype == "PrimitiveNode" and "value" in inputs and isinstance(inputs["value"], int):
                         inputs["value"] = this_seed
                     if ctype == "ZITHyperLoRALoader":
+                        inputs.pop("set_exploration_mode", None)
                         inputs["live_recipe_json"] = rec_str
                         inputs["master_identity_weight"] = round(id_w, 2)
                         inputs["weight_jitter_bracket"] = 0.0
                         inputs["tier_override"] = "Auto (From Tag)"
-                        inputs["set_exploration_mode"] = "Bypass Sets (Use Raw Tier Recipe)"
                         if "anti_burn_limiter" in inputs:
                             inputs["anti_burn_limiter"] = anti_burn
                     elif ctype == "ZITMatrixSequencerNode":

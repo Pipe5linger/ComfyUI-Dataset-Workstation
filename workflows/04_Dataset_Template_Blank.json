@@ -406,6 +406,7 @@
       "widgets_values": [
         "T1",
         "Auto (From Tag)",
+        0.0,
         1.0,
         1.0,
         "Auto Normalization (1.5 max)",

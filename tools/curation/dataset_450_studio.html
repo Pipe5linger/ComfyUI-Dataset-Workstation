@@ -747,53 +747,60 @@
                 </label>
             </div>
             <details id="dispatchNodeControls" open style="margin-top:6px; background:#0b0b12; border:1px solid var(--card-border); border-radius:6px; padding:8px 10px;">
-                <summary style="cursor:pointer; font-size:11.5px; color:#cbd5e1; font-weight:600;">⚙️ Node Overrides — #20 Character/Phase · #5 Sweep Mode · #4 LoRA Loader</summary>
+                <summary style="cursor:pointer; font-size:11.5px; color:#cbd5e1; font-weight:600; display:flex; justify-content:space-between; align-items:center;">
+                    <span>⚙️ Dispatch Node Overrides <span style="font-weight:400; color:var(--silver-dim);">(blank = keep ComfyUI workflow default)</span></span>
+                    <button type="button" class="btn-secondary" onclick="event.preventDefault(); event.stopPropagation(); resetDispatchOverrides()" style="padding:2px 8px; font-size:10.5px;">↺ Reset to Workflow Defaults</button>
+                </summary>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; margin-top:8px;">
                     <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
-                        Character Preset (Node #20)
+                        Character Preset
                         <select id="ctrlCharacterPreset" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
                             <option value="">(Use Workflow Default)</option>
                         </select>
                     </label>
                     <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
-                        Phase Mode (Node #20)
+                        Phase Mode
                         <select id="ctrlPhaseMode" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
                             <option value="">(Use Workflow Default)</option>
                         </select>
                     </label>
-                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
-                        Sweep Mode (Node #5)
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;" title="Leave on Auto for Deficit Queue so each job targets its exact missing slot index.">
+                        Sweep Mode
                         <select id="ctrlSweepMode" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
-                            <option value="">(Auto: Single Slot Direct Index for Deficit)</option>
+                            <option value="">(Auto: Single Slot Direct Index)</option>
                         </select>
                     </label>
                     <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
-                        tier_override (Node #4)
-                        <select id="ctrlTierOverride" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;"></select>
+                        LoRA Tier Override
+                        <select id="ctrlTierOverride" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
+                            <option value="">(Use Workflow Default)</option>
+                        </select>
                     </label>
                     <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
-                        set_exploration_mode (Node #4)
-                        <select id="ctrlSetExplorationMode" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;"></select>
+                        Anti-Burn Limiter
+                        <select id="ctrlAntiBurnLimiter" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
+                            <option value="">(Use Workflow Default)</option>
+                        </select>
+                    </label>
+                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;" title="Leave blank to keep the workflow's baked recipe. Entering a path overrides and clears the workflow's live_recipe_json.">
+                        Recipe Path Override
+                        <input id="ctrlCustomRecipePath" type="text" value="" placeholder="(Use Workflow Default)" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
+                    </label>
+                    <label style="font-size:11px; color:#cbd5e1; display:flex; align-items:center; gap:6px; grid-column:1 / -1; cursor:pointer; margin-top:2px;">
+                        <input id="chkOverrideLoraSliders" type="checkbox" onchange="saveDispatchConfig()">
+                        <span><b>Override LoRA Sliders</b> <span style="color:var(--silver-dim); font-weight:400;">(unchecked = keep the ComfyUI workflow's own slider values)</span></span>
                     </label>
                     <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
-                        anti_burn_limiter (Node #4)
-                        <select id="ctrlAntiBurnLimiter" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;"></select>
+                        <span>Weight Jitter: <b id="valJitter">0.00</b></span>
+                        <input id="ctrlWeightJitter" type="range" min="0" max="0.20" step="0.01" value="0.00" oninput="document.getElementById('valJitter').textContent=parseFloat(this.value).toFixed(2); document.getElementById('chkOverrideLoraSliders').checked=true;" onchange="saveDispatchConfig()">
                     </label>
                     <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
-                        <span>weight_jitter_bracket: <b id="valJitter">0.03</b></span>
-                        <input id="ctrlWeightJitter" type="range" min="0" max="0.20" step="0.01" value="0.03" oninput="document.getElementById('valJitter').textContent=parseFloat(this.value).toFixed(2)" onchange="saveDispatchConfig()">
+                        <span>Master Identity Weight: <b id="valMasterId">1.00</b></span>
+                        <input id="ctrlMasterIdentityWeight" type="range" min="0" max="2.0" step="0.05" value="1.00" oninput="document.getElementById('valMasterId').textContent=parseFloat(this.value).toFixed(2); document.getElementById('chkOverrideLoraSliders').checked=true;" onchange="saveDispatchConfig()">
                     </label>
                     <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
-                        <span>master_identity_weight: <b id="valMasterId">1.00</b></span>
-                        <input id="ctrlMasterIdentityWeight" type="range" min="0" max="2.0" step="0.05" value="1.00" oninput="document.getElementById('valMasterId').textContent=parseFloat(this.value).toFixed(2)" onchange="saveDispatchConfig()">
-                    </label>
-                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px;">
-                        <span>tier_stack_multiplier: <b id="valTierMult">1.00</b></span>
-                        <input id="ctrlTierStackMultiplier" type="range" min="0" max="2.0" step="0.05" value="1.00" oninput="document.getElementById('valTierMult').textContent=parseFloat(this.value).toFixed(2)" onchange="saveDispatchConfig()">
-                    </label>
-                    <label style="font-size:11px; color:var(--silver-dim); display:flex; flex-direction:column; gap:3px; grid-column:1 / -1;">
-                        custom_recipe_path (Node #4)
-                        <input id="ctrlCustomRecipePath" type="text" value="data/tier_lora_recipes_phase1.json" onchange="saveDispatchConfig()" style="background:#11111b; border:1px solid var(--card-border); color:#fff; border-radius:4px; padding:4px 6px; font-size:11.5px;">
+                        <span>Tier Stack Multiplier: <b id="valTierMult">1.00</b></span>
+                        <input id="ctrlTierStackMultiplier" type="range" min="0" max="2.0" step="0.05" value="1.00" oninput="document.getElementById('valTierMult').textContent=parseFloat(this.value).toFixed(2); document.getElementById('chkOverrideLoraSliders').checked=true;" onchange="saveDispatchConfig()">
                     </label>
                 </div>
             </details>
@@ -1864,19 +1871,31 @@ async function purgeRejected() {
 }
 
 function getDispatchOverrides() {
+    const overrideSliders = Boolean(document.getElementById('chkOverrideLoraSliders')?.checked);
     return {
         workflow_mode: document.getElementById('workflowModeSelect')?.value || 'standard',
         character_preset: document.getElementById('ctrlCharacterPreset')?.value || '',
         phase_mode: document.getElementById('ctrlPhaseMode')?.value || '',
         sweep_mode: document.getElementById('ctrlSweepMode')?.value || '',
-        tier_override: document.getElementById('ctrlTierOverride')?.value || 'Auto (From Tag)',
-        set_exploration_mode: document.getElementById('ctrlSetExplorationMode')?.value || 'Bypass Sets (Use Raw Tier Recipe)',
-        weight_jitter_bracket: parseFloat(document.getElementById('ctrlWeightJitter')?.value ?? '0.03'),
-        master_identity_weight: parseFloat(document.getElementById('ctrlMasterIdentityWeight')?.value ?? '1.0'),
-        tier_stack_multiplier: parseFloat(document.getElementById('ctrlTierStackMultiplier')?.value ?? '1.0'),
-        anti_burn_limiter: document.getElementById('ctrlAntiBurnLimiter')?.value || 'High Headroom (2.5 max)',
-        custom_recipe_path: document.getElementById('ctrlCustomRecipePath')?.value ?? 'data/tier_lora_recipes_phase1.json'
+        tier_override: document.getElementById('ctrlTierOverride')?.value || '',
+        override_lora_sliders: overrideSliders,
+        weight_jitter_bracket: overrideSliders ? parseFloat(document.getElementById('ctrlWeightJitter')?.value ?? '0.00') : null,
+        master_identity_weight: overrideSliders ? parseFloat(document.getElementById('ctrlMasterIdentityWeight')?.value ?? '1.0') : null,
+        tier_stack_multiplier: overrideSliders ? parseFloat(document.getElementById('ctrlTierStackMultiplier')?.value ?? '1.0') : null,
+        anti_burn_limiter: document.getElementById('ctrlAntiBurnLimiter')?.value || '',
+        custom_recipe_path: (document.getElementById('ctrlCustomRecipePath')?.value || '').trim()
     };
+}
+
+async function resetDispatchOverrides() {
+    for (const id of ['ctrlCharacterPreset', 'ctrlPhaseMode', 'ctrlSweepMode', 'ctrlTierOverride', 'ctrlAntiBurnLimiter', 'ctrlCustomRecipePath']) {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    }
+    const chk = document.getElementById('chkOverrideLoraSliders');
+    if (chk) chk.checked = false;
+    await saveDispatchConfig();
+    showToast('Dispatch overrides reset — queued jobs will use your ComfyUI workflow defaults.', 'ok');
 }
 
 async function saveDispatchConfig() {
@@ -1920,10 +1939,12 @@ async function loadWorkflowOptions() {
         };
         fillSelect('ctrlCharacterPreset', data.node20?.character_presets, '(Use Workflow Default)', appConfig.character_preset || '');
         fillSelect('ctrlPhaseMode', data.node20?.phase_modes, '(Use Workflow Default)', appConfig.phase_mode || '');
-        fillSelect('ctrlSweepMode', data.node5?.sweep_modes, '(Auto: Single Slot Direct Index for Deficit)', appConfig.sweep_mode || '');
-        fillSelect('ctrlTierOverride', data.node4?.tier_overrides, null, appConfig.tier_override || 'Auto (From Tag)');
-        fillSelect('ctrlSetExplorationMode', data.node4?.set_exploration_modes, null, appConfig.set_exploration_mode || 'Bypass Sets (Use Raw Tier Recipe)');
-        fillSelect('ctrlAntiBurnLimiter', data.node4?.anti_burn_limiters, null, appConfig.anti_burn_limiter || 'High Headroom (2.5 max)');
+        fillSelect('ctrlSweepMode', data.node5?.sweep_modes, '(Auto: Single Slot Direct Index)', appConfig.sweep_mode || '');
+        fillSelect('ctrlTierOverride', data.node4?.tier_overrides, '(Use Workflow Default)', appConfig.tier_override || '');
+        fillSelect('ctrlAntiBurnLimiter', data.node4?.anti_burn_limiters, '(Use Workflow Default)', appConfig.anti_burn_limiter || '');
+
+        const chkSliders = document.getElementById('chkOverrideLoraSliders');
+        if (chkSliders) chkSliders.checked = Boolean(appConfig.override_lora_sliders);
 
         const setRange = (id, lblId, val, fallback) => {
             const v = (val !== undefined && val !== null && !Number.isNaN(Number(val))) ? Number(val) : fallback;
@@ -1932,12 +1953,12 @@ async function loadWorkflowOptions() {
             if (el) el.value = v;
             if (lbl) lbl.textContent = v.toFixed(2);
         };
-        setRange('ctrlWeightJitter', 'valJitter', appConfig.weight_jitter_bracket, 0.03);
+        setRange('ctrlWeightJitter', 'valJitter', appConfig.weight_jitter_bracket, 0.00);
         setRange('ctrlMasterIdentityWeight', 'valMasterId', appConfig.master_identity_weight, 1.0);
         setRange('ctrlTierStackMultiplier', 'valTierMult', appConfig.tier_stack_multiplier, 1.0);
 
         const crp = document.getElementById('ctrlCustomRecipePath');
-        if (crp) crp.value = appConfig.custom_recipe_path || data.node4?.default_custom_recipe_path || 'data/tier_lora_recipes_phase1.json';
+        if (crp) crp.value = appConfig.custom_recipe_path || '';
     } catch (err) {
         console.error('[loadWorkflowOptions] failed to populate node dropdowns:', err);
     }
@@ -1984,32 +2005,8 @@ async function syncFolderMetadata(workspaceDir) {
             return;
         }
 
-        const s = data.settings;
-        const setVal = (id, v) => {
-            const el = document.getElementById(id);
-            if (el && v !== undefined && v !== null) el.value = v;
-        };
-        setVal('workflowModeSelect', s.workflow_mode);
-        setVal('ctrlCharacterPreset', s.character_preset);
-        setVal('ctrlPhaseMode', s.phase_mode);
-        setVal('ctrlSweepMode', s.sweep_mode);
-        setVal('ctrlTierOverride', s.tier_override);
-        setVal('ctrlSetExplorationMode', s.set_exploration_mode);
-        setVal('ctrlAntiBurnLimiter', s.anti_burn_limiter);
-        setVal('ctrlCustomRecipePath', s.custom_recipe_path);
-
-        const setRng = (id, lblId, v) => {
-            if (v === undefined || v === null || Number.isNaN(Number(v))) return;
-            const el = document.getElementById(id);
-            const lbl = document.getElementById(lblId);
-            if (el) el.value = Number(v);
-            if (lbl) lbl.textContent = Number(v).toFixed(2);
-        };
-        setRng('ctrlWeightJitter', 'valJitter', s.weight_jitter_bracket);
-        setRng('ctrlMasterIdentityWeight', 'valMasterId', s.master_identity_weight);
-        setRng('ctrlTierStackMultiplier', 'valTierMult', s.tier_stack_multiplier);
-
-        await saveDispatchConfig();
+        // Keep the user's explicit Dispatch Node Overrides intact on folder switch
+        // (do not silently overwrite dropdowns like tier_override or anti_burn_limiter from old PNGs).
         const rc = data.recipe;
         if (rc && rc.applied) {
             await loadRecipeTelemetry();
@@ -2054,6 +2051,7 @@ async function queueDeficitComfy(dryRun) {
 }
 
 async function queueParityTest(perTier, mode = null) {
+    const ov = getDispatchOverrides();
     const res = await fetch('/api/queue_parity_test', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -2061,7 +2059,7 @@ async function queueParityTest(perTier, mode = null) {
             workspace_dir: appConfig.workspace_dir,
             per_tier: perTier || 1,
             mode: mode,
-            workflow_mode: document.getElementById('workflowModeSelect').value
+            ...ov
         })
     });
     const data = await res.json();

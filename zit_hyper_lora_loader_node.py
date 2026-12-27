@@ -306,16 +306,6 @@ class ZITHyperLoRALoaderNode:
                 ], {
                     "default": "Auto (From Tag)"
                 }),
-                "set_exploration_mode": ([
-                    "Auto-Cycle Sets (Modulo Seed)",
-                    "Locked Active Set",
-                    "Force Set A (Analog Naturalist)",
-                    "Force Set B (Raw Sculptor)",
-                    "Force Set C (Editorial Photolab)",
-                    "Bypass Sets (Use Raw Tier Recipe)"
-                ], {
-                    "default": "Auto-Cycle Sets (Modulo Seed)"
-                }),
                 "weight_jitter_bracket": ("FLOAT", {
                     "default": 0.0,
                     "min": 0.0,
@@ -390,7 +380,6 @@ class ZITHyperLoRALoaderNode:
         clip,
         active_tier_tag: str,
         tier_override: str,
-        set_exploration_mode: str = "Auto-Cycle Sets (Modulo Seed)",
         weight_jitter_bracket: float = 0.0,
         master_identity_weight: float = 1.0,
         tier_stack_multiplier: float = 1.0,
@@ -422,9 +411,6 @@ class ZITHyperLoRALoaderNode:
 
         if not isinstance(anti_burn_limiter, str) or "{" in str(anti_burn_limiter):
             anti_burn_limiter = "Auto Normalization (2.0 max)"
-
-        if not isinstance(set_exploration_mode, str) or str(set_exploration_mode) in ("0", "1", "0.0", "1.0"):
-            set_exploration_mode = "Auto-Cycle Sets (Modulo Seed)"
 
         if tier_override == "Bypass (Raw Model)":
             return (model, clip, "### ⚡ ZIT Hyper LoRA Loader: [BYPASSED]\nRaw model and CLIP passed untouched.", "", "[]")
@@ -482,32 +468,18 @@ class ZITHyperLoRALoaderNode:
             tier_config = recipe_data.get("tiers", {}).get(unified_source_tier, {})
         tier_name = recipe_data.get("tiers", {}).get(resolved_tier, {}).get("name", f"Tier {resolved_tier}")
 
-        # Resolve LoRA Set Archetype for this Tier
-        sets_dict = tier_config.get("sets", {})
+        # Resolve Tier LoRA list (unified recipe; falls back to legacy active_set if loras missing)
         chosen_set_id = "default"
         chosen_set_name = "Primary Recipe"
         target_loras = tier_config.get("loras", [])
-
-        if sets_dict and set_exploration_mode != "Bypass Sets (Use Raw Tier Recipe)":
-            set_keys = [k for k in ["set_a", "set_b", "set_c"] if k in sets_dict]
-            if not set_keys:
-                set_keys = list(sets_dict.keys())
-
-            if set_exploration_mode == "Auto-Cycle Sets (Modulo Seed)":
-                set_idx = int(effective_seed) % len(set_keys)
-                chosen_set_id = set_keys[set_idx]
-            elif set_exploration_mode == "Locked Active Set":
-                chosen_set_id = tier_config.get("active_set", set_keys[0])
-            elif "Set A" in set_exploration_mode:
-                chosen_set_id = "set_a" if "set_a" in sets_dict else set_keys[0]
-            elif "Set B" in set_exploration_mode:
-                chosen_set_id = "set_b" if "set_b" in sets_dict else set_keys[min(1, len(set_keys) - 1)]
-            elif "Set C" in set_exploration_mode:
-                chosen_set_id = "set_c" if "set_c" in sets_dict else set_keys[min(2, len(set_keys) - 1)]
-
-            selected_set = sets_dict.get(chosen_set_id, {})
-            chosen_set_name = selected_set.get("name", chosen_set_id)
-            target_loras = selected_set.get("loras", target_loras)
+        if not target_loras:
+            sets_dict = tier_config.get("sets", {})
+            if isinstance(sets_dict, dict) and sets_dict:
+                active_set_key = tier_config.get("active_set") or next(iter(sets_dict))
+                selected_set = sets_dict.get(active_set_key, {})
+                chosen_set_id = str(active_set_key)
+                chosen_set_name = selected_set.get("name", chosen_set_id)
+                target_loras = selected_set.get("loras", [])
 
         active_slots = []
 
@@ -637,7 +609,6 @@ class ZITHyperLoRALoaderNode:
         report_md += f"**Active Tier**: `{tier_name}` [{resolved_tier}]\n"
         stack_mode_str = "Per-Tier (Separate)" if separate_tier_stacks else f"Unified (All Tiers → {unified_source_tier})"
         report_md += f"**Stack Mode**: `{stack_mode_str}`\n"
-        report_md += f"**Active Set**: `[{chosen_set_id.upper()}: {chosen_set_name}]` (Mode: `{set_exploration_mode}`)\n"
         report_md += f"**Master Identity**: `{master_identity_weight:.2f}` | **Tier Multiplier**: `{tier_stack_multiplier:.2f}`{anti_burn_note}\n\n"
         if applied_lines:
             report_md += "\n".join(applied_lines) + "\n\n"

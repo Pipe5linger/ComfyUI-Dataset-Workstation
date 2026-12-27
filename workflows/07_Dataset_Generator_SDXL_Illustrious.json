@@ -313,7 +313,6 @@
       "widgets_values": [
         "T1",
         "Bypass (Raw Model)",
-        "Locked Active Set",
         0,
         0.0,
         1,
@@ -324,7 +323,6 @@
       "widgets_values_named": {
         "active_tier_tag": "T1",
         "tier_override": "Auto (From Tag)",
-        "set_exploration_mode": "Locked Active Set",
         "weight_jitter_bracket": 0,
         "master_identity_weight": 0.0,
         "tier_stack_multiplier": 1,

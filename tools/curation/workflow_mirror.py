@@ -47,12 +47,11 @@ _NODE5_WIDGET_MAP = {
 }
 _NODE4_WIDGET_MAP = {
     "tier_override": 0,
-    "set_exploration_mode": 1,
-    "weight_jitter_bracket": 2,
-    "master_identity_weight": 3,
-    "tier_stack_multiplier": 4,
-    "anti_burn_limiter": 5,
-    "custom_recipe_path": 6,
+    "weight_jitter_bracket": 1,
+    "master_identity_weight": 2,
+    "tier_stack_multiplier": 3,
+    "anti_burn_limiter": 4,
+    "custom_recipe_path": 5,
 }
 
 _LAST_WRITTEN_HASH: Dict[str, str] = {}

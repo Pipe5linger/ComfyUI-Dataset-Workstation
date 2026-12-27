@@ -1163,7 +1163,6 @@
       "widgets_values": [
         "T1",
         "Tier 2: Anatomy",
-        "Locked Active Set",
         0,
         1,
         1,
@@ -1174,7 +1173,6 @@
       "widgets_values_named": {
         "active_tier_tag": "T1",
         "tier_override": "Tier 2: Anatomy",
-        "set_exploration_mode": "Locked Active Set",
         "weight_jitter_bracket": 0,
         "master_identity_weight": 1,
         "tier_stack_multiplier": 1,

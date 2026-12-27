@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.4.1] - 2026-12-27
+
+### Changed
+- **Removed Deprecated `set_exploration_mode` (`zit_hyper_lora_loader_node.py`)**: Cleanly removed legacy `Set A / B / C` exploration dropdown from `ZITHyperLoRALoader` (retaining `**kwargs` compatibility for legacy API payloads) and surgically migrated `widgets_values` across all 6 affected flagship workflows (`02`, `03`, `04`, `06`, `07`, `08`), `example_workflows/` mirrors, and API prompt templates.
+- **Clarified Dispatch Node Overrides UX (`tools/curation/dataset_450_studio.html`)**: Replaced legacy `#20/#5/#4` node-ID labels with clear human names, added `(Use Workflow Default)` to every dropdown, added an explicit `Override LoRA Sliders` checkbox (auto-checks on drag; unchecked preserves ComfyUI canvas sliders), and added a 1-click `↺ Reset to Workflow Defaults` button.
+
+### Fixed
+- **Parity & Half-Tier Queue Now Obey Dispatch Overrides (`tools/curation/dataset_450_webui.py`, `dataset_450_studio.html`)**: Unified `/api/queue_parity_test` and `/api/queue_deficit_comfy` through `_build_dispatch_overrides()` so Parity and Half-Tier runs respect every user override instead of dropping them.
+- **Stopped Folder Switches from Silently Overwriting Overrides (`dataset_450_studio.html`)**: `syncFolderMetadata()` no longer silently overwrites `tier_override` or `anti_burn_limiter` from old PNG metadata on folder switch.
+- **Fixed `custom_recipe_path` Override Precedence (`dataset_450_webui.py`)**: Setting `custom_recipe_path` now clears baked `live_recipe_json` so the chosen recipe file actually loads instead of being silently trumped.
+- **Dynamic Node Dropdown Sync (`dataset_450_webui.py`)**: `/api/workflow_options` now reads `tier_override` and `anti_burn_limiter` directly from `ZITHyperLoRALoader.INPUT_TYPES()`, backed by new regression coverage in `tests/test_dataset_450_webui.py` (`90 passed`).
+
+---
+
 ## [2.4.0] - 2026-12-26
 
 ### Added

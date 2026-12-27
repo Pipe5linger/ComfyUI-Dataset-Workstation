@@ -42,7 +42,6 @@
         1
       ],
       "tier_override": "Auto (From Tag)",
-      "set_exploration_mode": "Auto-Cycle Sets (Modulo Seed)",
       "weight_jitter_bracket": 0.0,
       "master_identity_weight": 1.0,
       "tier_stack_multiplier": 1.0,

@@ -328,8 +328,97 @@ def test_workflow_options_exposes_all_node_dropdowns(isolated_app):
     assert data["node20"]["phase_modes"]
     assert data["node5"]["sweep_modes"]
     assert data["node4"]["tier_overrides"]
-    assert data["node4"]["set_exploration_modes"]
+    assert "set_exploration_modes" not in data["node4"]
     assert data["node4"]["anti_burn_limiters"]
+
+
+def test_dispatch_overrides_preserve_defaults_and_clear_live_json_on_recipe_path(isolated_app, monkeypatch):
+    """Verify blank overrides keep workflow defaults, custom_recipe_path clears live_recipe_json,
+    and /api/queue_parity_test forwards dispatch_overrides."""
+    client, ws_dir, _ = isolated_app
+    captured_prompts = []
+
+    base_graph = {
+        "4": {
+            "class_type": "ZITHyperLoRALoader",
+            "inputs": {
+                "tier_override": "Tier 2: Anatomy",
+                "set_exploration_mode": "Locked Active Set",
+                "weight_jitter_bracket": 0.05,
+                "master_identity_weight": 0.85,
+                "tier_stack_multiplier": 0.90,
+                "anti_burn_limiter": "Off",
+                "custom_recipe_path": "data/old.json",
+                "live_recipe_json": '{"tiers":{}}',
+            },
+        },
+        "5": {
+            "class_type": "ZITMatrixSequencerNode",
+            "inputs": {"sweep_mode": "Sequential", "direct_slot_index": 0, "starting_round": 1},
+        },
+        "20": {
+            "class_type": "ZITCharacterProfileNode",
+            "inputs": {"character_preset": "Vespera", "phase_mode": "Phase 1: Full Biometric Injection (Foundation)"},
+        },
+    }
+
+    class FakeResp:
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+        def read(self):
+            return b'{"ok": true}'
+
+    class FakeOpener:
+        def open(self, req, timeout=5.0):
+            if req.full_url.endswith("/prompt"):
+                body = json.loads(req.data.decode("utf-8"))
+                captured_prompts.append(body["prompt"])
+            return FakeResp()
+
+    monkeypatch.setattr(webui, "_load_base_prompt_graph", lambda workflow_mode="standard": json.loads(json.dumps(base_graph)))
+    monkeypatch.setattr(webui, "_LOCAL_OPENER", FakeOpener())
+
+    # 1. Blank overrides -> workflow defaults preserved, deprecated set_exploration_mode stripped
+    res = client.post("/api/queue_parity_test", json={
+        "workspace_dir": str(ws_dir),
+        "per_tier": 1,
+        "character_preset": "",
+        "phase_mode": "",
+        "tier_override": "",
+        "anti_burn_limiter": "",
+        "override_lora_sliders": False,
+        "custom_recipe_path": "",
+    })
+    assert res.status_code == 200
+    assert len(captured_prompts) == 5
+    n4 = captured_prompts[0]["4"]["inputs"]
+    assert "set_exploration_mode" not in n4
+    assert n4["tier_override"] == "Tier 2: Anatomy"
+    assert n4["anti_burn_limiter"] == "Off"
+    assert n4["master_identity_weight"] == 0.85
+    assert n4["live_recipe_json"] == '{"tiers":{}}'
+
+    # 2. Explicit overrides -> applied on parity test, custom_recipe_path clears live_recipe_json
+    captured_prompts.clear()
+    res2 = client.post("/api/queue_parity_test", json={
+        "workspace_dir": str(ws_dir),
+        "per_tier": 1,
+        "character_preset": "amy",
+        "tier_override": "Auto (From Tag)",
+        "override_lora_sliders": True,
+        "master_identity_weight": 1.25,
+        "custom_recipe_path": "data/tier_lora_recipes_phase1.json",
+    })
+    assert res2.status_code == 200
+    n4_2 = captured_prompts[0]["4"]["inputs"]
+    n20_2 = captured_prompts[0]["20"]["inputs"]
+    assert n20_2["character_preset"] == "amy"
+    assert n4_2["tier_override"] == "Auto (From Tag)"
+    assert n4_2["master_identity_weight"] == 1.25
+    assert n4_2["custom_recipe_path"] == "data/tier_lora_recipes_phase1.json"
+    assert n4_2["live_recipe_json"] == ""
 
 
 def test_studio_html_defines_escape_html_and_caption_cancel_button():
