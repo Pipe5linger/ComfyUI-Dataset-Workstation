@@ -26,11 +26,19 @@ A cross-platform, SFW-by-default ComfyUI custom-node suite, deterministic 5-tier
 
 ![Phase 2 Gold Master Showcase Grid](docs/assets/hero_phase2_showcase_grid.png)
 
-### Dataset Balance & Curation Studio (`:8886`)
-![Dataset Balance & Curation Studio Cockpit](docs/assets/studio_curation_cockpit.png)
+### Dataset Balance & Curation Studio (`:8886`) — Live UI Walkthrough
+
+![Cockpit, Caption Coverage & ComfyUI Surgical Deficit Dispatcher](docs/assets/showcase/01_studio_cockpit_and_dispatcher.gif)
+
+| Fast Portrait Triage Grid (`ACCEPT INTO 450` + BioSim) | Live Tier & Status Filter Chips |
+| :---: | :---: |
+| ![Fast Portrait Triage Grid](docs/assets/showcase/02_studio_portrait_triage_grid.gif) | ![Live Tier & Status Filter Chips](docs/assets/showcase/03_studio_tier_filter_chips.gif) |
 
 <details>
-<summary>📸 More Screenshots — Side-by-Side Ref Inspector & ComfyUI HyperStudio Canvas</summary>
+<summary>📸 More Screenshots — Static Cockpit, Side-by-Side Ref Inspector & ComfyUI HyperStudio Canvas</summary>
+
+### Dataset Balance & Curation Studio Cockpit (High-Res Still)
+![Dataset Balance & Curation Studio Cockpit](docs/assets/studio_curation_cockpit.png)
 
 ### Lightbox Fast Triage & Side-by-Side Reference Inspector
 ![Lightbox Side-by-Side Reference Inspector & Visual QA](docs/assets/studio_lightbox_ref_qa.png)
