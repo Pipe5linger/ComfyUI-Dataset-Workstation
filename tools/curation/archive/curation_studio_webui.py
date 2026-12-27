@@ -29,7 +29,9 @@ from fastapi.staticfiles import StaticFiles
 import uvicorn
 from PIL import Image
 
-from zit_path_safety import safe_base_name
+from zit_path_safety import is_within, safe_base_name
+
+_VALID_TIERS = frozenset({"T1", "T2", "T3", "T4", "T5"})
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import vision_synthesis  # noqa: E402
@@ -1103,7 +1105,15 @@ def flush_and_archive_champions() -> Tuple[int, int]:
     locked_stems = set()
 
     for row in locked_rows:
-        sid, tier, fname, crop_fname, pore_s, rg_r, cull_st, cap_txt, lora_st, set_id, set_name, comp_p, rpg_t, dir_note = row
+        sid, tier, raw_fname, raw_crop_fname, pore_s, rg_r, cull_st, cap_txt, lora_st, set_id, set_name, comp_p, rpg_t, dir_note = row
+        tier = str(tier or "").strip().upper()
+        if tier not in _VALID_TIERS:
+            continue
+        try:
+            fname = safe_base_name(raw_fname)
+            crop_fname = safe_base_name(raw_crop_fname) if raw_crop_fname else f"crop_{fname}"
+        except ValueError:
+            continue
         stem = Path(fname).stem
         locked_stems.add(stem)
 
@@ -1116,21 +1126,21 @@ def flush_and_archive_champions() -> Tuple[int, int]:
         tier_export.mkdir(parents=True, exist_ok=True)
 
         src_img = WORKSPACE_DIR / fname
-        if src_img.exists():
+        if is_within(src_img, WORKSPACE_DIR) and src_img.exists() and src_img.is_file():
             shutil.copy2(src_img, tier_vault / fname)
             shutil.copy2(src_img, tier_export / fname)
 
         src_meta = WORKSPACE_DIR / f"{stem}.meta.json"
-        if src_meta.exists():
+        if is_within(src_meta, WORKSPACE_DIR) and src_meta.exists() and src_meta.is_file():
             shutil.copy2(src_meta, tier_vault / f"{stem}.meta.json")
 
         src_txt = WORKSPACE_DIR / f"{stem}.txt"
-        if src_txt.exists():
+        if is_within(src_txt, WORKSPACE_DIR) and src_txt.exists() and src_txt.is_file():
             shutil.copy2(src_txt, tier_vault / f"{stem}.txt")
             shutil.copy2(src_txt, tier_export / f"{stem}.txt")
 
         src_crop = CROPS_DIR / crop_fname
-        if src_crop.exists():
+        if is_within(src_crop, CROPS_DIR) and src_crop.exists() and src_crop.is_file():
             shutil.copy2(src_crop, tier_crops / crop_fname)
 
         cur.execute("""
@@ -2283,22 +2293,30 @@ def unvault_champions(body: dict = Body(default={})):
     conn.close()
 
     removed_files = 0
-    for sid, t_key, fname, crop_fname in targets:
+    for sid, raw_t_key, raw_fname, raw_crop_fname in targets:
+        t_key = str(raw_t_key or "").strip().upper()
+        if t_key not in _VALID_TIERS:
+            continue
+        try:
+            fname = safe_base_name(raw_fname)
+            crop_fname = safe_base_name(raw_crop_fname) if raw_crop_fname else f"crop_{fname}"
+        except ValueError:
+            continue
         stem = Path(fname).stem
         vault_t = GOLDEN_ANCHOR_DIR / t_key
         export_t = DATASET_EXPORT_DIR / t_key
 
         paths_to_delete = [
-            vault_t / fname,
-            vault_t / f"{stem}.meta.json",
-            vault_t / f"{stem}.txt",
-            vault_t / "crops" / crop_fname,
-            vault_t / "crops" / f"crop_{fname}",
-            export_t / fname,
-            export_t / f"{stem}.txt",
+            (vault_t / fname, vault_t),
+            (vault_t / f"{stem}.meta.json", vault_t),
+            (vault_t / f"{stem}.txt", vault_t),
+            (vault_t / "crops" / crop_fname, vault_t),
+            (vault_t / "crops" / f"crop_{fname}", vault_t),
+            (export_t / fname, export_t),
+            (export_t / f"{stem}.txt", export_t),
         ]
-        for p in paths_to_delete:
-            if p.exists():
+        for p, root in paths_to_delete:
+            if is_within(p, root) and p.exists() and p.is_file():
                 try:
                     p.unlink()
                     removed_files += 1
@@ -2555,8 +2573,12 @@ def sync_t2_core():
 def advance_tier(body: dict = Body(default={})):
     """Advances workflow to next tier, flushes champions, saves final golden_recipe.json in vault,
     inherits winning recipe into next tier baseline, updates evolved character sheet, and broadcasts to ComfyUI."""
-    current_tier = body.get("current_tier", "T1")
-    next_tier = body.get("next_tier", "T2")
+    current_tier = str(body.get("current_tier", "T1") or "T1").strip().upper()
+    next_tier = str(body.get("next_tier", "T2") or "T2").strip().upper()
+    if current_tier not in _VALID_TIERS:
+        raise HTTPException(status_code=400, detail=f"Invalid current_tier: {current_tier!r}")
+    if next_tier not in _VALID_TIERS:
+        raise HTTPException(status_code=400, detail=f"Invalid next_tier: {next_tier!r}")
     body_notes = body.get("body_evolution_notes", "").strip()
     update_baseline = body.get("update_baseline", True)
     dry_run = body.get("dry_run", False)

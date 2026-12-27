@@ -18,6 +18,7 @@ import copy
 import io
 import json
 import re
+import sys
 import time
 import base64
 import urllib.request
@@ -29,6 +30,9 @@ from PIL import Image
 
 OLLAMA_URL = "http://127.0.0.1:11434"
 BASE_DIR = Path(__file__).resolve().parents[2]
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+from zit_path_safety import is_within, safe_base_name  # noqa: E402
 LOG_PATH = BASE_DIR / "data" / "synthesis.log"
 MASTER_REFERENCE_PATH = BASE_DIR / "data" / "vespera_turnaround_reference.png"
 
@@ -372,15 +376,33 @@ def analyze_images(items: List[dict], role: str, crops_dir: Path, vault_crops_di
         is_last_item = is_final_batch and (idx == total_items - 1)
         keep_alive = "0" if is_last_item else "2m"
 
-        cfname = item.get("crop_filename") or ""
-        cp = crops_dir / cfname
-        if not cfname or not cp.exists():
-            alt = crops_dir / f"crop_{item.get('filename')}"
-            vault = vault_crops_dir / cfname
-            cp = alt if alt.exists() else vault
+        raw_cfname = item.get("crop_filename") or ""
+        try:
+            cfname = safe_base_name(raw_cfname) if raw_cfname else ""
+        except ValueError:
+            cfname = ""
+        raw_full_fname = item.get("filename") or ""
+        try:
+            full_fname = safe_base_name(raw_full_fname) if raw_full_fname else ""
+        except ValueError:
+            full_fname = ""
 
-        full_fname = item.get("filename") or ""
-        full = workspace_dir / full_fname if full_fname else None
+        cp: Optional[Path] = (crops_dir / cfname) if cfname else None
+        if cp is not None and not is_within(cp, crops_dir):
+            cp = None
+        if cp is None or not cp.exists():
+            alt = (crops_dir / f"crop_{full_fname}") if full_fname else None
+            vault = (vault_crops_dir / cfname) if cfname else None
+            if alt is not None and is_within(alt, crops_dir) and alt.exists():
+                cp = alt
+            elif vault is not None and is_within(vault, vault_crops_dir) and vault.exists():
+                cp = vault
+            else:
+                cp = crops_dir / (cfname or "missing_crop.png")
+
+        full = (workspace_dir / full_fname) if full_fname else None
+        if full is not None and not is_within(full, workspace_dir):
+            full = None
         director_note = (item.get("director_note") or "").strip()
 
         rec: Dict[str, Any] = {

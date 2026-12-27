@@ -212,9 +212,12 @@ class ZITBiometricCullingGateNode:
         crops_dir = target_dir / "crops"
         crops_dir.mkdir(parents=True, exist_ok=True)
 
-        slot_id = slot_payload.get("slot_id", 0)
-        tier = slot_payload.get("tier", "T1")
-        seed = slot_payload.get("seed", 0)
+        slot_id = int(slot_payload.get("slot_id", 0))
+        raw_tier = str(slot_payload.get("tier", "T1") or "T1").strip().upper()
+        if raw_tier not in ("T1", "T2", "T3", "T4", "T5"):
+            raise ValueError(f"Invalid tier {raw_tier!r}; must be one of T1-T5")
+        tier = raw_tier
+        seed = int(slot_payload.get("seed", 0))
 
         # Convert torch image to PIL
         i = 255.0 * image[0].cpu().numpy()
@@ -273,7 +276,8 @@ class ZITBiometricCullingGateNode:
             status = "FAIL_COLOR_BRONZER"
 
         # Save Image & Crop
-        round_num = slot_payload.get("round_number", 1)
+        slot_in_tier = int(slot_in_tier)
+        round_num = int(slot_payload.get("round_number", 1))
         fname_base = f"{tier}_S{slot_in_tier:02d}_R{round_num:02d}"
         img_path = target_dir / f"{fname_base}.png"
         crop_path = crops_dir / f"crop_{fname_base}.png"

@@ -12,11 +12,17 @@ Provides:
 from __future__ import annotations
 
 import math
+import sys
 import time
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
 from PIL import Image, ImageDraw, ImageOps
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from zit_path_safety import is_within, safe_base_name  # noqa: E402
 
 
 def wilson_lower_bound(wins: int, total: int, z: float = 1.96) -> float:
@@ -48,10 +54,18 @@ def build_contact_sheet(
     thumb_size: int = 384,
 ) -> Path:
     """Render a labelled PNG contact sheet for top calibration candidates."""
-    ws_path = Path(workspace_dir)
+    ws_path = Path(workspace_dir).resolve()
     selected: List[tuple] = []
     for row in rows[:max_candidates]:
-        files = [ws_path / str(f) for f in (row.get("files") or [])]
+        files: List[Path] = []
+        for f in (row.get("files") or []):
+            try:
+                safe_f = safe_base_name(str(f))
+            except ValueError:
+                continue
+            cand = ws_path / safe_f
+            if is_within(cand, ws_path):
+                files.append(cand)
         existing = [p for p in files if p.exists() and p.is_file()][:max_cols]
         if existing:
             selected.append((row, existing))

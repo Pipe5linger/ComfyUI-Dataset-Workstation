@@ -59,7 +59,7 @@ from memory_release import MemoryReleaseBusy, free_workstation_memory  # noqa: E
 from undo_manager import UndoSnapshot, clear_undo, normalize_state, peek_undo, take_undo  # noqa: E402
 from appearance_policy import apply_appearance_policy, resolve_policy  # noqa: E402
 from calibration_eval import build_contact_sheet, hybrid_rank_score, wilson_lower_bound  # noqa: E402
-from zit_path_safety import confine_to_root, safe_base_name  # noqa: E402
+from zit_path_safety import confine_to_root, is_within, safe_base_name  # noqa: E402
 
 try:
     from send2trash import send2trash
@@ -77,15 +77,14 @@ _LOCAL_ORIGINS = {"127.0.0.1", "localhost", "::1"}
 
 @app.middleware("http")
 async def enforce_local_origin_csrf(request: Request, call_next):
-    if request.method in ("POST", "PUT", "DELETE", "PATCH"):
-        origin = request.headers.get("origin")
-        if origin:
-            host = (urllib.parse.urlparse(origin).hostname or "").lower()
-            if host not in _LOCAL_ORIGINS:
-                return JSONResponse(
-                    status_code=403,
-                    content={"detail": f"Cross-origin request blocked: {origin}"},
-                )
+    origin = request.headers.get("origin")
+    if origin:
+        host = (urllib.parse.urlparse(origin).hostname or "").lower()
+        if host not in _LOCAL_ORIGINS:
+            return JSONResponse(
+                status_code=403,
+                content={"detail": f"Cross-origin request blocked: {origin}"},
+            )
     return await call_next(request)
 
 DATA_DIR = BASE_DIR / "data"
@@ -121,7 +120,12 @@ def resolve_workspace_dir(ws_str: str) -> Path:
     if not ws_str or not str(ws_str).strip():
         return get_workspace_dir()
     try:
-        return confine_to_root(str(ws_str).strip(), root, default_name="ZIT_450_Sweeps")
+        return confine_to_root(
+            str(ws_str).strip(),
+            root,
+            default_name="ZIT_450_Sweeps",
+            allow_root_prefix=True,
+        )
     except ValueError:
         return get_workspace_dir()
 
@@ -1370,21 +1374,32 @@ def purge_rejected(body: dict = Body(default={})):
     cur = conn.cursor()
 
     for r in targets:
-        fname = r["filename"]
+        raw_fname = r["filename"]
+        try:
+            fname = safe_base_name(raw_fname)
+        except ValueError:
+            continue
         stem = Path(fname).stem
         candidates = [
             ws_path / fname,
             ws_path / f"{stem}.meta.json",
             ws_path / f"{stem}.txt",
-            ws_path / "crops" / r.get("crop_filename", f"crop_{fname}"),
             ws_path / "crops" / f"crop_{fname}",
         ]
+        raw_crop = r.get("crop_filename")
+        if raw_crop:
+            try:
+                candidates.append(ws_path / "crops" / safe_base_name(raw_crop))
+            except ValueError:
+                pass
         # Also remove raw ComfyUI numbered copy if present
         for extra in ws_path.glob(f"{stem}_*.png"):
             candidates.append(extra)
 
         removed_any = False
         for p in candidates:
+            if not is_within(p, ws_path):
+                continue
             if p.exists() and p.is_file():
                 try:
                     if use_trash:
@@ -1399,7 +1414,7 @@ def purge_rejected(body: dict = Body(default={})):
             deleted_renders += 1
         cur.execute(
             "DELETE FROM dataset_renders WHERE workspace_dir = ? AND filename = ?",
-            (norm_ws, fname),
+            (norm_ws, raw_fname),
         )
 
     conn.commit()
@@ -2595,7 +2610,14 @@ def stage_and_caption(body: dict = Body(...)):
     staging_dir_raw = str(body.get("staging_dir") if "staging_dir" in body else cfg.get("staging_dir", "")).strip()
     if staging_dir_raw:
         try:
-            staging_dir_raw = str(confine_to_root(staging_dir_raw, COMFY_OUTPUT_ROOT, default_name="ZIT_450_Staging"))
+            staging_dir_raw = str(
+                confine_to_root(
+                    staging_dir_raw,
+                    COMFY_OUTPUT_ROOT,
+                    default_name="ZIT_450_Staging",
+                    allow_root_prefix=True,
+                )
+            )
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=f"Invalid staging_dir: {exc}")
     trigger_prefix = str(body.get("trigger_prefix") or cfg.get("trigger_prefix") or "vespera, ")
@@ -2868,7 +2890,19 @@ def queue_calibration_run(body: dict = Body(...)):
     slot_ids = [int(s) for s in (body.get("slot_ids") or [0, 17, 27, 42, 52]) if 0 <= int(s) < 65]
     if not slot_ids:
         raise HTTPException(status_code=400, detail="At least one valid slot_id (0-64) is required.")
-    out_dir = Path(str(body.get("output_dir") or (COMFY_OUTPUT_ROOT / "ZIT_Phase2_Workspace" / "Calibration_Stage0")).strip())
+    raw_out_dir = str(body.get("output_dir") or "").strip()
+    if raw_out_dir:
+        try:
+            out_dir = confine_to_root(
+                raw_out_dir,
+                COMFY_OUTPUT_ROOT,
+                default_name="ZIT_Phase2_Workspace/Calibration_Stage0",
+                allow_root_prefix=True,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid output_dir: {exc}")
+    else:
+        out_dir = resolve_workspace_dir("ZIT_Phase2_Workspace/Calibration_Stage0")
     out_dir.mkdir(parents=True, exist_ok=True)
     anti_burn = str(body.get("anti_burn") or "Auto Normalization (2.0 max)").strip()
     workflow_mode = str(body.get("workflow_mode") or "standard").strip().lower()
@@ -3321,10 +3355,14 @@ def list_reference_folder(folder_path: str = Query(...)):
 
 @app.get("/api/reference_folder_image")
 def serve_reference_folder_image(folder_path: str = Query(...), fname: str = Query(...)):
-    """Safely serve a single image from a user-selected reference folder."""
-    base = Path(str(folder_path).strip()).resolve()
-    target = (base / Path(fname).name).resolve()
-    if not str(target).startswith(str(base)) or not target.exists():
+    """Safely serve a single image from a reference folder confined to the output root."""
+    base = resolve_workspace_dir(folder_path)
+    try:
+        safe_name = safe_base_name(fname)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid filename.")
+    target = (base / safe_name).resolve()
+    if not is_within(target, base) or not target.exists() or not target.is_file():
         raise HTTPException(status_code=404, detail="Reference image not found.")
     return FileResponse(target)
 
@@ -3347,11 +3385,12 @@ _QA_JOB: Dict[str, Any] = {
 
 def _quarantine_render(ws_path: Path, fname: str) -> None:
     """Move rejected PNG, .meta.json, and crop PNG into _rejected_mutations/ (never delete)."""
+    safe_fname = safe_base_name(fname)
     rej_dir = ws_path / "_rejected_mutations"
     rej_dir.mkdir(parents=True, exist_ok=True)
-    stem = Path(fname).stem
-    for src in (ws_path / fname, ws_path / f"{stem}.meta.json", ws_path / "crops" / f"crop_{stem}.png"):
-        if src.exists():
+    stem = Path(safe_fname).stem
+    for src in (ws_path / safe_fname, ws_path / f"{stem}.meta.json", ws_path / "crops" / f"crop_{stem}.png"):
+        if is_within(src, ws_path) and src.exists() and src.is_file():
             shutil.move(str(src), str(rej_dir / src.name))
 
 
