@@ -29,6 +29,11 @@ try:
 except ImportError:
     from zit_paths import get_comfy_root, get_ollama_url
 
+try:
+    from .zit_path_safety import confine_to_root, is_external_or_absolute_text, is_within
+except ImportError:
+    from zit_path_safety import confine_to_root, is_external_or_absolute_text, is_within
+
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 REPO_NAME = "ComfyUI-ZIT-Dataset-Workstation"
@@ -167,31 +172,35 @@ class ZITPromptOverrideSwitchNode:
 
     @staticmethod
     def _resolve_starter_vault_path(raw_path: str):
-        raw = (raw_path or "").strip()
-        if not raw:
-            return None
-        p = Path(raw).expanduser()
-        if p.is_absolute():
-            return p if p.is_file() else None
+        """Resolve a starter vault file strictly inside the pack's data/ directory.
 
-        # Prefer the live Git workspace copy so editing the repo vault is enough.
-        # When running inside ComfyUI, REPO_ROOT is the installed custom node, so
-        # check the sibling workspace next to the ComfyUI root first.
-        candidates = [
-            get_comfy_root().parent / REPO_NAME / p,
-            REPO_ROOT / p,
-            DATA_DIR / p,
-            DATA_DIR / p.name,
-        ]
-        seen = set()
-        for cand in candidates:
-            key = str(cand)
-            if key in seen:
-                continue
-            seen.add(key)
-            if cand.is_file():
-                return cand
-        return None
+        Refuses absolute paths, drive-qualified paths, UNC/share paths, home-dir
+        expansion (`~`), and parent traversal segments (`..`) purely by text before
+        any filesystem access.
+        """
+        raw = (raw_path or "").strip()
+        if not raw or "\x00" in raw or raw.startswith("~"):
+            return None
+        if is_external_or_absolute_text(raw):
+            return None
+
+        normalized = raw.replace("\\", "/")
+        parts = [part for part in normalized.split("/") if part]
+        if not parts or any(part in (".", "..") for part in parts):
+            return None
+        if parts[0].lower() == "data":
+            parts = parts[1:]
+        if not parts:
+            return None
+
+        rel = "/".join(parts)
+        try:
+            cand = confine_to_root(rel, DATA_DIR, allow_root_prefix=False)
+        except ValueError:
+            return None
+        if not is_within(cand, DATA_DIR) or not cand.is_file():
+            return None
+        return cand
 
     @staticmethod
     def _extract_starter_entries(data) -> list[str]:

@@ -97,19 +97,22 @@ def test_generator_source_uses_generated_prompt_and_prepends_trigger(monkeypatch
 
 
 def test_starter_vault_sequential_auto_advance(monkeypatch, tmp_path) -> None:
+    import zit_prompt_override_switch_node as switch_mod
+
     vault = tmp_path / "starter_vault.json"
     vault.write_text(
         json.dumps({"entries": [{"prompt": "brief one"}, {"prompt": "brief two"}, {"prompt": "brief three"}]}),
         encoding="utf-8",
     )
     state = tmp_path / "cursor.json"
+    monkeypatch.setattr(switch_mod, "DATA_DIR", tmp_path)
     monkeypatch.setattr(ZITPromptOverrideSwitchNode, "_starter_state_path", staticmethod(lambda: state))
 
     node = ZITPromptOverrideSwitchNode()
     seen = []
     for _ in range(4):
         brief, note = node._next_starter_from_vault(
-            starter_vault_path=str(vault),
+            starter_vault_path=vault.name,
             starter_vault_mode=STARTER_VAULT_MODES[0],
             starter_vault_index=0,
             starter_vault_loop=True,
@@ -123,24 +126,27 @@ def test_starter_vault_sequential_auto_advance(monkeypatch, tmp_path) -> None:
 
 
 def test_starter_vault_reset_and_exhaustion(monkeypatch, tmp_path) -> None:
+    import zit_prompt_override_switch_node as switch_mod
+
     vault = tmp_path / "starter_vault.json"
     vault.write_text(json.dumps({"entries": ["brief one", "brief two"]}), encoding="utf-8")
     state = tmp_path / "cursor.json"
+    monkeypatch.setattr(switch_mod, "DATA_DIR", tmp_path)
     monkeypatch.setattr(ZITPromptOverrideSwitchNode, "_starter_state_path", staticmethod(lambda: state))
 
     node = ZITPromptOverrideSwitchNode()
     first, _ = node._next_starter_from_vault(
-        starter_vault_path=str(vault),
+        starter_vault_path=vault.name,
         starter_vault_mode=STARTER_VAULT_MODES[0],
         starter_vault_loop=False,
     )
     second, _ = node._next_starter_from_vault(
-        starter_vault_path=str(vault),
+        starter_vault_path=vault.name,
         starter_vault_mode=STARTER_VAULT_MODES[0],
         starter_vault_loop=False,
     )
     exhausted, note = node._next_starter_from_vault(
-        starter_vault_path=str(vault),
+        starter_vault_path=vault.name,
         starter_vault_mode=STARTER_VAULT_MODES[0],
         starter_vault_loop=False,
     )
@@ -149,7 +155,7 @@ def test_starter_vault_reset_and_exhaustion(monkeypatch, tmp_path) -> None:
     assert "exhausted" in note
 
     reset_brief, reset_note = node._next_starter_from_vault(
-        starter_vault_path=str(vault),
+        starter_vault_path=vault.name,
         starter_vault_mode=STARTER_VAULT_MODES[0],
         starter_vault_index=0,
         starter_vault_loop=False,
@@ -160,9 +166,12 @@ def test_starter_vault_reset_and_exhaustion(monkeypatch, tmp_path) -> None:
 
 
 def test_starter_vault_feeds_generator_brief(monkeypatch, tmp_path) -> None:
+    import zit_prompt_override_switch_node as switch_mod
+
     vault = tmp_path / "starter_vault.json"
     vault.write_text(json.dumps({"entries": ["vault brief one", "vault brief two"]}), encoding="utf-8")
     state = tmp_path / "cursor.json"
+    monkeypatch.setattr(switch_mod, "DATA_DIR", tmp_path)
     monkeypatch.setattr(ZITPromptOverrideSwitchNode, "_starter_state_path", staticmethod(lambda: state))
 
     calls = []
@@ -183,7 +192,7 @@ def test_starter_vault_feeds_generator_brief(monkeypatch, tmp_path) -> None:
             trigger_word="vespera",
             extra_trigger_tags="",
             auto_append_extra_triggers=True,
-            starter_vault_path=str(vault),
+            starter_vault_path=f"data/{vault.name}",
             starter_vault_mode=STARTER_VAULT_MODES[0],
             starter_vault_index=0,
             starter_vault_loop=True,
@@ -196,9 +205,12 @@ def test_starter_vault_feeds_generator_brief(monkeypatch, tmp_path) -> None:
 
 
 def test_starter_vault_manual_mode_uses_custom_prompt(monkeypatch, tmp_path) -> None:
+    import zit_prompt_override_switch_node as switch_mod
+
     vault = tmp_path / "starter_vault.json"
     vault.write_text(json.dumps({"entries": ["vault brief"]}), encoding="utf-8")
     state = tmp_path / "cursor.json"
+    monkeypatch.setattr(switch_mod, "DATA_DIR", tmp_path)
     monkeypatch.setattr(ZITPromptOverrideSwitchNode, "_starter_state_path", staticmethod(lambda: state))
 
     calls = []
@@ -217,7 +229,7 @@ def test_starter_vault_manual_mode_uses_custom_prompt(monkeypatch, tmp_path) -> 
         trigger_word="vespera",
         extra_trigger_tags="",
         auto_append_extra_triggers=True,
-        starter_vault_path=str(vault),
+        starter_vault_path=vault.name,
         starter_vault_mode=STARTER_VAULT_MODES[3],
     )
     assert prompt == "vespera, generated prompt"

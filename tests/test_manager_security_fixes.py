@@ -166,3 +166,45 @@ def test_archived_studio_advance_tier_rejects_invalid_tier():
     client = TestClient(archived.app)
     r = client.post("/api/advance_tier", json={"current_tier": "../../escape", "next_tier": "T2", "dry_run": True})
     assert r.status_code == 400
+
+
+def test_starter_vault_path_confined_to_data_dir_and_refuses_escape_before_file_access(tmp_path, monkeypatch):
+    """ComfyUI-Manager #3756 round 3: starter_vault_path rejects absolute/UNC/parent paths before file access."""
+    import zit_prompt_override_switch_node as switch_mod
+
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    good_vault = data_dir / "prompt_starter_vault.json"
+    good_vault.write_text('{"entries": ["safe brief"]}', encoding="utf-8")
+    outside_secret = tmp_path / "outside_secret.json"
+    outside_secret.write_text('{"entries": ["secret host data"]}', encoding="utf-8")
+
+    monkeypatch.setattr(switch_mod, "DATA_DIR", data_dir)
+
+    orig_is_file = Path.is_file
+
+    def guarded_is_file(self):
+        s = str(self)
+        if "outside_secret" in s or "evil-host" in s or "etc" in s or "Windows" in s:
+            raise AssertionError(f"Path.is_file() must NEVER be called on rejected path: {s!r}")
+        return orig_is_file(self)
+
+    monkeypatch.setattr(Path, "is_file", guarded_is_file)
+
+    for bad in (
+        str(outside_secret),
+        str(good_vault),  # even an absolute path inside data_dir is refused by text
+        r"\\evil-host\share\vault.json",
+        "//evil-host/share/vault.json",
+        r"C:\Windows\win.ini",
+        "/etc/passwd",
+        "~/secrets.json",
+        "../outside_secret.json",
+        "data/../outside_secret.json",
+        "sub/../../outside_secret.json",
+    ):
+        assert switch_mod.ZITPromptOverrideSwitchNode._resolve_starter_vault_path(bad) is None
+
+    # Valid relative paths inside data/ resolve cleanly.
+    assert switch_mod.ZITPromptOverrideSwitchNode._resolve_starter_vault_path("prompt_starter_vault.json") == good_vault.resolve()
+    assert switch_mod.ZITPromptOverrideSwitchNode._resolve_starter_vault_path("data/prompt_starter_vault.json") == good_vault.resolve()
