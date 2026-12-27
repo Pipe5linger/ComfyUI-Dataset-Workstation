@@ -1,6 +1,6 @@
 """
 Package : ComfyUI-Dataset-Workstation
-Version : 2.3.8 (Phase 1 Ground-Up Overhaul)
+Version : 2.4.0 (Flagship 8-Workflow Suite & Security Hardening)
 Purpose : Unified Synthetic Character LoRA Curation Pipeline
           Features Clean 5-Node Modular Core + Fault-Isolated Legacy Backwards Compatibility.
 """

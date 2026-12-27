@@ -1,8 +1,8 @@
 {
   "id": "7473bff0-a1ef-4d68-a4ec-e0bcdf026115",
   "revision": 0,
-  "last_node_id": 28,
-  "last_link_id": 39,
+  "last_node_id": 29,
+  "last_link_id": 40,
   "nodes": [
     {
       "id": 1,
@@ -331,7 +331,7 @@
           "widget": {
             "name": "output_subfolder"
           },
-          "link": null
+          "link": 40
         },
         {
           "localized_name": "custom_prompt_suffix",
@@ -2810,6 +2810,69 @@
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
+    },
+    {
+      "id": 29,
+      "type": "ZITOutputPathNode",
+      "pos": [
+        690,
+        -180
+      ],
+      "size": [
+        420,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "output_path",
+          "name": "output_path",
+          "type": "STRING",
+          "widget": {
+            "name": "output_path"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "output_dir",
+          "name": "output_dir",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "localized_name": "output_subfolder",
+          "name": "output_subfolder",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            40
+          ]
+        }
+      ],
+      "title": "📁 0. Master Output Render Path",
+      "properties": {
+        "cnr_id": "comfyui-dataset-workstation",
+        "ver": "5ec45fdac73d8bd6d732af76bbe81c94413b3e36",
+        "Node name for S&R": "ZITOutputPathNode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "ZIT_Creative_Studio"
+      ],
+      "widgets_values_named": {
+        "output_path": "ZIT_Creative_Studio"
+      },
+      "color": "#1f1f48",
+      "bgcolor": "rgba(24,24,27,.9)"
     }
   ],
   "links": [
@@ -3115,6 +3178,14 @@
       1,
       4,
       5,
+      "STRING"
+    ],
+    [
+      40,
+      29,
+      1,
+      3,
+      2,
       "STRING"
     ]
   ],

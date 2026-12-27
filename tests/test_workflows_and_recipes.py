@@ -14,17 +14,14 @@ ROOT = Path(__file__).resolve().parent.parent
 HARDCODED_PAT = re.compile(r"([dD]:[/\\]{1,2}AI|[cC]:[/\\]{1,2}Users[/\\]{1,2}boben)", re.IGNORECASE)
 
 EXPECTED_PUBLIC_WORKFLOWS = {
-    "workflows/01_Solo_Minimal.json",
-    "workflows/02_Solo_HyperStudio.json",
-    "workflows/03_Solo_CosplayPro.json",
-    "workflows/04_Dataset_Generator_Phase1.json",
-    "workflows/05_Dataset_Template_Blank.json",
-    "workflows/06_CosplayPro_Upscale_FaceDetailer.json",
-    "workflows/07_Master_Phase_Canvas.json",
-    "workflows/08_LoRA_StressTest_Lab.json",
-    "workflows/09_Flux_Dataset_Generator.json",
-    "workflows/10_SDXL_Illustrious_Dataset_Generator.json",
-    "workflows/11_Chroma_Dataset_Generator.json",
+    "workflows/01_Minimal_Quickstart.json",
+    "workflows/02_Creative_Studio_ZIT.json",
+    "workflows/03_Dataset_Generator_ZIT.json",
+    "workflows/04_Dataset_Template_Blank.json",
+    "workflows/05_LoRA_StressTest_Lab.json",
+    "workflows/06_Dataset_Generator_Flux.json",
+    "workflows/07_Dataset_Generator_SDXL_Illustrious.json",
+    "workflows/08_Dataset_Generator_Chroma.json",
 }
 
 PUBLIC_RECIPE_AND_TEMPLATE_FILES = [

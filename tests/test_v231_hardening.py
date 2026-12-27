@@ -87,8 +87,8 @@ def test_manual_prompt_bypass_node_and_workflow_05() -> None:
     )
     assert man_res == ("manual prompt", "manual_pref")
 
-    wf05 = json.loads((ROOT / "workflows" / "05_Dataset_Template_Blank.json").read_text(encoding="utf-8"))
-    node_types = {n.get("type") for n in wf05.get("nodes", [])}
+    wf04 = json.loads((ROOT / "workflows" / "04_Dataset_Template_Blank.json").read_text(encoding="utf-8"))
+    node_types = {n.get("type") for n in wf04.get("nodes", [])}
     assert "ZITManualPromptBypassNode" in node_types
 
 

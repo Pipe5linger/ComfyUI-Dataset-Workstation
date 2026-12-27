@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.4.0] - 2026-12-26
+
+### Added
+- **True Side-by-Side A/B LoRA Stress-Test Lab (`workflows/05_LoRA_StressTest_Lab.json`)**: Upgraded to a true dual-branch A/B comparison canvas with `ZITOutputPathNode` (`LoRA_AB_Lab`) wired directly to both `SaveImage` `filename_prefix` inputs for side-by-side checkpoint, weight, and stack evaluation.
+- **Prompt Generator Pass-Through & Coherent Vault Roulette (`zit_matrix_sequencer_node.py`, `ollama_coherent_prompt_node.py`)**: Added Prompt Generator pass-through support, Coherent Vault Roulette for automatic non-repetitive scene/wardrobe pairing, a clean starter vault, and package-relative imports.
+- **Master Output Routing in Flagship Creative & Stress-Test Canvases**: Wired `ZITOutputPathNode` ("📁 0. Master Output Render Path") into `02_Creative_Studio_ZIT.json` (`ZIT_Creative_Studio`) and `05_LoRA_StressTest_Lab.json` (`LoRA_AB_Lab`) and mirrored updates to `example_workflows/`.
+
+### Changed
+- **Consolidated 8-Flagship Workflow Suite (`workflows/`, `example_workflows/`)**: Streamlined the public templates to 8 clean, model-agnostic flagships (`01_Minimal_Quickstart` through `08_Dataset_Generator_Chroma`) with `rgthree` group toggles covering Z-Image-Turbo, Flux, SDXL/Illustrious, and Chroma; removed 20+ legacy/personal templates and routed `scripts/sync_to_comfy.py` to `public_templates`.
+- **Canonical Biometric Baseline Sync**: Synchronized canonical Vespera biometric baseline defaults across nodes, workflows, and documentation.
+
+### Fixed
+- **ComfyUI-Manager `#3756` Security Review Hardening (`zit_path_safety.py`, `tools/curation/`, `zit_biometric_culling_gate_node.py`)**: Hardened UNC and text-first path confinement, enforced `GET` `Origin` header validation, added strict `T1`–`T5` tier and sidecar path guards, and added `tests/test_manager_security_fixes.py` regression coverage.
+
+---
+
 ## [2.3.8] - 2026-12-22
 
 ### Added
