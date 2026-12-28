@@ -1,6 +1,7 @@
 # ComfyUI Dataset Workstation (v2.4.1)
 
 [![Release](https://img.shields.io/github/v/release/Pipe5linger/ComfyUI-Dataset-Workstation?color=6366f1&label=Release)](https://github.com/Pipe5linger/ComfyUI-Dataset-Workstation/releases/latest)
+[![ComfyUI-Manager](https://img.shields.io/badge/ComfyUI--Manager-Registered-10b981.svg)](https://github.com/Comfy-Org/ComfyUI-Manager/pull/3756)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
 [![Backbones](https://img.shields.io/badge/Backbones-Flux%20%7C%20SDXL%20%7C%20Illustrious%20%7C%20ZIT-8b5cf6.svg)](#adapting-to-other-base-models-flux--sdxl--pony--illustrious)
@@ -126,7 +127,18 @@ Public installations ship **SFW-by-default** (`ZIT_ENABLE_ADULT_PACK=0`) via `zi
 
 Portable path resolution (`zit_paths.py`) auto-detects when installed inside `<ComfyUI>/custom_nodes/`, checks sibling `../ComfyUI` directories, respects `ZIT_*` overrides in `.env`, and falls back to `./comfyui_local` cleanly on both Windows and Linux/macOS.
 
-### Option A — Standard ComfyUI Install (Recommended, ~30 MB Shallow Clone)
+### Option A — ComfyUI-Manager / Comfy Registry (Recommended)
+
+**ComfyUI Dataset Workstation** is officially registered in **ComfyUI-Manager** (`custom-node-list.json`) and published on the **Comfy Registry** (`comfyui-dataset-workstation`):
+
+1. Open **ComfyUI → Manager → Custom Nodes Manager**.
+2. Search for **`ComfyUI Dataset Workstation`** and click **Install**.
+3. Restart ComfyUI and open **Workflow → Browse Templates → `ComfyUI-Dataset-Workstation`** to load any of the 8 built-in flagship workflows (`01_Minimal_Quickstart.json` through `08_Dataset_Generator_Chroma.json`).
+4. *(Optional — Curation Studio)* From `<ComfyUI>/custom_nodes/ComfyUI-Dataset-Workstation`, copy `.env.example` to `.env` and run `python run_studio.py` (`http://127.0.0.1:8886`).
+
+*(Or install via CLI with `comfy node install comfyui-dataset-workstation`.)*
+
+### Option B — Manual Git Install (~30 MB Shallow Clone)
 
 Clone directly into your ComfyUI `custom_nodes` directory using `--depth 1` so you only download the current release (~30 MB) instead of full git history:
 
@@ -142,7 +154,7 @@ python run_studio.py
 
 Restart ComfyUI and open **Workflow → Browse Templates → `ComfyUI-Dataset-Workstation`** to load any of the 8 built-in flagship workflows (`01_Minimal_Quickstart.json` through `08_Dataset_Generator_Chroma.json`).
 
-### Option B — External Workspace Sync (Windows / Linux)
+### Option C — External Workspace Sync (Windows / Linux)
 
 If you prefer keeping the git repo outside `ComfyUI/custom_nodes/`:
 

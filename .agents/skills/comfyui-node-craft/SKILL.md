@@ -52,10 +52,22 @@ Never stack SDXL, SD 1.5, or Flux LoRAs onto a Z-Image-Turbo (ZIT) pipeline—th
 
 ---
 
-## 5. Verification Checklist
+## 5. ComfyUI-Manager Security Gate (Mandatory)
+
+This pack is officially registered in `Comfy-Org/ComfyUI-Manager` (`custom-node-list.json`, PR `#3756`). Every node, route, and `web/*.js` edit must obey `AGENTS.md` Section 2:
+- **Text-first path rejection** via `zit_path_safety.py` (refuse absolute, drive-qualified, UNC/SMB `\\`/`//`, `~`, null bytes, and `.`/`..` before any `Path.resolve()` or disk access).
+- **Strict root confinement & basename reduction** for all data/vault inputs (`data/`), output paths (ComfyUI output dir), and Studio/WebUI directory/sidecar parameters.
+- **Fixed allowlists** for dynamic identifiers (e.g. tiers `T1`–`T5`) and **`textContent` only** (zero untrusted `innerHTML`) in `web/*.js` and Studio HTML.
+- **Local-origin CSRF enforcement** on all HTTP methods (including `GET`).
+- **Regression coverage**: Add/update tests in `tests/test_manager_security_fixes.py`.
+
+---
+
+## 6. Verification Checklist
 
 Before declaring any node or workflow change complete:
 1. `python -m py_compile <modified_node.py>` passes with exit code 0.
-2. Modified JSON files parse cleanly as UTF-8 (`json.load`).
-3. No widget index regressions on existing saved workflows.
-4. No hardlinks created and no GUI canvas coordinates altered.
+2. `pytest tests/test_manager_security_fixes.py` passes with zero failures.
+3. Modified JSON files parse cleanly as UTF-8 (`json.load`).
+4. No widget index regressions on existing saved workflows.
+5. No hardlinks created and no GUI canvas coordinates altered.
